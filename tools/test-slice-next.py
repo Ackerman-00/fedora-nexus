@@ -38,8 +38,9 @@ class InventoryTest(unittest.TestCase):
 
 class LedgerTest(unittest.TestCase):
     def test_reads_the_newest_line_and_its_next_start(self):
-        text = ("teardown-slice: a b c | next-start: d\n"
-                "teardown-slice: x y z | next-start: fluxer\n")
+        # the relay is newest-block-first
+        text = ("teardown-slice: x y z | next-start: fluxer\n"
+                "teardown-slice: a b c | next-start: d\n")
         self.assertEqual(S.ledger(text), (["x", "y", "z"], "fluxer"))
 
     def test_missing_line_is_empty_not_an_error(self):

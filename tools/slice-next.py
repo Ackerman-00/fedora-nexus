@@ -29,17 +29,18 @@ def inventory(root):
 
 
 def ledger(text):
-    """The newest teardown-slice line: (packages, next-start)."""
-    last = None
+    """The newest teardown-slice line: (packages, next-start).
+
+    The relay is newest-block-first, so the newest slice is the first
+    teardown-slice line in the file.
+    """
     for line in text.splitlines():
         if line.startswith("teardown-slice:"):
-            last = line
-    if last is None:
-        return [], None
-    body = last.split(":", 1)[1]
-    pkgs, _sep, tail = body.partition("|")
-    match = re.search(r"next-start:\s*([A-Za-z0-9._+-]+)", tail)
-    return pkgs.split(), (match.group(1) if match else None)
+            body = line.split(":", 1)[1]
+            pkgs, _sep, tail = body.partition("|")
+            match = re.search(r"next-start:\s*([A-Za-z0-9._+-]+)", tail)
+            return pkgs.split(), (match.group(1) if match else None)
+    return [], None
 
 
 def min_slice(total):
