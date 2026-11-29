@@ -3,9 +3,9 @@
 %global __requires_exclude_from ^/opt/HermesDesktop/.*$
 %global __provides_exclude_from ^/opt/HermesDesktop/.*$
 %global __brp_mangle_shebangs_exclude_from ^/opt/HermesDesktop/.*$
-%global commit          d6ed9a267f3a6a9edd6664909dbe16b221c31af5
+%global commit          2df06246e1f46ad0a0612179992d44900c467f20
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261128153540
+%global gitdate         20261129051241
 
 Name:           hermes-agent-desktop
 Version:        0.23.5^%{gitdate}git%{shortcommit}
@@ -14,7 +14,7 @@ Summary:        Native desktop shell for Hermes Agent (git snapshot)
 License:        MIT
 URL:            https://github.com/NousResearch/hermes-agent
 Source0:        https://github.com/NousResearch/hermes-agent/archive/%{commit}.tar.gz
-# sha256:  dcdceb79a00bbc5de8477b7ed5304ca3675924995a2c2d3723cb8a9d4dd50679
+# sha256:  6f8b2250b35de67655aae1ac175e996c7c889e886253fc9e6d25a555a710ca16
 Source1:        https://nodejs.org/download/release/v26.12.1/node-v26.12.1-linux-x64.tar.xz
 # sha256: 6170b2d474e1c626f43cff3adc118df9fe3b573258a4fc3d850c8dbc6b079bbd
 Source2:        https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.15.0.tgz
@@ -142,5 +142,5 @@ esac
 %{_datadir}/icons/hicolor/512x512/apps/hermes-agent-desktop.png
 
 %changelog
-* Sat Nov 28 2026 Ackerman-00 <no-reply> - 0.23.5^20261128153540gitd6ed9a2-1
-- Nightly sync with upstream main branch (Commit: d6ed9a2)
+* Sun Nov 29 2026 Ackerman-00 <no-reply> - 0.23.5^20261129051241git2df0624-1
+- Nightly sync with upstream main branch (Commit: 2df0624)
