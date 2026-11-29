@@ -179,6 +179,12 @@ def test_strings_version():
         ("OpenCADStudio-v2026.40.1-linux-x86_64.AppImage",
          b"unrelated version 1.2.3 of some embedded lib", None),
         ("v2026.40.1-linux-x86_64.AppImage", b"v2026.40.1", None),
+        # a version token glued to a word is not a version: opencad's AppRun
+        # says "2026.47supporters" next to the real "2026.47" token
+        ("OpenCADStudio-v2026.47-linux-x86_64.AppImage",
+         b"OpenCADStudio/2026.47supporters", None),
+        ("OpenCADStudio-v2026.47-linux-x86_64.AppImage",
+         b"OpenCADStudio/2026.47supporters\0OpenCADStudio/2026.47\0", "2026.47"),
     ]
     for distname, body, want in cases:
         with tempfile.TemporaryDirectory(prefix="sv-") as td:

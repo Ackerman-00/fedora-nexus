@@ -1723,7 +1723,7 @@ def strings_version(sub, distname, max_files=12, max_total=400_000_000):
     if len(name) < 4:
         return None, None
     pat = (re.escape(name.encode()) +
-           rb"[/ _-]v?(\d+(?:\.\d+)+[a-zA-Z0-9]{0,3})")
+           rb"[/ _-]v?(\d+(?:\.\d+)+[a-zA-Z0-9]{0,3})(?![a-zA-Z0-9])")
     scanned = 0
     total = 0
     for f in sorted(sub.rglob("*")):
@@ -1806,7 +1806,7 @@ def tear_apart(path, distname, tmp):
             name = re.split(r"[-_ ]+v?\d", distname, maxsplit=1)[0]
             name = re.sub(r"\.(elf|exe|bin|app)$", "", name, flags=re.I).rstrip("._- ")
             if len(name) >= 4:
-                pat = re.escape(name.encode()) + rb"[/ _-]v?(\d+(?:\.\d+)+[a-zA-Z0-9]{0,3})"
+                pat = re.escape(name.encode()) + rb"[/ _-]v?(\d+(?:\.\d+)+[a-zA-Z0-9]{0,3})(?![a-zA-Z0-9])"
                 data = open(path, "rb").read()
                 m = re.search(pat, data)
                 if m:
