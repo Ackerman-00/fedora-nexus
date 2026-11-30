@@ -4,9 +4,14 @@ PKG=$1
 CH=${2:-44}
 SMOKE=${3:-}
 [ "$SMOKE" = "files-only" ] && SMOKE=""
-RPMN=${4:-$PKG}
+RPMN=${4:-}
 R=${TD_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
 SPEC=$(basename "$(ls "$R/$PKG"/*.spec 2>/dev/null | head -1)")
+if [ -z "$RPMN" ]; then
+  # the installed name is the spec's Name:, not always the directory
+  RPMN=$(awk '/^Name:/{print $2; exit}' "$R/$PKG/$SPEC" 2>/dev/null)
+  RPMN=${RPMN:-$PKG}
+fi
 ELECTRON=0
 grep -q 'chrome-sandbox' "$R/$PKG/$SPEC" 2>/dev/null && ELECTRON=1
 OUTDIR=/tmp/teardown/$PKG

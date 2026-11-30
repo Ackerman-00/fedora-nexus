@@ -43,6 +43,15 @@ one() {
     fi
   else
     IFS='|' read -r pkg smoke rpmn <<< "$1"
+    # probes.txt owns the chroot a package supports (otr needs glibc 2.44, i.e. F45+);
+    # building it on an older chroot reads as a package failure
+    if [ "${TD_CHROOT_FORCE:-0}" != 1 ] && [ -f "$R/tools/probes.txt" ]; then
+      prow=$(awk -F'|' -v p="$pkg" '$1==p{print; exit}' "$R/tools/probes.txt")
+      case "${prow##*|}" in
+        4[3-9]|rawhide)
+          [ "${prow%|*}" != "$prow" ] && pch=${prow##*|} ;;
+      esac
+    fi
   fi
   if [[ "$rpmn" == *" "* || "$rpmn" == /* || "$rpmn" == *=* ]]; then
     echo "TEARDOWN_${pkg}_EXIT=harness"
