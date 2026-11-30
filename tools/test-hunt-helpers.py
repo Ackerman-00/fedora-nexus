@@ -187,12 +187,14 @@ _vend = os.path.join(_scratch, "p-1.tar.gz")
 with open(_vend, "wb") as _fh:
     _fh.write(b"vendored\n")
 _want = hashlib.sha256(b"vendored\n").hexdigest()
+with open(os.path.join(_scratch, "p-big.tar.gz"), "wb") as _fh:
+    _fh.write(b"x" * (3 << 20))
 check("local pin: vendored source hashes from the package dir",
       hunt.local_pin_digest("p-1.tar.gz", _spec), (_want, None))
 check("local pin: absent source is reported, never silently clean",
       hunt.local_pin_digest("p-2.tar.gz", _spec)[1], "local source absent from the package dir")
-check("local pin: an oversized vendored source is skipped, not hashed",
-      hunt.local_pin_digest("p-1.tar.gz", _spec, cap=1)[1], "over 0MB")
+check("local pin: a large vendored source is hashed, never skipped",
+      hunt.local_pin_digest("p-big.tar.gz", _spec)[0], hashlib.sha256(b"x" * (3 << 20)).hexdigest())
 
 
 def _fake_json(payload):

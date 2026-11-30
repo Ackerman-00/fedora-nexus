@@ -1498,10 +1498,7 @@ def hunt_files_syntax():
             note, bad)
 
 
-PIN_SIZE_CAP = 150 * 1024 * 1024
-
-
-def local_pin_digest(url, spec_path, cap=PIN_SIZE_CAP):
+def local_pin_digest(url, spec_path):
     """sha256 of a source vendored next to the spec, or (None, why not).
 
     A local Source0 carries a `# sha256:` pin exactly like a URL one, and it
@@ -1510,8 +1507,6 @@ def local_pin_digest(url, spec_path, cap=PIN_SIZE_CAP):
     local = os.path.join(os.path.dirname(spec_path), os.path.basename(url))
     if not os.path.isfile(local):
         return None, "local source absent from the package dir"
-    if os.path.getsize(local) > cap:
-        return None, "over %dMB" % (cap // (1024 * 1024))
     h = hashlib.sha256()
     with open(local, "rb") as fh:
         for chunk in iter(lambda: fh.read(1 << 20), b""):
@@ -1524,8 +1519,8 @@ def hunt_pins():
 
     A pin that lags the version it ships is a false receipt: the auto-updater
     once bumped splayer-next to 1.2.0 and left the 1.1.0 hash in place.
-    Sources over PIN_SIZE_CAP are reported, not downloaded - the run has a
-    clock and a 500 MB AppImage is not what this check is for.
+    No size cap: the prebuilt repacks are the pins that matter most, and a
+    streamed hash of the largest one costs seconds.
     """
     ts = sweep_module()
     checked, skipped, findings = 0, [], []
@@ -1546,15 +1541,6 @@ def hunt_pins():
                     findings.append((pkg, "pin mismatch on %s: pinned %s got %s"
                                      % (name, sha[:16], digest[:16])))
                 continue
-            try:
-                req = urllib.request.Request(url, headers=UA, method="HEAD")
-                with urllib.request.urlopen(req, timeout=45) as r:
-                    size = int(r.headers.get("Content-Length") or 0)
-            except Exception:
-                size = 0
-            if size > PIN_SIZE_CAP:
-                skipped.append("%s:%s(%dMB)" % (pkg, name, size // (1024 * 1024)))
-                continue
             checked += 1
             digest, err = fetch_sha256(url)
             if err:
@@ -1564,8 +1550,7 @@ def hunt_pins():
                 findings.append((pkg, "pin mismatch on %s: pinned %s got %s"
                                  % (name, sha[:16], digest[:16])))
     mismatched = [f for f in findings if "pin mismatch" in f[1]]
-    note = "skipped (over %dMB or unexpanded): %s" % (
-        PIN_SIZE_CAP // (1024 * 1024), ", ".join(skipped) or "none")
+    note = "skipped (unexpanded): %s" % (", ".join(skipped) or "none")
     return ("pins", "%d pinned sources hashed, %d mismatched, %d unreachable"
             % (checked, len(mismatched), len(findings) - len(mismatched)),
             note, findings)
