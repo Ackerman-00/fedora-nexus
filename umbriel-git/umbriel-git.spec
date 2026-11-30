@@ -6,7 +6,7 @@
 
 Name:           umbriel-git
 Version:        0.1.0^%{gitdate}git%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Wayland compositor with scrolling and dwindle layouts
 
 License:        MIT
@@ -28,6 +28,7 @@ BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(wayland-protocols) >= 1.47
 BuildRequires:  pkgconfig(xkbcommon) >= 1.10.0
 BuildRequires:  pkgconfig(libinput) >= 1.29
+BuildRequires:  pkgconfig(libei-1.0) >= 1.3
 BuildRequires:  pkgconfig(libeis-1.0) >= 1.3
 BuildRequires:  pkgconfig(pixman-1) >= 0.43.0
 %if 0%{?fedora} >= 44
@@ -133,5 +134,7 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_prefix}/lib/dinit.d/user/umbriel-session
 
 %changelog
+* Mon Nov 30 2026 Ackerman-00 <no-reply> - 0.1.0^20261130015647git2ccaa78-2
+- Declare the libei-1.0 >= 1.3 dependency upstream requires alongside libeis-1.0
 * Mon Nov 30 2026 Ackerman-00 <no-reply> - 0.1.0^20261130015647git2ccaa78-1
 - Nightly sync with upstream main branch (Commit: 2ccaa78)
