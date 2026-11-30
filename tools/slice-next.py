@@ -8,6 +8,10 @@ that line by hand is the step that silently repeats or skips packages, so it
 is computed here instead: start at the recorded next-start, walk the
 inventory in order, wrap at the end, and print the next-start for the run
 after this one.
+
+A package whose own COPR build outruns the run clock is named in an
+`over-budget:` tail instead of being proposed forever: it can never finish
+`rpmbuild -bb` here, so proposing it burns a slot every run.
 """
 import argparse
 import glob
@@ -15,15 +19,46 @@ import os
 import re
 import sys
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
 RUNS_PER_FLEET = 4
+SLICE_MAX_BUILD_MIN = 120
+
+
+_MINUTES_CACHE = None
+
+
+def build_minutes():
+    """Per package COPR build minutes, or {} when the API is unreachable."""
+    global _MINUTES_CACHE
+    if _MINUTES_CACHE is None:
+        try:
+            import hunt as H
+            _MINUTES_CACHE = H.build_minutes()
+        except Exception:
+            _MINUTES_CACHE = {}
+    return _MINUTES_CACHE
+
+
+def over_budget(pkgs, minutes, cap=SLICE_MAX_BUILD_MIN):
+    """Packages whose own build cannot finish inside one run."""
+    return [p for p in pkgs if minutes.get(p, 0) > cap]
 
 
 def inventory(root):
-    """Package directories that hold a spec named after the directory."""
+    """Package directories that hold exactly one spec.
+
+    The spec name is not required to match the directory: python3-materialyoucolor
+    lives in materialyoucolor/, and keying on the name silently dropped it from
+    the rotation.
+    """
     pkgs = []
     for spec in sorted(glob.glob(os.path.join(root, "*", "*.spec"))):
         pkg = os.path.basename(os.path.dirname(spec))
-        if os.path.basename(spec) == pkg + ".spec":
+        siblings = glob.glob(os.path.join(root, pkg, "*.spec"))
+        if len(siblings) == 1:
             pkgs.append(pkg)
     return pkgs
 
@@ -95,12 +130,18 @@ def main(argv=None):
 
     start = a.start or recorded or pkgs[0]
     size = a.size or min_slice(len(pkgs))
-    slice_pkgs = next_slice(pkgs, start, size)
+    minutes = build_minutes()
+    over = over_budget(pkgs, minutes)
+    pool = [p for p in pkgs if p not in over]
+    start = start if start in pool else (pool[0] if pool else None)
+    slice_pkgs = next_slice(pool, start, size)
+    tail = " | over-budget: %s" % " ".join(
+        "%s(%dm)" % (p, minutes[p]) for p in over) if over else ""
     if a.list:
         print("\n".join(slice_pkgs))
     else:
-        print("teardown-slice: %s | next-start: %s"
-              % (" ".join(slice_pkgs), following(pkgs, slice_pkgs)))
+        print("teardown-slice: %s | next-start: %s%s"
+              % (" ".join(slice_pkgs), following(pool, slice_pkgs), tail))
     return 0
 
 

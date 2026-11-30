@@ -25,15 +25,19 @@ S = load()
 
 
 class InventoryTest(unittest.TestCase):
-    def test_reads_specs_named_after_their_directory(self):
+    def test_reads_every_directory_with_one_spec(self):
         with tempfile.TemporaryDirectory() as root:
             for name in ("alpha", "beta"):
                 os.makedirs(os.path.join(root, name))
                 open(os.path.join(root, name, name + ".spec"), "w").close()
-            # a spec whose name does not match its directory is not a package
+            # a spec whose name differs from its directory is still that package
             os.makedirs(os.path.join(root, "gamma"))
-            open(os.path.join(root, "gamma", "other.spec"), "w").close()
-            self.assertEqual(S.inventory(root), ["alpha", "beta"])
+            open(os.path.join(root, "gamma", "python3-gamma.spec"), "w").close()
+            # two specs in one directory is ambiguous, not a package
+            os.makedirs(os.path.join(root, "delta"))
+            open(os.path.join(root, "delta", "a.spec"), "w").close()
+            open(os.path.join(root, "delta", "b.spec"), "w").close()
+            self.assertEqual(S.inventory(root), ["alpha", "beta", "gamma"])
 
 
 class LedgerTest(unittest.TestCase):
@@ -61,6 +65,12 @@ class SliceTest(unittest.TestCase):
 
     def test_size_never_exceeds_the_inventory(self):
         self.assertEqual(len(S.next_slice(["a", "b"], "a", 9)), 2)
+
+    def test_over_budget_package_is_named_not_proposed(self):
+        minutes = {"slow": 170, "fast": 12}
+        self.assertEqual(S.over_budget(["slow", "fast", "unbuilt"], minutes), ["slow"])
+        pool = [p for p in ["slow", "fast"] if p not in S.over_budget(["slow", "fast"], minutes)]
+        self.assertEqual(S.next_slice(pool, "fast", 5), ["fast"])
 
     def test_min_slice_covers_the_fleet_in_four_runs(self):
         self.assertEqual(S.min_slice(74), 19)
