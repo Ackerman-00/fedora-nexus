@@ -4,7 +4,7 @@
 
 Name:           noctalia-greeter
 Version:        1.7.1^%{gitdate}git%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Login greeter for greetd with the Noctalia Shell look and feel
 
 License:        MIT AND Apache-2.0
@@ -27,6 +27,7 @@ BuildRequires:  pkgconfig(glesv2)
 BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(cairo-ft)
 BuildRequires:  pkgconfig(egl)
+BuildRequires:  pkgconfig(epoxy)
 BuildRequires:  pkgconfig(fontconfig)
 BuildRequires:  pkgconfig(freetype2)
 BuildRequires:  pkgconfig(gio-2.0)
@@ -64,9 +65,16 @@ automated Git snapshot.
 
 %prep
 %autosetup -n %{name}-%{commit}
+# distro CPU baseline, never the builder ISA
+grep -q "add_project_arguments('-march=native', '-mtune=native'" meson.build
+sed -i "/add_project_arguments('-march=native', '-mtune=native'/d" meson.build
 
 %build
 %meson -Db_pie=true
+grep -q -- '-march=native' %{_vpath_builddir}/build.ninja && {
+  echo 'ERROR: -march=native leaked into the build' >&2
+  exit 1
+}
 %meson_build
 
 %install
@@ -144,5 +152,8 @@ if [ "$1" -eq 0 ] && [ -L /etc/systemd/system/display-manager.service ]; then
 fi
 
 %changelog
+* Mon Nov 30 2026 Ackerman-00 <no-reply> - 1.7.1^20261129054923git0c766c1-2
+- Build for the distro CPU baseline instead of upstream -march=native/-mtune=native, and fail the build if native leaks back: a COPR builder with AVX-512 would otherwise bake it into published code
+- Declare pkgconfig(epoxy), which a required upstream dependency() demands
 * Sun Nov 29 2026 Ackerman-00 <no-reply> - 1.7.1^20261129054923git0c766c1-1
 - Nightly sync with upstream main branch (Commit: 0c766c1)
