@@ -3,9 +3,9 @@
 %global __requires_exclude_from ^/opt/HermesDesktop/.*$
 %global __provides_exclude_from ^/opt/HermesDesktop/.*$
 %global __brp_mangle_shebangs_exclude_from ^/opt/HermesDesktop/.*$
-%global commit          64a0dbbceddb39f81e54f01cc83b48d403b40274
+%global commit          4c7beadc849d625600e136c9ad5bf12d4210345d
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261129222318
+%global gitdate         20261130080239
 
 Name:           hermes-agent-desktop
 Version:        0.23.5^%{gitdate}git%{shortcommit}
@@ -14,7 +14,7 @@ Summary:        Native desktop shell for Hermes Agent (git snapshot)
 License:        MIT
 URL:            https://github.com/NousResearch/hermes-agent
 Source0:        https://github.com/NousResearch/hermes-agent/archive/%{commit}.tar.gz
-# sha256:  9f67012d51ba9d0c4edd902b8baa6c598915e188bc0ed543d01f3f98da46dc05
+# sha256:  18f845c27957827c14246c637b824135ee4b0ec5001b6e9478b085abfee58942
 Source1:        https://nodejs.org/download/release/v26.12.1/node-v26.12.1-linux-x64.tar.xz
 # sha256: 6170b2d474e1c626f43cff3adc118df9fe3b573258a4fc3d850c8dbc6b079bbd
 Source2:        https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.15.0.tgz
@@ -53,8 +53,7 @@ Requires:       libcups.so.2()(64bit)
 Requires:       mesa-libgbm
 Requires:       libdrm.so.2()(64bit)
 Requires:       hicolor-icon-theme
-# Optional system playback fallback, used by some Electron paths; RPM Fusion
-# or Fedora's ffmpeg may provide it.
+# optional playback only, never a hard dep
 Recommends:     ffmpeg
 Recommends:     ffmpeg-libs
 Requires(post): gtk-update-icon-cache
@@ -142,5 +141,5 @@ esac
 %{_datadir}/icons/hicolor/512x512/apps/hermes-agent-desktop.png
 
 %changelog
-* Mon Nov 30 2026 Ackerman-00 <no-reply> - 0.23.5^20261129222318git64a0dbb-1
-- Nightly sync with upstream main branch (Commit: 64a0dbb)
+* Mon Nov 30 2026 Ackerman-00 <no-reply> - 0.23.5^20261130080239git4c7bead-1
+- Nightly sync with upstream main branch (Commit: 4c7bead)
