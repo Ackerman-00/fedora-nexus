@@ -4,7 +4,7 @@
 
 Name:           xdg-desktop-portal-umbriel-git
 Version:        0.1.0^%{gitdate}git%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        XDG Desktop Portal backend for Umbriel
 
 License:        MIT
@@ -23,6 +23,7 @@ BuildRequires:  stb_image_resize2-devel
 BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(cairo-ft)
 BuildRequires:  pkgconfig(egl)
+BuildRequires:  pkgconfig(epoxy)
 BuildRequires:  pkgconfig(fontconfig)
 BuildRequires:  pkgconfig(freetype2)
 BuildRequires:  pkgconfig(gbm)
@@ -30,7 +31,12 @@ BuildRequires:  pkgconfig(glesv2)
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(harfbuzz)
 BuildRequires:  pkgconfig(libdrm)
+BuildRequires:  pkgconfig(libjxl)
+BuildRequires:  pkgconfig(libjxl_threads)
 BuildRequires:  pkgconfig(libpipewire-0.3)
+BuildRequires:  pkgconfig(librsvg-2.0)
+BuildRequires:  pkgconfig(libwebp)
+BuildRequires:  pkgconfig(libwebpdemux)
 BuildRequires:  pkgconfig(nlohmann_json)
 BuildRequires:  pkgconfig(pango) >= 1.50
 BuildRequires:  pkgconfig(pangocairo)
@@ -85,5 +91,7 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %config(noreplace) %{_datadir}/xdg-desktop-portal/umbriel-portals.conf
 
 %changelog
+* Mon Nov 30 2026 Ackerman-00 <no-reply> - 0.1.0^20261129054927git12a0bdc-2
+- Declare the six required dependencies the spec was getting transitively: epoxy, libjxl, libjxl_threads, librsvg-2.0, libwebp, libwebpdemux
 * Sun Nov 29 2026 Ackerman-00 <no-reply> - 0.1.0^20261129054927git12a0bdc-1
 - Nightly sync with upstream main branch (Commit: 12a0bdc)
