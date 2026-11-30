@@ -370,6 +370,16 @@ and emits `TEARDOWN_<pkg>=FAIL harness-concurrent` instead of letting two
 batches share `/tmp/teardown/<pkg>` (one run's cleanup empties the other's
 `/rpms`, which reads as a package install failure).
 
+Two harness rules, both from real false FAILs on 2026-11-30: the installed
+name is the spec's `Name:`, not the directory (`materialyoucolor/` installs
+`python3-materialyoucolor`; `rpm -V materialyoucolor` reported "not
+installed" on a clean install), and the chroot is `tools/probes.txt`'s
+(otr needs glibc 2.44, i.e. F45+; built on fedora:44 it dies at link time
+with `GLIBC_2.44 not found`). `teardown-fresh.sh` now reads `Name:` from the
+spec and `teardown-batch.sh` reads the probes row's chroot
+(`TD_CHROOT_FORCE=1` overrides). Never edit a running batch script either:
+bash re-reads the file and misparses at the changed offset.
+
 ## Host `rpmspec -P` expansion gotcha (added 2026-10-11, real hit)
 
 `rpmspec -P` on the Ubuntu runner expands `%( ... )` shell macros with
