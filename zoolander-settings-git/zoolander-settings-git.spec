@@ -5,7 +5,7 @@
 %global render   0.13.45
 %global wayland  0.13.54
 %global theme    0.13.50
-%global ui       0.13.50
+%global ui       0.13.55
 %global desktop  0.13.51
 
 %global debug_package %{nil}
@@ -36,7 +36,7 @@ Source5:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-wayland/a
 Source6:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-theme/archive/v%{theme}.tar.gz#/otter-theme-v%{theme}.tar.gz
 # sha256: 02f9244c7d6ba25ac3ee495e96c705166f7e5c2355b28244d228992a2423c6d7
 Source7:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-ui/archive/v%{ui}.tar.gz#/otter-ui-v%{ui}.tar.gz
-# sha256: 96d040e1c3562488994ae70b99b6524fcf56330e4ea3439bc840bc7cb8f74383
+# sha256: 2727021018804012a2a404bb49b8597abe1c5cc191709a3d9a12e4c57b0a8480
 Source8:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-desktop/archive/v%{desktop}.tar.gz#/otter-desktop-v%{desktop}.tar.gz
 # sha256: f9ac5b1ca4baba16fcb19fdcaa113574bee38155dcc82245b7f05faff4f8512b
 Source9:        LICENSE
@@ -101,8 +101,8 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
-* Wed Nov 25 2026 Ackerman-00 <no-reply> - 0.13.54-1
+* Mon Nov 30 2026 Ackerman-00 <no-reply> - 0.13.54-1
 - Update the Otter sources to their newest tags (settings 0.13.54,
   geo 0.13.45, utils 0.13.46, conf 0.13.14, render 0.13.45,
-  wayland 0.13.54, theme 0.13.50, ui 0.13.50, desktop 0.13.51;
+  wayland 0.13.54, theme 0.13.50, ui 0.13.55, desktop 0.13.51;
   sha256 of every archive verified)

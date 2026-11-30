@@ -4,14 +4,14 @@
 %global __requires_exclude_from ^/opt/OpenCode/.*$
 
 Name:           opencode-desktop
-Version:        2.4.2
+Version:        2.4.3
 Release:        1%{?dist}
 Summary:        AI coding agent desktop app
 
 License:        MIT
 URL:            https://opencode.ai
 Source0:        https://opencode.ai/files/bin/%{version}/opencode-desktop-linux-amd64.deb
-# sha256: c9c7908840a114325bffe2b446280f220fe955d7f74feec0bc71fe1c42945d8a
+# sha256: 2bca6be7eb9449622ca73d493bbca49c761e5edabb594ca6bd5f28e67c890979
 
 ExclusiveArch:  x86_64
 
@@ -138,5 +138,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %attr(4755, root, root) /opt/OpenCode/chrome-sandbox
 
 %changelog
-* Thu Nov 26 2026 Ackerman-00 <no-reply> - 2.4.2-1
-- Auto-update to upstream release 2.4.2
+* Mon Nov 30 2026 Ackerman-00 <no-reply> - 2.4.3-1
+- Auto-update to upstream release 2.4.3

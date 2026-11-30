@@ -1,11 +1,11 @@
 
-%global commit          a50a75d4d74c3355e7398f35097da47b05df572f
-%global gitdate         20261031223600
+%global commit          a123fd838b0af45f03abc8ee69e96b9578f9e0cf
+%global gitdate         20261129185953
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 
 Name:           mixtapes
 Version:        0^%{gitdate}git%{shortcommit}
-Release:        3%{?dist}
+Release:        1%{?dist}
 Summary:        A cross-platform GTK4/Libadwaita YouTube Music client written in Rust
 
 License:        GPL-3.0-or-later
@@ -97,6 +97,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/com.pocoguy.Muse.desk
 %{_datadir}/icons/hicolor/scalable/apps/com.pocoguy.Muse*.svg
 
 %changelog
+* Mon Nov 30 2026 Ackerman-00 <no-reply> - 0^20261129185953gita123fd8-1
+- Nightly sync with upstream main branch (Commit: a123fd8)
+
 * Sat Nov 28 2026 Ackerman-00 <no-reply> - 0^20261031223600gita50a75d-3
 - Reconcile Release with the published COPR build (repodata serves -3)
 
