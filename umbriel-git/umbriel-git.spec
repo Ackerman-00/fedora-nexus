@@ -1,12 +1,12 @@
-%global commit          2ccaa789a1fd62aef38cc3e3785ed842f76418bb
+%global commit          a5acdbc91027b209d11acdf87d8b7a9d3f09fe46
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261130015647
+%global gitdate         20261130142519
 
 %global _lto_cflags %{nil}
 
 Name:           umbriel-git
 Version:        0.1.0^%{gitdate}git%{shortcommit}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        Wayland compositor with scrolling and dwindle layouts
 
 License:        MIT
@@ -134,7 +134,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_prefix}/lib/dinit.d/user/umbriel-session
 
 %changelog
-* Mon Nov 30 2026 Ackerman-00 <no-reply> - 0.1.0^20261130015647git2ccaa78-2
-- Declare the libei-1.0 >= 1.3 dependency upstream requires alongside libeis-1.0
-* Mon Nov 30 2026 Ackerman-00 <no-reply> - 0.1.0^20261130015647git2ccaa78-1
-- Nightly sync with upstream main branch (Commit: 2ccaa78)
+* Mon Nov 30 2026 Ackerman-00 <no-reply> - 0.1.0^20261130142519gita5acdbc-1
+- Nightly sync with upstream main branch (Commit: a5acdbc)

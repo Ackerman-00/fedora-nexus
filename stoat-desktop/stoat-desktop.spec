@@ -6,8 +6,8 @@
 %global __brp_check_rpaths %{nil}
 
 Name:           stoat-desktop
-Version:        1.5.4
-Release:        3%{?dist}
+Version:        1.6.0
+Release:        1%{?dist}
 Summary:        Open source, user-first chat platform desktop client
 
 License:        AGPL-3.0-only AND MIT AND BSD-2-Clause
@@ -89,6 +89,9 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %attr(4755, root, root) /opt/Stoat/chrome-sandbox
 
 %changelog
+* Mon Nov 30 2026 Nexus Auto-Updater <no-reply> - 1.6.0-1
+- Update to version 1.6.0
+
 * Sat Nov 14 2026 Ackerman-00 <no-reply> - 1.5.4-3
 - Move the in-app updater strip into %install
 
