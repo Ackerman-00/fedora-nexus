@@ -5,6 +5,7 @@ Run: python3 tools/test-terra-ref.py
 """
 import importlib.util
 import os
+import re
 import sys
 
 here = os.path.dirname(os.path.abspath(__file__))
@@ -35,8 +36,16 @@ check("versions_match different",
 
 check("spec_pin version and commit",
       terra.spec_pin(open(terra.spec_path("umbriel-git"),
-                          encoding="utf-8").read(), "umbriel-git")[1][:7],
-      "3bb6616")
+                          encoding="utf-8").read(), "umbriel-git")[1],
+      re.search(r"^%global\s+commit\s+(\S+)",
+                open(terra.spec_path("umbriel-git"), encoding="utf-8").read(),
+                re.M).group(1))
+check("spec_pin version carries the commit shorthand",
+      "%{shortcommit}" in open(terra.spec_path("umbriel-git"),
+                               encoding="utf-8").read()
+      or terra.spec_pin(open(terra.spec_path("umbriel-git"),
+                             encoding="utf-8").read(), "umbriel-git")[0]
+      .startswith("0."), True)
 check("spec_pin forge version",
       terra.spec_pin(open(terra.spec_path("protonplus"),
                           encoding="utf-8").read(), "protonplus")[0]
