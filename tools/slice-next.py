@@ -48,17 +48,20 @@ def over_budget(pkgs, minutes, cap=SLICE_MAX_BUILD_MIN):
 
 
 def inventory(root):
-    """Package directories that hold exactly one spec.
+    """Package directories that hold exactly one spec, in directory order.
 
     The spec name is not required to match the directory: python3-materialyoucolor
     lives in materialyoucolor/, and keying on the name silently dropped it from
     the rotation.
+    Directory order, not spec-path order, so `astal` and `astal-gjs` rotate in
+    the same sequence hunt.py checks.
     """
     pkgs = []
-    for spec in sorted(glob.glob(os.path.join(root, "*", "*.spec"))):
-        pkg = os.path.basename(os.path.dirname(spec))
-        siblings = glob.glob(os.path.join(root, pkg, "*.spec"))
-        if len(siblings) == 1:
+    for pkg in sorted(os.listdir(root)):
+        pdir = os.path.join(root, pkg)
+        if not os.path.isdir(pdir):
+            continue
+        if len(glob.glob(os.path.join(pdir, "*.spec"))) == 1:
             pkgs.append(pkg)
     return pkgs
 

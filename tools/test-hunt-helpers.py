@@ -321,6 +321,23 @@ check("retry: a missing Retry-After backs off per attempt",
 check("retry: a garbage Retry-After still backs off",
       hunt.retry_after(http_error({"Retry-After": "soon"}), 0), 15)
 
+POOL = ["a", "b", "c", "d"]
+check("rotate: starts at the pointer", hunt.rotate(POOL, "c", 2), ["c", "d"])
+check("rotate: wraps at the end", hunt.rotate(POOL, "d", 2), ["d", "a"])
+check("rotate: an unknown pointer starts at the top", hunt.rotate(POOL, "zz", 1), ["a"])
+check("rotate: a missing pointer starts at the top", hunt.rotate(POOL, None, 2), ["a", "b"])
+check("rotate: width is capped by the pool", hunt.rotate(POOL, "a", 9), POOL)
+check("rotate: empty pool", hunt.rotate([], "a", 3), [])
+
+RELAYS = [
+    ("teardown-slice: a b | next-start: c\nenclosing\n", "c"),
+    ("docker-teardown: a x | 2026-12-01\nteardown-slice: a b | next-start: 0.2\n", "0.2"),
+    ("teardown-slice: a b |\n", None),
+    ("no ledger here\n", None),
+]
+for text, want in RELAYS:
+    check("relay_next_start: %r" % text[:40], hunt.relay_next_start(text), want)
+
 if FAILS:
     for f in FAILS:
         print("FAIL " + f)

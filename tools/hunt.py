@@ -1383,11 +1383,27 @@ def build_minutes():
 SLICE_MAX_BUILD_MIN = 120
 
 
+def relay_next_start(text):
+    """The single pointer the newest teardown-slice line recorded, or None."""
+    m = re.search(r"^teardown-slice:.*\|\s*next-start:\s*([A-Za-z0-9._+-]+)", text, re.M)
+    return m.group(1) if m else None
+
+
+def rotate(pool, start, width):
+    """`width` packages from `start`, wrapping - the ledger's own rotation."""
+    if not pool:
+        return []
+    i = pool.index(start) if start in pool else 0
+    return [pool[(i + n) % len(pool)] for n in range(min(width, len(pool)))]
+
+
 def hunt_slice():
     """The fleet rotation slice, derived from the relay teardown ledger.
 
-    Rotating by memory drops the packages nobody remembers; deriving it from
-    the dated docker-teardown tokens makes the oldest-tested the next slice.
+    One authority: the newest `teardown-slice: ... | next-start: <pkg>` line
+    tools/slice-next.py wrote, rotated over this inventory, so the machine
+    check and the run instruction cannot disagree. The dated docker-teardown
+    tokens only report which packages have no token yet.
     A package whose own COPR build takes longer than SLICE_MAX_BUILD_MIN can
     never finish `rpmbuild -bb` inside one run on a 4-core runner, so it is
     named in the note instead of being proposed forever.
@@ -1396,8 +1412,9 @@ def hunt_slice():
     inv = sorted(os.path.basename(os.path.dirname(sp)) for sp in specs())
     if not os.path.exists(relay):
         return ("slice", "unavailable (.opencode-relay.md missing)", "", [])
+    text = open(relay, encoding="utf-8", errors="replace").read()
     last = {}
-    for line in open(relay, encoding="utf-8", errors="replace"):
+    for line in text.splitlines():
         m = re.match(r"^\s*docker-teardown:\s*(\S+)\s+.*\|\s*(\d{4}-\d{2}-\d{2})", line)
         if not m:
             continue
@@ -1408,8 +1425,8 @@ def hunt_slice():
     over = {p: minutes[p] for p in inv if minutes.get(p, 0) > SLICE_MAX_BUILD_MIN}
     pool = [p for p in inv if p not in over]
     width = min(-(-len(inv) // 4), len(pool))
-    order = sorted(pool, key=lambda p: (last.get(p, ""), p))
-    slice_pkgs, rest = order[:width], order[width:width + width]
+    slice_pkgs = rotate(pool, relay_next_start(text), width)
+    rest = [pool[(pool.index(slice_pkgs[-1]) + 1) % len(pool)]] if slice_pkgs else []
     never = [p for p in pool if p not in last]
     findings = [("slice", "%s: no docker-teardown token in the relay" % p) for p in never]
     summary = ("%d packages, slice of %d, untested %d, oldest %s"
