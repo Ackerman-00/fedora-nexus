@@ -1,5 +1,5 @@
 Name:           gpu-screen-recorder
-Version:        6.2.0
+Version:        6.2.1
 Release:        1%{?dist}
 Summary:        A shadowplay-like screen recorder for Linux. The fastest screen recorder for Linux
 
@@ -85,5 +85,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 /usr/lib/modprobe.d/gsr-nvidia.conf
 
 %changelog
-* Sat Nov 28 2026 Ackerman-00 <no-reply> - 6.2.0-1
-- Update to version 6.2.0
+* Tue Dec 01 2026 Ackerman-00 <no-reply> - 6.2.1-1
+- Update to version 6.2.1
