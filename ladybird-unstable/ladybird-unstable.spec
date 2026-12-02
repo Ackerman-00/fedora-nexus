@@ -8,7 +8,7 @@
 
 Name:           ladybird-unstable
 Version:        0.0.0
-Release:        55.20261202gitd84f416%{?dist}
+Release:        56.20261202gitd84f416%{?dist}
 Summary:        Truly independent web browser (git master; unstable)
 License:        BSD-2-Clause
 URL:            https://ladybird.org
@@ -116,7 +116,7 @@ cp -p %{SOURCE5} Meta/CMake/vcpkg/overlay-ports/harfbuzz/usage
 export VCPKG_FORCE_SYSTEM_BINARIES=1
 python3 Meta/ladybird.py vcpkg --preset Release
 # x86-64-v2: upstream defaults to -march=native, which bakes the builder's AVX-512 into published code
-cmake --preset Release -S . -B Build/release -DBUILD_TESTING=OFF -DENABLE_INSTALL_FREEDESKTOP_FILES=OFF -DCMAKE_INSTALL_PREFIX=/opt/ladybird -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=OFF -DLADYBIRD_BASELINE_CPU_TARGET=ON
+cmake --preset Release -S . -B Build/release -DBUILD_TESTING=OFF -DENABLE_INSTALL_FREEDESKTOP_FILES=OFF -DCMAKE_INSTALL_PREFIX=/opt/ladybird -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=OFF -DLADYBIRD_BASELINE_CPU_TARGET=ON -Wno-error=unused-but-set-variable
 grep -q -- '-march=x86-64-v2' Build/release/build.ninja || {
   echo 'ERROR: x86-64-v2 baseline missing from the build' >&2
   exit 1
@@ -185,6 +185,10 @@ gtk-update-icon-cache -q %{_datadir}/icons/hicolor 2>/dev/null || :
 gtk-update-icon-cache -q %{_datadir}/icons/hicolor 2>/dev/null || :
 
 %changelog
+* Wed Dec 02 2026 Ackerman-00 <no-reply> - 0.0.0-56.20261202gitd84f416
+- Fix -Werror=unused-but-set-variable on fedora 43: add -Wno-error=unused-but-set-variable
+  to the cmake preset to allow building on the older F43 toolchain while keeping the
+  upstream constexpr as-is; f45/f44/rawhide already green.
 * Wed Dec 02 2026 Ackerman-00 <no-reply> - 0.0.0-55.20261202gitd84f416
 - Build the camera server: declare the pkgconfig modules its CMake requires
   (libpipewire-0.3, dbus-1, gio-2.0/gio-unix-2.0, libedit), so configure stops
