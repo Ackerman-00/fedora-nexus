@@ -8,7 +8,7 @@
 
 Name:           ladybird-unstable
 Version:        0.0.0
-Release:        54.20261202gitd84f416%{?dist}
+Release:        55.20261202gitd84f416%{?dist}
 Summary:        Truly independent web browser (git master; unstable)
 License:        BSD-2-Clause
 URL:            https://ladybird.org
@@ -55,11 +55,14 @@ BuildRequires:  binutils
 BuildRequires:  ccache
 BuildRequires:  cmake
 BuildRequires:  curl
+BuildRequires:  dbus-devel
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  git
+BuildRequires:  glib2-devel
 BuildRequires:  glslang
 BuildRequires:  libdrm-devel
+BuildRequires:  libedit-devel
 BuildRequires:  liberation-sans-fonts
 BuildRequires:  libglvnd-devel
 BuildRequires:  libtool
@@ -73,6 +76,7 @@ BuildRequires:  perl-FindBin
 BuildRequires:  perl-IPC-Cmd
 BuildRequires:  perl-lib
 BuildRequires:  perl-Time-Piece
+BuildRequires:  pipewire-devel
 BuildRequires:  pulseaudio-libs-devel
 BuildRequires:  python3
 BuildRequires:  qt6-qtbase-private-devel
@@ -181,6 +185,11 @@ gtk-update-icon-cache -q %{_datadir}/icons/hicolor 2>/dev/null || :
 gtk-update-icon-cache -q %{_datadir}/icons/hicolor 2>/dev/null || :
 
 %changelog
+* Wed Dec 02 2026 Ackerman-00 <no-reply> - 0.0.0-55.20261202gitd84f416
+- Build the camera server: declare the pkgconfig modules its CMake requires
+  (libpipewire-0.3, dbus-1, gio-2.0/gio-unix-2.0, libedit), so configure stops
+  failing on libpipewire-0.3 that only arrived transitively before
+
 * Wed Dec 02 2026 Ackerman-00 <no-reply> - 0.0.0-54.20261202gitd84f416
 - Refresh snapshot 0c63934 -> d84f416 (upstream commit dated 2026-12-02T12:38:49Z)
 
