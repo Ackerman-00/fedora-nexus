@@ -1,16 +1,16 @@
-%global commit          0c766c165c15fa990d316081e762044cbb3bdc65
+%global commit          ed365d282a78d0950c5fde55b716a6897db9e2ca
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261129054923
+%global gitdate         20261202103215
 
 Name:           noctalia-greeter
-Version:        1.7.1^%{gitdate}git%{shortcommit}
-Release:        2%{?dist}
+Version:        1.7.2^%{gitdate}git%{shortcommit}
+Release:        1%{?dist}
 Summary:        Login greeter for greetd with the Noctalia Shell look and feel
 
 License:        MIT AND Apache-2.0
 URL:            https://github.com/noctalia-dev/noctalia-greeter
 Source0:        %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
-# sha256: b143d33c6ebbc70ec6bdd2c2040ddb8e5c15514a5f6ba00dd55256df9fa8cc9d
+# sha256: 313a7701a03c3bf2613e06421dda45878e7b3403a5852fa92aeec24aaa64e335
 Source1:        https://raw.githubusercontent.com/google/wuffs/a14745aa458fd2b2785034efa04eab3c7b5b91e0/LICENSE-APACHE
 # sha256: 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
 Source2:        https://raw.githubusercontent.com/google/wuffs/a14745aa458fd2b2785034efa04eab3c7b5b91e0/LICENSE-MIT
@@ -152,8 +152,5 @@ if [ "$1" -eq 0 ] && [ -L /etc/systemd/system/display-manager.service ]; then
 fi
 
 %changelog
-* Mon Nov 30 2026 Ackerman-00 <no-reply> - 1.7.1^20261129054923git0c766c1-2
-- Build for the distro CPU baseline instead of upstream -march=native/-mtune=native, and fail the build if native leaks back: a COPR builder with AVX-512 would otherwise bake it into published code
-- Declare pkgconfig(epoxy), which a required upstream dependency() demands
-* Sun Nov 29 2026 Ackerman-00 <no-reply> - 1.7.1^20261129054923git0c766c1-1
-- Nightly sync with upstream main branch (Commit: 0c766c1)
+* Wed Dec 02 2026 Ackerman-00 <no-reply> - 1.7.2^20261202103215gited365d2-1
+- Nightly sync with upstream main branch (Commit: ed365d2)

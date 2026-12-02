@@ -1,10 +1,10 @@
-%global commit          12a0bdca2d3bfdd0ba837d6e4aaed8d9840ec93a
+%global commit          f3803323d16fb61b64784444e7c97047c50cd718
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261129054927
+%global gitdate         20261201175626
 
 Name:           xdg-desktop-portal-umbriel-git
 Version:        0.1.0^%{gitdate}git%{shortcommit}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        XDG Desktop Portal backend for Umbriel
 
 License:        MIT
@@ -91,7 +91,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %config(noreplace) %{_datadir}/xdg-desktop-portal/umbriel-portals.conf
 
 %changelog
-* Mon Nov 30 2026 Ackerman-00 <no-reply> - 0.1.0^20261129054927git12a0bdc-2
-- Declare the six required dependencies the spec was getting transitively: epoxy, libjxl, libjxl_threads, librsvg-2.0, libwebp, libwebpdemux
-* Sun Nov 29 2026 Ackerman-00 <no-reply> - 0.1.0^20261129054927git12a0bdc-1
-- Nightly sync with upstream main branch (Commit: 12a0bdc)
+* Wed Dec 02 2026 Ackerman-00 <no-reply> - 0.1.0^20261201175626gitf380332-1
+- Nightly sync with upstream main branch (Commit: f380332)

@@ -3,16 +3,16 @@
 %global debug_package %{nil}
 
 Name:           sonora
-Version:        0.51.0
-Release:        2%{?dist}
+Version:        0.51.1
+Release:        1%{?dist}
 Summary:        Native music streaming client
 
 License:        GPL-3.0-or-later AND OFL-1.1 AND ISC AND MIT AND Apache-2.0 AND CC-BY-4.0
 URL:            https://github.com/sonorahq/sonora
 Source0:        %{url}/releases/download/v%{version}/sonora-v%{version}-x86_64-unknown-linux-gnu
-# sha256: 5f5d19de73f6b2fcf001e5d412015bb7710fddecb54a6dc5599c4ffaaca455b1
+# sha256: b4ee763c06fb1bbf0e5243bd3172b9f2adfec99a58c486abfe2979a456814224
 Source1:        %{url}/archive/refs/tags/v%{version}.tar.gz
-# sha256: af7b15060010f966630666214a21a1b7004c39d8c9a9c3e02e8510425960f5fa
+# sha256: 42f7f53fb5e58abb1077f6ef2ddcd2ee72eacb9e75c3f252a79ebcc046093bd7
 
 ExclusiveArch:  x86_64
 
@@ -114,10 +114,5 @@ esac
 %{_metainfodir}/%{appid}.metainfo.xml
 
 %changelog
-* Sat Nov 28 2026 Ackerman-00 <no-reply> - 0.51.0-2
-- Fix the metainfo path upstream moved to packaging/flatpak
-- Ship docs/THIRD-PARTY.md, the 22x22 icon and the generated shell completions
-- Declare the dlopened Vulkan, Wayland and fontconfig runtime deps
-
-* Sat Nov 28 2026 Ackerman-00 <no-reply> - 0.51.0-1
+* Wed Dec 02 2026 Ackerman-00 <no-reply> - 0.51.1-1
 - Repackage the upstream prebuilt x86_64 binary
