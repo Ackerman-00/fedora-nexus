@@ -329,6 +329,22 @@ check("rotate: a missing pointer starts at the top", hunt.rotate(POOL, None, 2),
 check("rotate: width is capped by the pool", hunt.rotate(POOL, "a", 9), POOL)
 check("rotate: empty pool", hunt.rotate([], "a", 3), [])
 
+TAG_PREFIXES = [
+    ("Source0: https://github.com/CodebuffAI/codebuff-community/releases/download/freebuff-v%{version}/freebuff-linux-x64.tar.gz\n",
+     "freebuff-v"),
+    ("Source0: https://github.com/o/r/releases/download/v%{version}/x.tar.gz\n", "v"),
+    ("Source0: https://github.com/o/r/releases/download/freebuff-desktop-v0.0.208/x.deb\n", ""),
+    ("Source0: https://example.org/x%{version}.tar.gz\n", ""),
+]
+for text, want in TAG_PREFIXES:
+    check("source_tag_prefix: %r" % text[:50], hunt.source_tag_prefix(text), want)
+
+FAMILY = ["freebuff-v0.2.36", "freebuff-v0.2.38", "freebuff-v0.2.40-beta1", "freebuff-desktop-v9.9.9"]
+check("tag family ignores another product's tags and pre-releases",
+      hunt.highest_stable_tag([n.split("freebuff-v", 1)[1] for n in FAMILY
+                               if n.startswith("freebuff-v") and "beta" not in n]),
+      "0.2.38")
+
 RELAYS = [
     ("teardown-slice: a b | next-start: c\nenclosing\n", "c"),
     ("docker-teardown: a x | 2026-12-01\nteardown-slice: a b | next-start: 0.2\n", "0.2"),

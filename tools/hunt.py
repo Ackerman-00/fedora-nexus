@@ -527,6 +527,37 @@ def asset_regex(asset_pattern):
     return re.compile("^" + ".+".join(re.escape(p) for p in parts) + "$")
 
 
+def source_tag_prefix(txt):
+    """Literal tag prefix a Source0 release path declares before %{version}.
+
+    A repo that ships several products tags each family separately
+    (freebuff-v*, freebuff-desktop-v*, codebuff v*), so the newest release
+    of the repo is not the newest release of the packaged product.
+    """
+    m = re.search(r"https://github\.com/[^/\s]+/[^/\s]+/releases/download/([^/\s]+)/", txt)
+    if not m or "%{" not in m.group(1):
+        return ""
+    return m.group(1).split("%{", 1)[0]
+
+
+def tag_family_release(owner, repo, prefix):
+    """Newest stable tag carrying a Source0's own tag prefix."""
+    cmd = "git ls-remote --tags %s/%s refs/tags/%s*" % (owner, repo, prefix)
+    out = subprocess.run(["git", "ls-remote", "--tags",
+                          "https://github.com/%s/%s.git" % (owner, repo),
+                          "refs/tags/%s*" % prefix],
+                         capture_output=True, text=True, timeout=90).stdout
+    names = []
+    for line in out.splitlines():
+        if "refs/tags/" not in line:
+            continue
+        name = line.split("refs/tags/", 1)[1].replace("^{}", "")
+        if re.search(r"(alpha|beta|rc\d*|[-.]pre|[-.]dev|nightly|canary)", name, re.I):
+            continue
+        names.append(name[len(prefix):] if name.startswith(prefix) else name)
+    return highest_stable_tag(names), cmd
+
+
 def github_asset_release(owner, repo, asset_pattern):
     """Newest GitHub release whose assets carry the artifact this spec packs.
 
@@ -687,9 +718,16 @@ def probe_upstream(sp):
                             % (owner, repo), "")
         return (pkg, head[:7], head == commit,
                 "git ls-remote %s/%s HEAD" % (owner, repo), "")
-    asset = re.search(r"https://github\.com/([^/\s]+)/([^/\s]+)/releases/download/[^/\s]+/(\S+)", txt)
+    asset = re.search(r"https://github\.com/([^/\s]+)/([^/\s]+)/releases/download/([^/\s]+)/(\S+)", txt)
     if asset and forge == "github":
-        atag, acmd = github_asset_release(asset.group(1), asset.group(2), asset.group(3))
+        prefix = source_tag_prefix(txt)
+        if prefix and prefix not in ("v",):
+            atag, acmd = tag_family_release(asset.group(1), asset.group(2), prefix)
+            if not atag:
+                return (pkg, "", None, acmd,
+                        "no stable tag in the Source0 tag family %s*" % prefix)
+        else:
+            atag, acmd = github_asset_release(asset.group(1), asset.group(2), asset.group(4))
         if atag:
             aref = strip_packaging(str(atag).lstrip("v"))
             ok = not (re.search(r"\d", ver) and re.search(r"\d", aref) and not vge(ver, aref))
