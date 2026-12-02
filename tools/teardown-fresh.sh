@@ -79,17 +79,27 @@ if [ "$ELECTRON" = 1 ]; then
 fi
 
 echo "INSTALLING $PKG on fedora:$CH ($(date -u +%H:%M:%SZ))"
+# a mirror race fails the solver, not the package: retry the same RPMs
+inst=""
+for attempt in 1 2 3; do
 inst=$(docker run --rm $SECOPT -v "$OUTDIR:/rpms:ro" "registry.fedoraproject.org/fedora:$CH" bash -lc "
 dnf -y -q --setopt=gpgcheck=0 install dnf-plugins-core $EXTRAPKG >/dev/null 2>&1
 dnf -y -q --setopt=gpgcheck=0 copr enable ackerman/nexus >/dev/null 2>&1
 echo '--- install ---'
-dnf -y --setopt=gpgcheck=0 --setopt=install_weak_deps=False install /rpms/*.rpm 2>&1 | tail -2
-echo INSTALL_EXIT=\${PIPESTATUS[0]}
+dnf -y --setopt=gpgcheck=0 --setopt=install_weak_deps=False install /rpms/*.rpm > /tmp/i.log 2>&1; irc=\$?
+echo INSTALL_EXIT=\$irc
+if [ \$irc -ne 0 ]; then grep -aE 'Problem|nothing provides|conflicting|no match|Error' /tmp/i.log | head -3; else tail -2 /tmp/i.log; fi
 rpm -V $RPMN && echo RPMV_OK
 echo '--- smoke ---'
 $SMOKE_RUN
 " 2>&1)
 printf '%s\n' "$inst"
+grep -q 'INSTALL_EXIT=0' <<< "$inst" && break
+if [ "$attempt" -lt 3 ]; then
+  echo "INSTALL_RETRY=$attempt (install failed, retrying the same RPMs in a fresh container)"
+  sleep 15
+fi
+done
 
 iok=FAIL; grep -q 'INSTALL_EXIT=0' <<< "$inst" && grep -q 'RPMV_OK' <<< "$inst" && iok=PASS
 sok=FAIL
