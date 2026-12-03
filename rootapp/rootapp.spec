@@ -4,7 +4,7 @@
 %global __provides_exclude_from ^/opt/rootapp/.*$
 
 Name:           rootapp
-Version:        0.9.167
+Version:        0.9.171
 Release:        1%{?dist}
 Summary:        Root App is a new Discord alternative, designed for gaming communities and large online groups
 
@@ -13,9 +13,9 @@ URL:            https://www.rootapp.com
 ExclusiveArch:  x86_64
 
 Source0:        https://installer.rootapp.com/installer/Linux/X64/Root.AppImage
-# sha256: 90069e784079a903640985f41113ba208a410f30aec6dad5237d58a62d4cbcd8
-# content-length: 512948728
-# last-modified: Tue, 24 Nov 2026 21:43:20 GMT
+# sha256: f53398fe2000daaca14a6e08f86f5715a8e9f6480feeb8e57ccd9394c303c9d0
+# content-length: 256416248
+# last-modified: Thu, 03 Dec 2026 08:42:01 GMT
 
 BuildRequires:  binutils
 BuildRequires:  squashfs-tools
@@ -139,5 +139,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_datadir}/pixmaps/rootapp.png
 
 %changelog
-* Wed Nov 25 2026 Ackerman-00 <no-reply> - 0.9.167-1
-- Auto-update to 0.9.167 via update.sh
+* Thu Dec 03 2026 Ackerman-00 <no-reply> - 0.9.171-1
+- Auto-update to 0.9.171 via update.sh
