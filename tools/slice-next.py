@@ -67,7 +67,7 @@ def inventory(root):
 
 
 def ledger(text):
-    """The newest teardown-slice line: (packages, next-start).
+    """The newest teardown-slice line: (packages, next-start or None).
 
     The relay is newest-block-first, so the newest slice is the first
     teardown-slice line in the file.
@@ -79,6 +79,22 @@ def ledger(text):
             match = re.search(r"next-start:\s*([A-Za-z0-9._+-]+)", tail)
             return pkgs.split(), (match.group(1) if match else None)
     return [], None
+
+
+def rotation_start(pkgs, slice_pkgs, recorded):
+    """Where this run's slice starts.
+
+    A recorded next-start wins. A newest slice line that omits it still names
+    the packages torn down, so the rotation continues after that slice's last
+    package instead of restarting at the first package.
+    """
+    if recorded and recorded in pkgs:
+        return recorded
+    if slice_pkgs:
+        after = following(pkgs, slice_pkgs)
+        if after:
+            return after
+    return pkgs[0] if pkgs else None
 
 
 def min_slice(total):
@@ -114,8 +130,9 @@ def main(argv=None):
         return 2
 
     recorded = None
+    recorded_slice = []
     if os.path.exists(a.relay):
-        _prev, recorded = ledger(open(a.relay, encoding="utf-8").read())
+        recorded_slice, recorded = ledger(open(a.relay, encoding="utf-8").read())
 
     if a.check:
         proposed = [p for p in re.split(r"[,\s]+", a.check.strip()) if p]
@@ -131,7 +148,7 @@ def main(argv=None):
         print("PASS: slice of %d covers the fleet in %d runs" % (len(set(proposed)), RUNS_PER_FLEET))
         return 0
 
-    start = a.start or recorded or pkgs[0]
+    start = a.start or rotation_start(pkgs, recorded_slice, recorded) or pkgs[0]
     size = a.size or min_slice(len(pkgs))
     minutes = build_minutes()
     over = over_budget(pkgs, minutes)

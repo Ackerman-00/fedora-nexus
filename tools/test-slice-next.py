@@ -53,6 +53,20 @@ class LedgerTest(unittest.TestCase):
     def test_next_start_absent(self):
         self.assertEqual(S.ledger("teardown-slice: a b |\n"), (["a", "b"], None))
 
+    def test_line_without_next_start_continues_after_the_slice(self):
+        # a writer that omits next-start must not reset the rotation to the
+        # first package; the slice names where it stopped
+        pkgs = ["a", "b", "c", "d"]
+        self.assertEqual(S.rotation_start(pkgs, ["a", "b", "c"], None), "d")
+
+    def test_recorded_next_start_wins(self):
+        pkgs = ["a", "b", "c", "d"]
+        self.assertEqual(S.rotation_start(pkgs, ["a", "b"], "d"), "d")
+
+    def test_unknown_recorded_start_falls_back_to_after_the_slice(self):
+        pkgs = ["a", "b", "c", "d"]
+        self.assertEqual(S.rotation_start(pkgs, ["b", "c"], "gone"), "d")
+
 
 class SliceTest(unittest.TestCase):
     def test_starts_at_next_start_and_wraps(self):
