@@ -8,7 +8,7 @@
 
 Name:           ladybird-unstable
 Version:        0.0.0
-Release:        56.20261202gitd84f416%{?dist}
+Release:        57.20261202gitd84f416%{?dist}
 Summary:        Truly independent web browser (git master; unstable)
 License:        BSD-2-Clause
 URL:            https://ladybird.org
@@ -101,6 +101,9 @@ Ladybird browser built from the git master branch (unstable).
 # cargo >= 1.100 nests build-script output as <crate>/<hash>/run/root-output; upstream glob still matches the old <crate>-<hash>/root-output
 sed -i 's|${CRATE_NAME}-\*/root-output")|${CRATE_NAME}-*/root-output" "${CARGO_BUILD_SCRIPT_DIR}/${CRATE_NAME}/*/run/root-output")|' Meta/CMake/sync_rust_ffi_header.cmake
 grep -q 'run/root-output' Meta/CMake/sync_rust_ffi_header.cmake
+# GCC 15 reads a constexpr read only inside a generic lambda as set-but-unused; GCC 16 does not
+sed -i 's/static constexpr int max_row_index = 1.000.000;/&\n    (void)max_row_index;/' UI/Qt/AccessibilityInterface.cpp
+grep -q '(void)max_row_index;' UI/Qt/AccessibilityInterface.cpp
 %if 0%{?fedora} < 45
 tar -xzf %{SOURCE7} && mv icu-release-78.3 icu
 %endif
@@ -116,7 +119,7 @@ cp -p %{SOURCE5} Meta/CMake/vcpkg/overlay-ports/harfbuzz/usage
 export VCPKG_FORCE_SYSTEM_BINARIES=1
 python3 Meta/ladybird.py vcpkg --preset Release
 # x86-64-v2: upstream defaults to -march=native, which bakes the builder's AVX-512 into published code
-cmake --preset Release -S . -B Build/release -DBUILD_TESTING=OFF -DENABLE_INSTALL_FREEDESKTOP_FILES=OFF -DCMAKE_INSTALL_PREFIX=/opt/ladybird -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=OFF -DLADYBIRD_BASELINE_CPU_TARGET=ON -Wno-error=unused-but-set-variable
+cmake --preset Release -S . -B Build/release -DBUILD_TESTING=OFF -DENABLE_INSTALL_FREEDESKTOP_FILES=OFF -DCMAKE_INSTALL_PREFIX=/opt/ladybird -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=OFF -DLADYBIRD_BASELINE_CPU_TARGET=ON
 grep -q -- '-march=x86-64-v2' Build/release/build.ninja || {
   echo 'ERROR: x86-64-v2 baseline missing from the build' >&2
   exit 1
@@ -185,6 +188,10 @@ gtk-update-icon-cache -q %{_datadir}/icons/hicolor 2>/dev/null || :
 gtk-update-icon-cache -q %{_datadir}/icons/hicolor 2>/dev/null || :
 
 %changelog
+* Thu Dec 03 2026 Ackerman-00 <no-reply> - 0.0.0-57.20261202gitd84f416
+- Fix the fedora-43 build: mark the constexpr GCC 15 wrongly reports as set but unused,
+  and drop -Wno-error=unused-but-set-variable from the cmake command line, where cmake
+  reads it as its own warning flag and rawhide's cmake 4 rejects it
 * Wed Dec 02 2026 Ackerman-00 <no-reply> - 0.0.0-56.20261202gitd84f416
 - Fix -Werror=unused-but-set-variable on fedora 43: add -Wno-error=unused-but-set-variable
   to the cmake preset to allow building on the older F43 toolchain while keeping the
