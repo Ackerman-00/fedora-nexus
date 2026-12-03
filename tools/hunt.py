@@ -1237,6 +1237,8 @@ def supported_releases(readme_text):
     if not m:
         return (None, None)
     line = m.group(1).replace("\n> ", " ")
+    # the claim is the first sentence; later sentences record EOL dates
+    line = re.split(r"(?<=[a-z0-9)])\.\s", line, maxsplit=1)[0]
     rawhide_nums = set()
     for rm in re.finditer(r"rawhide[^.\n]*", line, re.I):
         rawhide_nums.update(int(x) for x in re.findall(r"\b(\d{2})\b", rm.group(0)))
