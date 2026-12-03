@@ -35,7 +35,7 @@ READMES = [
     ("> **Supported releases:** Fedora 44 and Rawhide (x86_64). Rawhide is Fedora 45.\n>\n",
      ({44}, True)),
     ("> **Supported releases:** Fedora 44, 45 and Rawhide (x86_64), exactly the three\n"
-     "> chroots this COPR builds. Fedora 43 reached end-of-life on 2026-12-02, so its\n"
+     "> chroots this COPR builds. Fedora 42 reached end-of-life on 2026-06-02, so its\n"
      "> chroot is disabled.\n>\n", ({44, 45}, True)),
 ]
 for text, want in READMES:
