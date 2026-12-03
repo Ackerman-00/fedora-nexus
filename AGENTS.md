@@ -95,21 +95,19 @@ If the agent skips the dependency table, the job fails and the next run retries 
 - Fedora 45 = current stable (announced 2026-11-03: releases/45/Everything + Server
   trees carry fedora-release-45-13, repomd revision 1793218669; fedoraproject.org
   front page announced "Fedora Linux 45 released"). Fedora 44 maintained
-  (EOL ~2027-06-02). Fedora 43 is EOL as of 2026-12-02
-  (forge.fedoraproject.org/releng/tickets/issues/13588, read 2026-12-03);
-  its COPR chroot is still enabled, so retire it the next time the chroot
-  list is edited. Rawhide = F46
+  (EOL ~2027-06-02). Fedora 43 reached EOL on 2026-12-02
+  (forge.fedoraproject.org/releng/tickets/issues/13588, read 2026-12-03) and
+  its COPR chroot was disabled the same day. Rawhide = F46
   (fedora-release-46-0.1 in development/rawhide/). Expected content of the
   F45 wave: GNOME 51, GCC 16.2, RPM 6.1, Python 3.15, OpenSSL 4.0. COPR
-  chroots fedora-43/44/45-x86_64 + fedora-rawhide-x86_64 match this —
-  query the COPR project API every run. (Re-verified 2026-11-07.)
+  chroots fedora-44/45-x86_64 + fedora-rawhide-x86_64 match this —
+  query the COPR project API every run. (Re-verified 2026-12-03.)
 - Where the Fedora dates can be read from (2026-11-18): fedorapeople.org and
   docs.fedoraproject.org both answer the Anubis bot challenge to automated
   clients, so the readable source is `https://endoflife.date/api/fedora.json`.
-  It puts F43 EOL at 2026-12-01 where this file says 2026-12-09; keep the
-  later date, because a chroot disabled a week early costs builds and either
-  date leaves F43 valid today.
-- RPM 6.0 (F43+, multi-key signing) / 6.1 (F45 beta); rpmlint 2.9–2.10
+  It reports F43 eol 2026-12-01, F44 eol 2027-06-02 and F45 eol 2027-12-08;
+  the releng ticket's 2026-12-02 is the date the release actually ended.
+- RPM 6.0 (F44+, multi-key signing) / 6.1 (F45); rpmlint 2.9–2.10
   current. The Layer 2 toolchain above remains the excellence floor.
 - Repology API: bulk clients must send a User-Agent and stay ≤1 req/s.
   OSV.dev `v1/querybatch` takes up to 1000 queries per POST, no auth.

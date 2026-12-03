@@ -24,27 +24,27 @@ def check(name, got, want):
 
 
 READMES = [
-    ("> **Supported releases:** Fedora 43, 44, 45 and Rawhide (x86_64), exactly the\n"
-     "> four chroots this COPR builds.\n>\n", ({43, 44, 45}, True)),
+    ("> **Supported releases:** Fedora 44, 45 and Rawhide (x86_64), exactly the\n"
+     "> three chroots this COPR builds.\n>\n", ({44, 45}, True)),
     ("> **Supported releases:** Fedora 44 and Rawhide (x86_64).\n>\n", ({44}, True)),
-    ("> **Supported releases:** Fedora 43.\n>\n", ({43}, False)),
+    ("> **Supported releases:** Fedora 44.\n>\n", ({44}, False)),
     ("no support line here\n", (None, None)),
-    ("> **Supported releases:** Fedora 43, 44, 45 and Rawhide (x86_64). Fedora 45 is\n"
+    ("> **Supported releases:** Fedora 44, 45 and Rawhide (x86_64). Fedora 45 is\n"
      "> current stable; Rawhide is Fedora 46 (`fedora-release-46-0.1`).\n>\n",
-     ({43, 44, 45}, True)),
+     ({44, 45}, True)),
     ("> **Supported releases:** Fedora 44 and Rawhide (x86_64). Rawhide is Fedora 45.\n>\n",
      ({44}, True)),
 ]
 for text, want in READMES:
     check("parse %r" % text[:40], hunt.supported_releases(text), want)
 
-check("in-sync", hunt.chroot_doc_findings({43, 44, 45}, True, {43, 44, 45}, True), [])
+check("in-sync", hunt.chroot_doc_findings({44, 45}, True, {44, 45}, True), [])
 check("undocumented chroot",
-      [f[1] for f in hunt.chroot_doc_findings({43, 44, 45}, True, {44, 45}, True)],
-      ["F43 chroot builds but README does not list it"])
+      [f[1] for f in hunt.chroot_doc_findings({44, 45}, True, {45}, True)],
+      ["F44 chroot builds but README does not list it"])
 check("phantom release",
-      [f[1] for f in hunt.chroot_doc_findings({44}, True, {43, 44}, True)],
-      ["README lists F43 but no chroot builds it"])
+      [f[1] for f in hunt.chroot_doc_findings({44}, True, {44, 46}, True)],
+      ["README lists F46 but no chroot builds it"])
 check("rawhide drift",
       [f[1] for f in hunt.chroot_doc_findings({44}, False, {44}, True)],
       ["rawhide chroot=False, README rawhide=True"])

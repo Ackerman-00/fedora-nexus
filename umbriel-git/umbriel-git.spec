@@ -6,7 +6,7 @@
 
 Name:           umbriel-git
 Version:        0.1.0^%{gitdate}git%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Wayland compositor with scrolling and dwindle layouts
 
 License:        MIT
@@ -31,11 +31,7 @@ BuildRequires:  pkgconfig(libinput) >= 1.29
 BuildRequires:  pkgconfig(libei-1.0) >= 1.3
 BuildRequires:  pkgconfig(libeis-1.0) >= 1.3
 BuildRequires:  pkgconfig(pixman-1) >= 0.43.0
-%if 0%{?fedora} >= 44
 BuildRequires:  pkgconfig(libdisplay-info) >= 0.3.0
-%else
-BuildRequires:  pkgconfig(libdisplay-info) >= 0.2.0
-%endif
 BuildRequires:  pkgconfig(libdrm) >= 2.4.129
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(cairo)
@@ -96,9 +92,6 @@ fi
 KMSBLOCK
 sed -i '1r /tmp/umbriel-kmscon-block' data/start-umbriel.in
 sh -n data/start-umbriel.in
-%if 0%{?fedora} == 43
-sed -i "s/dependency('libdisplay-info', version: '>=0.3.0')/dependency('libdisplay-info', version: '>=0.2.0')/" meson.build
-%endif
 
 %build
 %meson -Db_lto=true -Dtests=disabled -Dharness=disabled -Dlocaled=enabled \
@@ -134,5 +127,10 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_prefix}/lib/dinit.d/user/umbriel-session
 
 %changelog
+* Thu Dec 03 2026 Ackerman-00 <no-reply> - 0.1.0^20261203152050git4681043-2
+- Require libdisplay-info >= 0.3.0 everywhere and drop the Fedora 43 meson
+  floor rewrite: Fedora 44 already ships 0.3.0, and Fedora 43 is EOL with its
+  COPR chroot disabled.
+
 * Thu Dec 03 2026 Ackerman-00 <no-reply> - 0.1.0^20261203152050git4681043-1
 - Nightly sync with upstream main branch (Commit: 4681043)

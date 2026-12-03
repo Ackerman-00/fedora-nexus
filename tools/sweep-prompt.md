@@ -229,7 +229,7 @@ CONTEXT
 - Builds happen in COPR (external), in the chroots the project has
   enabled. NEVER hardcode this list: discover it every run via
   GET https://copr.fedorainfracloud.org/api_3/project?ownername=ackerman&projectname=nexus
-  (chroot_repos keys; as of 2026-09-30: fedora-43/44/45-x86_64 +
+  (chroot_repos keys; as of 2026-12-03: fedora-44/45-x86_64 +
   fedora-rawhide-x86_64), see CURRENT FEDORA RELEASES below.
   COPR is configured to auto-trigger builds on every push to the
   main branch, so pushing a fixed spec file IS how you trigger
@@ -1065,8 +1065,8 @@ you touch, plus a rotating sample of at least 5 others.
          https://download.copr.fedorainfracloud.org/results/ackerman/nexus/<chroot>/<buildid>-<pkg>/results.json
          (and <buildid>-<pkg>/build.log.gz etc. still serve);
      (chroot = any key of chroot_repos from the project API -
-     fedora-43/44/45-x86_64 + fedora-rawhide-x86_64 as of
-     2026-10-04; discover it fresh every run)
+     fedora-44/45-x86_64 + fedora-rawhide-x86_64 as of
+     2026-12-03; discover it fresh every run)
   b. REAL INSTALL TEST IN A CLEAN FEDORA CONTAINER. You need a
      working container runtime on the runner. Docker is
      preinstalled on the ubuntu-24.04 runner (never assume
@@ -1339,7 +1339,7 @@ time. Do this every run:
      and INSTALLS on it too, and update README.md (supported
      releases + install instructions). Do not claim support
      for releases you do not build on.
-  d. If a release went EOL (e.g. Fedora 43 EOL ~Dec 2026, one
+  d. If a release went EOL (e.g. Fedora 43 went EOL 2026-12-02, one
      month after Fedora 45 GA): stop treating its chroot as a
      requirement and remove it from README; disable the chroot
      in COPR if possible so builds do not fail pointlessly.
@@ -2381,5 +2381,5 @@ now reads the cells. Write what you observed.
 - Verify against both paths: a system with RPM Fusion enabled, and a system with
   only normal Fedora packages installed. A solver error on either side (for
   example "nothing provides `libffmpeg.so()(64bit)`") means the spec is wrong.
-- Repeat this compatibility check for Fedora 43, 44, 45, and Rawhide before
+- Repeat this compatibility check for Fedora 44, 45, and Rawhide before
   pushing a repack.

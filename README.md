@@ -30,14 +30,15 @@ sudo dnf copr enable ackerman/nexus
 sudo dnf install <package-name>
 ```
 
-> **Supported releases:** Fedora 43, 44, 45 and Rawhide (x86_64), exactly the
-> four chroots this COPR builds (project API `chroot_repos`, checked
-> 2026-11-28). Fedora 45 is the current stable release (announced 2026-11-03,
-> end-of-life 2027-12-08 per endoflife.date/api/fedora.json);
-> Rawhide is Fedora 46 (`fedora-release-46-0.1`). Fedora 44 and 43 remain
-> supported; Fedora 43 reaches end-of-life on 2026-12-09, after which its
-> chroot will be disabled. If you are on F43, plan an upgrade to F44 or F45.
-> The COPR project follows Fedora branching automatically.
+> **Supported releases:** Fedora 44, Fedora 45 and Rawhide (x86_64), exactly the
+> three chroots this COPR builds (project API `chroot_repos`, checked
+> 2026-12-03). Fedora 45 is the current stable release (announced 2026-11-03,
+> end-of-life 2027-12-08 per endoflife.date/api/fedora.json); Fedora 44 is
+> maintained (end-of-life 2027-06-02); Rawhide is Fedora 46
+> (`fedora-release-46-0.1`). Fedora 43 reached end-of-life on 2026-12-02 and
+> its chroot is disabled, so no new builds are published for it. If you are
+> still on F43, upgrade to F44 or later. The COPR project follows Fedora
+> branching automatically.
 
 > **Packages Fedora already ships:** `ly` and `python-pydbus` were dropped
 > from this repo on 2026-10-23 because Fedora itself provides them now

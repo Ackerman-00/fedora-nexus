@@ -33,7 +33,7 @@ Development files for %{name}.
 
 %prep
 %autosetup -n vala-panel-appmenu-%{commit} -p1
-# item.h uses uint16_t/uint32_t without stdint.h; F43 glib no longer pulls it in
+# item.h uses uint16_t/uint32_t without stdint.h
 sed -i 's|^#include <stdbool.h>|#include <stdbool.h>\n#include <stdint.h>|' subprojects/appmenu-glib-translator/importer/item.h
 grep -q '^#include <stdint.h>' subprojects/appmenu-glib-translator/importer/item.h
 
