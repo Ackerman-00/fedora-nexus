@@ -50,7 +50,7 @@ sudo dnf install <package-name>
 ## 📦 Packages
 
 <details>
-<summary>Click to expand — 74 packages</summary>
+<summary>Click to expand — 75 packages</summary>
 
 <br />
 
@@ -90,6 +90,7 @@ sudo dnf install <package-name>
 | `ladybird-unstable` | Ladybird browser built from git master (unstable) | Git |
 | `localsend` | Open source cross-platform AirDrop alternative | Stable |
 | `logseq` | Privacy-first, local-first knowledge management and collaboration platform | Stable |
+| `luciole-git` | Native Wayland file manager using Noctalia rendering and controls (Git Snapshot) | Git |
 | `mangowm` | Modern, lightweight, high-performance Wayland compositor built on dwl | Stable |
 | `material-symbols-fonts` | Material Symbols variable icon font by Google | Git |
 | `mixtapes` | Modern, Linux-first YouTube Music player (Git Snapshot) | Git |
