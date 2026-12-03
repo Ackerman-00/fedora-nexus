@@ -5,14 +5,14 @@
 %global __requires_exclude_from ^%{helium_base}/libqt[56]_shim[.]so.*$
 
 Name:               helium-browser
-Version:        0.22.5.1
+Version:        0.22.6.1
 Release:        1%{?dist}
 Summary:            Private, fast, and honest web browser
 
 License:            GPL-3.0-only AND BSD-3-Clause
 URL:                https://github.com/imputnet/helium-linux
 Source0:            https://github.com/imputnet/helium-linux/releases/download/%{version}/helium-%{version}-x86_64_linux.tar.xz
-# sha256: 2d5ba1e03c4da061de9adf2b714b967ab55b7b017b37cd93080fdb97c0038886
+# sha256: 5a482e3c832389a4023b767d98d6711779aa5695fb3960148864a87205cc33b6
 Source1:            https://raw.githubusercontent.com/imputnet/helium-linux/%{version}/package/net.imput.helium.metainfo.xml
 Source2:            https://raw.githubusercontent.com/imputnet/helium-linux/%{version}/LICENSE
 Source3:            https://raw.githubusercontent.com/imputnet/helium-linux/%{version}/LICENSE.ungoogled_chromium
@@ -96,6 +96,6 @@ esac
 %{_datadir}/icons/hicolor/256x256/apps/helium.png
 
 %changelog
-* Thu Nov 26 2026 Ackerman-00 <no-reply> - 0.22.5.1-1
-- Update to upstream release 0.22.5.1 (Chromium 158.0.8127.88, read from the
+* Thu Dec 03 2026 Ackerman-00 <no-reply> - 0.22.6.1-1
+- Update to upstream release 0.22.6.1 (Chromium 158.0.8127.107, read from the
   shipped binary with --version; tarball sha256 verified)
