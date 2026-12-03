@@ -4,11 +4,11 @@
 %global __requires_exclude_from ^/opt/ladybird/.*$
 %global __provides_exclude_from ^/opt/ladybird/.*$
 %global __brp_mangle_shebangs_exclude_from ^/opt/ladybird/.*$
-%global commit         d84f416525487547ce9ccbe974276319935c0802
+%global commit         9dc9c534b443d4957504e43ea4a4715fa453e9f4
 
 Name:           ladybird-unstable
 Version:        0.0.0
-Release:        57.20261202gitd84f416%{?dist}
+Release:        58.20261203git9dc9c53%{?dist}
 Summary:        Truly independent web browser (git master; unstable)
 License:        BSD-2-Clause
 URL:            https://ladybird.org
@@ -188,6 +188,9 @@ gtk-update-icon-cache -q %{_datadir}/icons/hicolor 2>/dev/null || :
 gtk-update-icon-cache -q %{_datadir}/icons/hicolor 2>/dev/null || :
 
 %changelog
+* Thu Dec 03 2026 Ackerman-00 <no-reply> - 0.0.0-58.20261203git9dc9c53
+- Refresh snapshot d84f416 -> 9dc9c53 (upstream commit dated 2026-12-03T17:44:47Z)
+
 * Thu Dec 03 2026 Ackerman-00 <no-reply> - 0.0.0-57.20261202gitd84f416
 - Fix the fedora-43 build: mark the constexpr GCC 15 wrongly reports as set but unused,
   and drop -Wno-error=unused-but-set-variable from the cmake command line, where cmake
