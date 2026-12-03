@@ -95,8 +95,10 @@ If the agent skips the dependency table, the job fails and the next run retries 
 - Fedora 45 = current stable (announced 2026-11-03: releases/45/Everything + Server
   trees carry fedora-release-45-13, repomd revision 1793218669; fedoraproject.org
   front page announced "Fedora Linux 45 released"). Fedora 44 maintained
-  (EOL ~2027-06-02). Fedora 43 supported, EOL 2026-12-09 (fedorapeople F43
-  key tasks) — disable its COPR chroot after 2026-12-09. Rawhide = F46
+  (EOL ~2027-06-02). Fedora 43 is EOL as of 2026-12-02
+  (forge.fedoraproject.org/releng/tickets/issues/13588, read 2026-12-03);
+  its COPR chroot is still enabled, so retire it the next time the chroot
+  list is edited. Rawhide = F46
   (fedora-release-46-0.1 in development/rawhide/). Expected content of the
   F45 wave: GNOME 51, GCC 16.2, RPM 6.1, Python 3.15, OpenSSL 4.0. COPR
   chroots fedora-43/44/45-x86_64 + fedora-rawhide-x86_64 match this —
