@@ -19,6 +19,16 @@ missing_changed_tokens() {
   done
 }
 
+bad_teardown_tokens() {
+  local scope=$1 t_pkg
+  while IFS= read -r t_pkg; do
+    [[ -z "$t_pkg" ]] && continue
+    if [[ ! -d "$t_pkg" ]] || ! compgen -G "$t_pkg/*.spec" >/dev/null; then
+      printf '%s\n' "$t_pkg"
+    fi
+  done < <(printf '%s' "$scope" | grep -oE 'docker-teardown: [A-Za-z0-9._+-]+' | awk '{print $2}' | sort -u)
+}
+
 if [[ "${1:-}" == "--selftest-changed" ]]; then
   rc=0
   good=$'changed: otr\nplan: otr - a - b\ndeps: otr - source: meson.build\nartifact: otr - upstream: https://x - format: tar'
@@ -27,6 +37,16 @@ if [[ "${1:-}" == "--selftest-changed" ]]; then
   [ "$(missing_changed_tokens "$miss" otr | tr '\n' ' ')" = "deps artifact " ] || { echo "FAIL selftest: incomplete scope not reported"; rc=1; }
   [ "$(missing_changed_tokens "$good" other | tr '\n' ' ')" = "plan deps artifact " ] || { echo "FAIL selftest: other package not reported"; rc=1; }
   [ $rc -eq 0 ] && echo "changed-token selftest PASS"
+  exit $rc
+fi
+
+if [[ "${1:-}" == "--selftest-teardown" ]]; then
+  rc=0
+  good=$'docker-teardown: wlroots chroot:44 rpmbuild-bb PASS install PASS smoke PASS | 2026-12-04'
+  typo=$'docker-teardown: umbrial-git chroot:44 rpmbuild-bb PASS install PASS smoke PASS | 2026-12-04'
+  [ -z "$(bad_teardown_tokens "$good")" ] || { echo "FAIL teardown selftest: a real package was reported unknown"; rc=1; }
+  [ "$(bad_teardown_tokens "$typo" | tr '\n' ' ')" = "umbrial-git " ] || { echo "FAIL teardown selftest: a typo token was not rejected"; rc=1; }
+  [ $rc -eq 0 ] && echo "teardown selftest PASS"
   exit $rc
 fi
 
@@ -305,6 +325,11 @@ if [[ -f "$RELAY" ]]; then
     echo "FAIL: NOT COMPLETE -- no docker teardown evidence in THIS run's block"
     FAIL=1
   fi
+  while IFS= read -r t_pkg; do
+    [[ -z "$t_pkg" ]] && continue
+    echo "FAIL: NOT COMPLETE -- docker-teardown token names '$t_pkg', which is not a package directory in this repo (a typo token proves nothing)"
+    FAIL=1
+  done < <(bad_teardown_tokens "$scope")
 else
   echo "FAIL: NOT COMPLETE -- $RELAY missing"
   FAIL=1
