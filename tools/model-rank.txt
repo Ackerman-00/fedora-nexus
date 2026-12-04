@@ -9,8 +9,6 @@ deepseek-v4.1-flash-free
 mimo-v2.6-flash-free
 
 # tier 2 - scored, lower index or single-source
-# AA Intelligence Index 18 - source: artificialanalysis.ai/leaderboards/models, Beam 1.0 - 2026-11-12
-beam-free
 # AA Intelligence Index 14 - source: artificialanalysis.ai/leaderboards/models, Nemotron 3.5 Super VL - 2026-11-12
 nemotron-3.5-super-vl-free
 # AA Coding Index 48.3 estimated, medium confidence; SWE-bench Verified 74.2 vendor - source: Benchgap - 2026-11-09
@@ -45,3 +43,4 @@ hy4-flash-free
 # leader re-read 2026-11-30 (run 46515903430): https://opencode.ai/inference/v1/models serves 110 ids, 11 at zero input price (big-pickle plus the 10 -free ids); jev-1.13-free stays out on the owner veto, so every selectable free id is in this file. llmbenchmark.ai/best/open-weight-coding (read today) keeps DeepSeek-class open weights at the top of the coding board and MiMo-V2.6 next among the free ids; no new free id appeared since the last read. Order stands.
 # leader re-read 2026-12-01 (run 46685491734): https://opencode.ai/inference/v1/models serves 109 ids and the same 11 free ids (10 -free plus big-pickle); jev-1.13-free stays out on the owner veto, so every selectable free id is in this file. llmbenchmark.ai/best/open-weight-coding (read 2026-12-01) puts DeepSeek V4.1 Flash 1017 at 66.8 coding, #4 of 42 open-weight models, with MiMo-V2.6-Flash the next free id; the models above it (Kimi K3.1 Pro 78.9, Qwen3.8 27B 69.7, GLM 5.3 68.5) are not served at zero price on this provider. Order stands.
 # leader re-read 2026-12-02 (run 46895845803): https://opencode.ai/inference/v1/models serves 108 ids; free chat ids unchanged (deepseek-v4.1-flash-free, mimo-v2.6-flash-free, flint-40b-free, hy4-flash-free, iceman-free, seafoam/seaglass-alpha-free, nemotron-3.5-lightning-free, nemotron-3.5-super-vl-free, big-pickle, jev-1.13-free vetoed). Independent boards read today (llmbenchmark.ai, goremy.ai 2026-11-30, gravity.fast 2026-11-21) still put DeepSeek V4.1 Flash 1017 first among free-selectable coding models (LiveBench coding 80.4, Vibe Coding 66.8-70.1) with MiMo-V2.6-Flash next (54.8-55.9); no new free id to tier, so the order stands.
+# leader re-read 2026-12-04 (run 47260102288): https://opencode.ai/inference/v1/models serves 108 ids and the same free roster minus beam-free, which the catalog no longer serves (tools/model-cascade.sh reports it retired), so it is dropped from tier 2. llmbenchmark.ai (read today) keeps DeepSeek V4.1 Flash 1017 first among free-selectable coding models (Vibe Coding 66.9 vs MiMo-V2.6-Flash 54.8; benchlm.ai ranks it #18 at 76.6) and the models above it (Kimi K3.1 Pro 74.1, MiMo-V2.6-Pro 61.7) are not served at zero price here. Order stands.
