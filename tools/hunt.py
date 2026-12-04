@@ -1776,6 +1776,39 @@ def hunt_emails():
             % (seen, len(findings)), note, findings)
 
 
+def basever_findings(upd, spec_txt):
+    """A nightly updater with a hand-written base version stops tracking releases.
+
+    The spec suffix %{gitdate}git%{shortcommit} identifies the snapshot, so a
+    frozen BASE_VER keeps the package below every upstream release without
+    anything failing.
+    """
+    if not re.search(r"^Version:.*\^%\{gitdate\}", spec_txt, re.M):
+        return []
+    m = re.search(r'^BASE_VER="([0-9][0-9.]*)"\s*$', upd, re.M)
+    if not m or m.group(1) == "0":
+        return []
+    return ["BASE_VER hardcoded to %s while the spec tracks git snapshots; "
+            "derive it from the newest upstream tag" % m.group(1)]
+
+
+def hunt_base_ver():
+    """Nightly updaters must not freeze the release base by hand."""
+    findings = []
+    n = 0
+    for sp in specs():
+        pkg = os.path.basename(os.path.dirname(sp))
+        path = os.path.join(os.path.dirname(sp), "update.sh")
+        if not os.path.isfile(path):
+            continue
+        n += 1
+        upd = open(path, encoding="utf-8", errors="replace").read()
+        spec_txt = open(sp, encoding="utf-8", errors="replace").read()
+        findings += [(pkg, msg) for msg in basever_findings(upd, spec_txt)]
+    return ("base-ver", "%d updaters, %d with a frozen snapshot base" % (n, len(findings)),
+            "", findings)
+
+
 def hunt_updaters():
     """Every updater must be able to track the feed its spec pins."""
     findings = []
@@ -1827,7 +1860,7 @@ HUNTS = (hunt_builds, hunt_network_build, hunt_chroots, hunt_copr_config, hunt_u
          hunt_licenses, hunt_release_discipline, hunt_version_probe, hunt_sources,
          hunt_pins, hunt_readme, hunt_published_nvr, hunt_probes, hunt_probe_paths, hunt_sandbox,
          hunt_macros, hunt_fedora_releases, hunt_chroot_docs, hunt_slice, hunt_files_syntax,
-         hunt_updaters, hunt_emails, hunt_report_freshness)
+         hunt_updaters, hunt_base_ver, hunt_emails, hunt_report_freshness)
 
 
 def main():

@@ -62,6 +62,18 @@ check("feed unquoted", hunt.feed_url_from_update_sh("FEED=https://a/b/latest.yam
 check("feed non-yml", hunt.feed_url_from_update_sh('FEED="https://a/b.json"\n'), None)
 check("feed absent", hunt.feed_url_from_update_sh("SPEC_FILE=x.spec\n"), None)
 
+NIGHTLY = "Name: p\nVersion: 1.2^%{gitdate}git%{shortcommit}\n"
+check("frozen snapshot base",
+      hunt.basever_findings('BASE_VER="25.04"\n', NIGHTLY),
+      ["BASE_VER hardcoded to 25.04 while the spec tracks git snapshots; "
+       "derive it from the newest upstream tag"])
+check("base derived from tags",
+      hunt.basever_findings('BASE_VER=$(git ls-remote --tags https://h/r.git | tail -1)\n', NIGHTLY), [])
+check("placeholder base is not a frozen release",
+      hunt.basever_findings('BASE_VER="0"\n', NIGHTLY), [])
+check("tag-pinned spec needs no base version",
+      hunt.basever_findings('BASE_VER="25.04"\n', "Name: p\nVersion: 1.2\n"), [])
+
 check("in-flight build is not settled", hunt.build_settled("running"), False)
 check("pending build is not settled", hunt.build_settled("pending"), False)
 check("succeeded build is settled", hunt.build_settled("succeeded"), True)
