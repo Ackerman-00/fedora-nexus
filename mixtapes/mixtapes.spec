@@ -1,4 +1,3 @@
-
 %global commit          a123fd838b0af45f03abc8ee69e96b9578f9e0cf
 %global gitdate         20261129185953
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
