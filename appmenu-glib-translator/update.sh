@@ -20,7 +20,15 @@ if [ -z "$LATEST_COMMIT" ]; then
 fi
 
 SHORT_COMMIT=${LATEST_COMMIT:0:7}
-BASE_VER="25.04"
+
+BASE_VER=$(git ls-remote --tags https://github.com/$GITHUB_REPO.git 2>/dev/null \
+    | awk '{print $2}' | sed 's|refs/tags/||;s/\^{}//' \
+    | grep -E '^[0-9]+\.[0-9]+(\.[0-9]+)?$' | sort -V | tail -1)
+
+if [ -z "$BASE_VER" ]; then
+    echo "Error: no release tag found upstream; refusing to guess a base version." >&2
+    exit 1
+fi
 
 CURRENT_COMMIT=$(grep -E "^%global commit" "$SPEC_FILE" | awk '{print $3}')
 

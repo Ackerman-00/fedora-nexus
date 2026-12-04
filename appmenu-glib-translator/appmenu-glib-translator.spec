@@ -5,7 +5,7 @@
 %global _vpath_srcdir subprojects/appmenu-glib-translator
 
 Name:           appmenu-glib-translator
-Version:        25.04^%{gitdate}git%{shortcommit}
+Version:        26.11.1^%{gitdate}git%{shortcommit}
 Release:        1%{?dist}
 Summary:        appmenu-glib-translator
 
@@ -65,5 +65,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_libdir}/pkgconfig/appmenu-glib-translator.pc
 
 %changelog
-* Fri Dec 04 2026 Ackerman-00 <no-reply> - 25.04^20261204084255git9babfaa-1
+* Fri Dec 04 2026 Ackerman-00 <no-reply> - 26.11.1^20261204084255git9babfaa-1
 - Nightly sync with upstream main branch (Commit: 9babfaa)
