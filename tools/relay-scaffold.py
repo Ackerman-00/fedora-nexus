@@ -137,7 +137,8 @@ def seed_block(run_id):
     return ("run_id: %s\nstatus: unfinished\n\n### Run %s (%s) - seeded at job start\n\n"
             "scope: %d specs; this block is written and pushed before the agent "
             "starts, so a run killed early still leaves the inventory and its "
-            "dependency rows on main.\n\nchanged:\n\ndefects-found: 0\ndefects-fixed: 0\n\n%s\n"
+            "dependency rows on main.\n\nchanged:\n\ndefects-found: 0\ndefects-fixed: 0\n\n%s\n\n"
+            "## upstream live checks\n\n## version check\n"
             % (run_id, today, run_id, pkgs, deps))
 
 

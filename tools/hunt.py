@@ -362,10 +362,10 @@ def hunt_builds():
     bad = []
     states = {}
     for name, (_nvr, _srcid, state, newestid, _chroots) in sorted(newest.items()):
-        if state in ("failed", "unknown"):
+        if state in ("failed", "unknown", "canceled"):
             bad.append((name, newestid, state))
         states[state] = states.get(state, 0) + 1
-    return ("builds", "%d packages, %d failed" % (len(newest), len(bad)),
+    return ("builds", "%d packages, %d not-succeeded-latest" % (len(newest), len(bad)),
             "states: " + ", ".join("%s=%d" % kv for kv in sorted(states.items())), bad)
 
 
