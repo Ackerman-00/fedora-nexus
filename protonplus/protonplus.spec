@@ -6,7 +6,7 @@
 
 Name:           protonplus
 Version:        %{fileref}
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        A modern compatibility tools manager
 ExclusiveArch:  x86_64
 
@@ -33,7 +33,6 @@ BuildRequires:  pkgconfig(gtk4) >= 4.14
 BuildRequires:  pkgconfig(json-glib-1.0)
 BuildRequires:  pkgconfig(libadwaita-1) >= 1.6
 BuildRequires:  pkgconfig(libarchive)
-BuildRequires:  pkgconfig(libnotify)
 BuildRequires:  pkgconfig(libsoup-3.0)
 BuildRequires:  pkgconfig(sdl3) >= 3.2.0
 BuildRequires:  pkgconfig(sqlite3)
@@ -75,6 +74,10 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{app_id}.desktop
 %{_metainfodir}/%{app_id}.metainfo.xml
 
 %changelog
+* Fri Dec 04 2026 Ackerman-00 <no-reply> - 0.6.9-3
+- Drop the libnotify BuildRequires: upstream 0.6.9 uses GNotification only,
+  no Notify symbol appears in the source tree
+
 * Thu Nov 26 2026 Ackerman-00 <no-reply> - 0.6.9-2
 - Add yaml and sqlite BuildRequires, match upstream Fedora check deps
 - Add ca-certificates, dconf and glib-networking runtime requires

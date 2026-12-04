@@ -4,7 +4,7 @@
 
 Name:           noctalia-greeter
 Version:        1.7.2^%{gitdate}git%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Login greeter for greetd with the Noctalia Shell look and feel
 
 License:        MIT AND Apache-2.0
@@ -19,6 +19,7 @@ Source2:        https://raw.githubusercontent.com/google/wuffs/a14745aa458fd2b27
 BuildRequires:  meson
 BuildRequires:  gcc-c++
 BuildRequires:  diffutils
+BuildRequires:  python3
 BuildRequires:  stb_image_resize2-devel
 BuildRequires:  libinput-devel
 BuildRequires:  pkgconfig(wlroots-0.20) >= 0.20.2
@@ -152,5 +153,9 @@ if [ "$1" -eq 0 ] && [ -L /etc/systemd/system/display-manager.service ]; then
 fi
 
 %changelog
+* Fri Dec 04 2026 Ackerman-00 <no-reply> - 1.7.2^20261202103215gited365d2-2
+- Require python3 explicitly: upstream meson.build runs the login-flow test
+  through find_program('python3') from %meson_test
+
 * Wed Dec 02 2026 Ackerman-00 <no-reply> - 1.7.2^20261202103215gited365d2-1
 - Nightly sync with upstream main branch (Commit: ed365d2)
