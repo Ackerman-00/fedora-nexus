@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           logseq
-Version:        2.0.3
+Version:        2.0.4
 Release:        1%{?dist}
 Summary:        A privacy-first, local-first platform for knowledge management and collaboration
 
@@ -9,7 +9,7 @@ License:        AGPL-3.0-only
 URL:            https://logseq.com/
 ExclusiveArch:  x86_64
 
-# sha256: 7ddcd94ab916101a6c5552c412a1868a1da5e4a296a0a4ae38280b8030136fc5
+# sha256: 1d21cc4e15040813eb300f1e6be8a187561621a63fd7d9851b4e5763d145f39a
 Source0:        https://github.com/logseq/logseq/releases/download/%{version}/Logseq-linux-x86_64-%{version}.zip
 Source1:        https://raw.githubusercontent.com/logseq/logseq/%{version}/resources/icons/logseq.png
 Source2:        https://raw.githubusercontent.com/logseq/logseq/%{version}/LICENSE.md
@@ -98,5 +98,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_datadir}/icons/hicolor/512x512/apps/logseq.png
 
 %changelog
-* Thu Dec 03 2026 Ackerman-00 <no-reply> - 2.0.3-1
-- Auto-updated to 2.0.3 via update.sh
+* Fri Dec 04 2026 Ackerman-00 <no-reply> - 2.0.4-1
+- Auto-updated to 2.0.4 via update.sh
