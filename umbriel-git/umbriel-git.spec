@@ -6,7 +6,7 @@
 
 Name:           umbriel-git
 Version:        0.1.0^%{gitdate}git%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Wayland compositor with scrolling and dwindle layouts
 
 License:        MIT
@@ -127,5 +127,8 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_prefix}/lib/dinit.d/user/umbriel-session
 
 %changelog
+* Fri Dec 04 2026 Ackerman-00 <no-reply> - 0.1.0^20261204220214git331e106-2
+- Rebuild after failed COPR build 11437428 (dist-git import clone failure).
+
 * Fri Dec 04 2026 Ackerman-00 <no-reply> - 0.1.0^20261204220214git331e106-1
 - Nightly sync with upstream main branch (Commit: 331e106)
