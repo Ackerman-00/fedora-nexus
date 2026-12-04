@@ -1,12 +1,12 @@
-%global commit          4681043f0d217383012c545cb94c97d367ef4e0b
+%global commit          b111b9e3ff631a238193ceaf58a1c461d52f2c15
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261203152050
+%global gitdate         20261204010419
 
 %global _lto_cflags %{nil}
 
 Name:           umbriel-git
 Version:        0.1.0^%{gitdate}git%{shortcommit}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        Wayland compositor with scrolling and dwindle layouts
 
 License:        MIT
@@ -127,10 +127,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_prefix}/lib/dinit.d/user/umbriel-session
 
 %changelog
-* Thu Dec 03 2026 Ackerman-00 <no-reply> - 0.1.0^20261203152050git4681043-2
-- Require libdisplay-info >= 0.3.0 everywhere and drop the Fedora 43 meson
-  floor rewrite: Fedora 44 already ships 0.3.0, and Fedora 43 is EOL with its
-  COPR chroot disabled.
-
-* Thu Dec 03 2026 Ackerman-00 <no-reply> - 0.1.0^20261203152050git4681043-1
-- Nightly sync with upstream main branch (Commit: 4681043)
+* Fri Dec 04 2026 Ackerman-00 <no-reply> - 0.1.0^20261204010419gitb111b9e-1
+- Nightly sync with upstream main branch (Commit: b111b9e)
