@@ -4,14 +4,14 @@
 %global __requires_exclude_from ^/opt/OpenCode/.*$
 
 Name:           opencode-desktop
-Version:        2.4.4
+Version:        2.4.5
 Release:        1%{?dist}
 Summary:        AI coding agent desktop app
 
 License:        MIT
 URL:            https://opencode.ai
 Source0:        https://opencode.ai/files/bin/%{version}/opencode-desktop-linux-amd64.deb
-# sha256: dcc684f49be67ac939035d0f0ba4ea25292b06962ece6a159e359537f5573217
+# sha256: 3a8aac029410fab3de5548efc37ac5dd2c68043f6a6ac41fd67912bfa2d74e6f
 
 ExclusiveArch:  x86_64
 
