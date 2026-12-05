@@ -311,6 +311,47 @@ def test_live_cadence():
     return failures
 
 
+def test_updater_tag_policy():
+    """A package whose updater pins the newest stable tag is current while its
+    commit equals that tag, even though the default branch has moved past it.
+    Regression guard: hunt and teardown-sweep both read hermes-agent-desktop as
+    behind/STALE on 2026-12-05 for a tag-tracked pin."""
+    import pathlib
+    import tempfile
+    failures = 0
+    sh = ("LATEST_TAG=$(git ls-remote --tags https://github.com/o/r.git | "
+          "awk '{print $2}' | grep -E '^v0\\.[0-9]+\\.[0-9]+$' | sort -V | tail -1)\n")
+    with tempfile.TemporaryDirectory() as d:
+        (pathlib.Path(d) / "update.sh").write_text(sh)
+        got = ts._updater_tag_pattern(d)
+    ok = got == r"^v0\.[0-9]+\.[0-9]+$"
+    failures += 0 if ok else 1
+    print(f"{'PASS' if ok else 'FAIL'}: updater tag pattern {got!r}")
+    shas = {"v0.23.5": "a" * 40, "v0.23.6": "b" * 40,
+            "v0.24.0-rc1": "c" * 40, "nightly": "d" * 40}
+    got = ts._pick_tag(shas, r"^v0\.[0-9]+\.[0-9]+$")
+    ok = got == ("v0.23.6", "b" * 40)
+    failures += 0 if ok else 1
+    print(f"{'PASS' if ok else 'FAIL'}: stable tag pick {got}")
+    return failures
+
+
+def test_electron_feed():
+    """A vendor feed answers only when it names our own distfile."""
+    body = ("version: 0.6.2\nfiles:\n  - url: https://x/0.6.2/Qoder-linux-amd64.deb\n"
+            "    sha256: 29fb\n")
+    failures = 0
+    got = ts.parse_electron_feed(body, {"Qoder-linux-amd64.deb"})
+    ok = got == "0.6.2"
+    failures += 0 if ok else 1
+    print(f"{'PASS' if ok else 'FAIL'}: electron feed version {got!r}")
+    got = ts.parse_electron_feed(body, {"Other-product.AppImage"})
+    ok = got is None
+    failures += 0 if ok else 1
+    print(f"{'PASS' if ok else 'FAIL'}: foreign feed rejected {got!r}")
+    return failures
+
+
 def main():
     failures = 0
     for pinned, upstream, want, why in CASES:
@@ -327,6 +368,8 @@ def main():
     failures += test_pin_attribution()
     failures += test_osv_version_state()
     failures += test_live_cadence()
+    failures += test_updater_tag_policy()
+    failures += test_electron_feed()
     print(f"\n{'ALL PASS' if not failures else str(failures) + ' FAILURE(S)'}"
           f" ({len(CASES)} cases)")
     return 1 if failures else 0

@@ -2116,6 +2116,54 @@ def _live_hold_reason(pkg):
     return None
 
 
+def _updater_tag_pattern(pkg):
+    """Stable-tag filter from the package's own update.sh, None when it tracks HEAD."""
+    try:
+        txt = open(os.path.join(pkg, "update.sh"), errors="ignore").read()
+    except OSError:
+        return None
+    joined = re.sub(r"\\\n", " ", txt)
+    line = re.search(r"(?m)^\s*LATEST_TAG=.*$", joined)
+    if not line or "ls-remote --tags" not in joined:
+        return None
+    m = re.search(r"grep -E ['\"]([^'\"]+)['\"]", line.group(0))
+    return m.group(1) if m else None
+
+
+def _pick_tag(shas, pattern):
+    """Highest tag name matching the updater's filter from a name->sha map."""
+    try:
+        cand = [n for n in shas if re.search(pattern, n)]
+    except re.error:
+        return None
+    if not cand:
+        return None
+    name = sorted(cand, key=lambda t: _tagkey(re.sub(r"^[^0-9]*", "", t)))[-1]
+    return name, shas[name]
+
+
+def _newest_tag_sha(repo, pattern):
+    """(tag, sha) of the highest tag the updater's own filter accepts."""
+    try:
+        out = subprocess.run(["git", "ls-remote", "--tags",
+                              "https://github.com/%s.git" % repo],
+                             capture_output=True, text=True, timeout=120).stdout
+    except Exception:
+        return None
+    shas = {}
+    for line in out.splitlines():
+        sha, _, ref = line.partition("\t")
+        if not ref.startswith("refs/tags/"):
+            continue
+        name = ref[len("refs/tags/"):]
+        peeled = name.endswith("^{}")
+        if peeled:
+            name = name[:-3]
+        if peeled or name not in shas:
+            shas[name] = sha
+    return _pick_tag(shas, pattern)
+
+
 def _update_cadence_hours(pkg):
     """MIN_INTERVAL_HOURS from the package's own update.sh, 0 when undeclared."""
     try:
@@ -2186,6 +2234,18 @@ def check_live(pkg, live):
         log("[%s] %s : %s" % (STATUS_STALE, pkg, note))
         return False
     hours = _update_cadence_hours(pkg)
+    pattern = _updater_tag_pattern(pkg) if not repo.startswith("http") else None
+    if pattern:
+        pick = _newest_tag_sha(repo, pattern)
+        if pick and normalize(pick[1][:12]) == normalize(pin[:12]):
+            note = ("live %s pin %s is the newest stable tag %s selected by "
+                    "update.sh; upstream HEAD %s is development"
+                    % (repo, pin[:12], pick[0], head[:12]))
+            rows.append((pkg, "live %s" % repo, pin[:12], head[:12],
+                         STATUS_OK, note))
+            UPSTREAM_VERDICT[pkg] = ("fresh", "stable-tag", pin[:12])
+            log("[%s] %s : %s" % (STATUS_OK, pkg, note))
+            return True
     pin_ts = _pin_epoch(pkg) if hours else 0
     if hours and pin_ts:
         age = (_commit_epoch(repo, head) - pin_ts) // 3600
@@ -2996,6 +3056,49 @@ def live_artifact_fresh(pkg, srcs, clean_pv):
     return None, None, None
 
 
+def parse_electron_feed(body, names):
+    """Version from an electron-builder feed body, bound to our own distfile."""
+    if names and not any(n and n in body for n in names):
+        return None
+    m = re.search(r"(?m)^version:\s*(\S+)", body)
+    return m.group(1).strip("'\"") if m else None
+
+
+def electron_feed_version(pkg, srcs):
+    """Version from an electron-builder update feed (latest-linux.yml).
+
+    A vendor that ships a versioned artifact directory still publishes the
+    channel feed next to it; update.sh reads that feed and so does this. The
+    feed is trusted only when it names one of the spec's own distfiles, so a
+    same-host product page cannot answer for another package."""
+    urls, names = [], set()
+    sh = Path(pkg) / "update.sh"
+    if sh.exists():
+        try:
+            txt = sh.read_text(errors="ignore")
+        except OSError:
+            txt = ""
+        urls += re.findall(r"https?://\S*?latest(?:-linux)?\.ya?ml", txt)
+    for item in srcs or []:
+        u = item[0] if isinstance(item, tuple) else None
+        if not isinstance(u, str) or not u.startswith("http"):
+            continue
+        names.add(u.rsplit("/", 1)[-1])
+        if "/" in u:
+            urls.append(re.sub(r"/[^/]+$", "/latest-linux.yml", u))
+    for u in dict.fromkeys(urls):
+        try:
+            body = fetch(u, timeout=30).decode("utf-8", "replace")
+        except Exception:
+            continue
+        if names and not any(n and n in body for n in names):
+            continue
+        ver = parse_electron_feed(body, names)
+        if ver:
+            return ver, "electron-feed:%s" % _host_of(u)
+    return None, None
+
+
 def fallback_freshness(pkg, clean_pv, homepage, srcs):
     """Freshness for the case Repology cannot be reached (its DNS is blocked in
     this environment). Two independent sources, in order:
@@ -3045,6 +3148,11 @@ def fallback_freshness(pkg, clean_pv, homepage, srcs):
     st, ver, source = live_artifact_fresh(pkg, srcs, clean_pv)
     if st:
         return st, ver, source
+    up, source = electron_feed_version(pkg, srcs)
+    if up:
+        if _upstream_newer(up, clean_pv):
+            return "outdated", up, source
+        return "newest", up, source
     up, source = vendor_index_latest(pkg, clean_pv, srcs)
     if up:
         if _upstream_newer(up, clean_pv):
