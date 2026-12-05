@@ -1,12 +1,12 @@
-%global commit          80531c0bd63bb48f02f46ef63000a8e82542ac6d
+%global commit          53855f03e46ffa72497333192405df2024da7624
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261204230853
+%global gitdate         20261205051431
 
 %global _lto_cflags %{nil}
 
 Name:           umbriel-git
 Version:        0.1.0^%{gitdate}git%{shortcommit}
-Release:        3%{?dist}
+Release:        1%{?dist}
 Summary:        Wayland compositor with scrolling and dwindle layouts
 
 License:        MIT
@@ -127,6 +127,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_prefix}/lib/dinit.d/user/umbriel-session
 
 %changelog
-* Sat Dec 05 2026 Ackerman-00 <no-reply> - 0.1.0^20261204230853git80531c0-3
-- Restore gitdate macro removed by manual edit; fixes unexpanded Version in COPR srpm.
-
+* Sat Dec 05 2026 Ackerman-00 <no-reply> - 0.1.0^20261205051431git53855f0-1
+- Nightly sync with upstream main branch (Commit: 53855f0)
