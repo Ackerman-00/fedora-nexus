@@ -13,6 +13,7 @@ followed by the detail rows for anything that needs fixing.
 """
 import calendar
 import datetime
+import fnmatch
 import glob
 import gzip
 import hashlib
@@ -248,6 +249,71 @@ def declared_cadence_hours(pkgdir):
         return 0
     m = re.search(r"(?m)^\s*MIN_INTERVAL_HOURS=(\d+)", txt)
     return int(m.group(1)) if m else 0
+
+
+def updater_tag_pattern(pkgdir):
+    """The tag filter the package's own update.sh applies, if it tracks tags.
+
+    A package whose updater pins the newest stable tag is current while its
+    commit equals that tag, even when the default branch has moved past it.
+    Comparing such a package against HEAD reports a false "behind" on every
+    commit between releases.
+    """
+    try:
+        txt = open(os.path.join(pkgdir, "update.sh"), encoding="utf-8",
+                   errors="replace").read()
+    except OSError:
+        return None
+    joined = re.sub(r"\\\n", " ", txt)
+    line = re.search(r"(?m)^\s*LATEST_TAG=.*$", joined)
+    if not line or "ls-remote --tags" not in joined:
+        return None
+    grep = re.search(r"grep -E ['\"]([^'\"]+)['\"]", line.group(0))
+    if grep:
+        return ("re", grep.group(1))
+    glob = re.search(r"refs/tags/([A-Za-z0-9._*-]+)", line.group(0))
+    if glob:
+        return ("glob", glob.group(1))
+    return None
+
+
+def tag_matches(pattern, name):
+    kind, pat = pattern
+    if kind == "re":
+        try:
+            return re.search(pat, name) is not None
+        except re.error:
+            return False
+    return fnmatch.fnmatch(name, pat)
+
+
+def newest_tag(tags, pattern):
+    """Pick the highest matching tag name; tags maps name -> peeled sha."""
+    cand = [(n, s) for n, s in tags.items() if tag_matches(pattern, n)]
+    if not cand:
+        return None
+    cand.sort(key=lambda ns: vkey(re.sub(r"^[^0-9]*", "", ns[0])))
+    return cand[-1]
+
+
+def ls_remote_tags(forge, owner, repo):
+    host = {"github": "github.com", "codeberg": "codeberg.org"}.get(
+        forge, "gitlab.freedesktop.org")
+    out = subprocess.run(
+        ["git", "ls-remote", "--tags", "https://%s/%s/%s.git" % (host, owner, repo)],
+        capture_output=True, text=True, timeout=90).stdout
+    tags = {}
+    for row in out.splitlines():
+        sha, _, ref = row.partition("\t")
+        name = ref[len("refs/tags/"):] if ref.startswith("refs/tags/") else ""
+        if not name:
+            continue
+        peeled = name.endswith("^{}")
+        if peeled:
+            name = name[:-3]
+        if name not in tags or peeled:
+            tags[name] = sha
+    return tags
 
 
 def pin_stamp(sp):
@@ -685,6 +751,12 @@ def probe_upstream(sp):
         if m:
             commit = m.group(1)
     if commit and forge in ("github", "codeberg", "gitea"):
+        pattern = updater_tag_pattern(os.path.dirname(sp)) if forge in ("github", "codeberg") else None
+        if pattern:
+            pick = newest_tag(ls_remote_tags(forge, owner, repo), pattern)
+            if pick and pick[1] == commit:
+                return (pkg, pick[0], True,
+                        "git ls-remote --tags %s/%s (stable tag %s)" % (owner, repo, pick[0]), "")
         if forge == "gitea":
             url = "https://%s/%s.git" % (owner, repo)
         else:

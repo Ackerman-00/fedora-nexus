@@ -360,6 +360,24 @@ check("tag family ignores another product's tags and pre-releases",
                                if n.startswith("freebuff-v") and "beta" not in n]),
       "0.2.38")
 
+TAG_TRACK = os.path.join(tempfile.mkdtemp(), "pkg")
+os.makedirs(TAG_TRACK)
+with open(os.path.join(TAG_TRACK, "update.sh"), "w", encoding="utf-8") as fh:
+    fh.write("LATEST_TAG=$(git ls-remote --tags https://github.com/o/r.git 2>/dev/null | awk '{print $2}' | grep -E '^v0\\.[0-9]+\\.[0-9]+$' | sort -V | tail -1)\n")
+check("updater_tag_pattern finds the stable-tag regex",
+      hunt.updater_tag_pattern(TAG_TRACK), ("re", "^v0\\.[0-9]+\\.[0-9]+$"))
+check("tag_matches accepts the stable tag",
+      hunt.tag_matches(("re", "^v0\\.[0-9]+\\.[0-9]+$"), "v0.23.6"), True)
+check("tag_matches rejects a prerelease",
+      hunt.tag_matches(("re", "^v0\\.[0-9]+\\.[0-9]+$"), "v0.24.0-rc1"), False)
+TAGS = {"v0.23.5": "a" * 40, "v0.23.6": "b" * 40, "v0.24.0-rc1": "c" * 40, "nightly": "d" * 40}
+check("newest_tag picks the highest stable tag",
+      hunt.newest_tag(TAGS, ("re", "^v0\\.[0-9]+\\.[0-9]+$")), ("v0.23.6", "b" * 40))
+check("newest_tag honors a glob pattern",
+      hunt.newest_tag(TAGS, ("glob", "v0.23.6")), ("v0.23.6", "b" * 40))
+check("newest_tag returns None when nothing matches",
+      hunt.newest_tag(TAGS, ("glob", "v9.*")), None)
+
 RELAYS = [
     ("teardown-slice: a b | next-start: c\nenclosing\n", "c"),
     ("docker-teardown: a x | 2026-12-01\nteardown-slice: a b | next-start: 0.2\n", "0.2"),
