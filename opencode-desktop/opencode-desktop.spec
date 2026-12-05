@@ -5,7 +5,7 @@
 
 Name:           opencode-desktop
 Version:        2.4.5
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        AI coding agent desktop app
 
 License:        MIT
@@ -138,5 +138,7 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %attr(4755, root, root) /opt/OpenCode/chrome-sandbox
 
 %changelog
+* Sat Dec 05 2026 Ackerman-00 <no-reply> - 2.4.5-2
+- Correct %changelog NVR to match shipped 2.4.5 release
 * Thu Dec 03 2026 Ackerman-00 <no-reply> - 2.4.4-1
 - Auto-update to upstream release 2.4.4
