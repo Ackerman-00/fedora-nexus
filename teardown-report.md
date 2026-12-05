@@ -1,6 +1,6 @@
 # Teardown Sweep Report
 
-Sweep date: **2026-12-05** | commit: `7cba0d0` | repo type: **fedora** | packages: **75**.
+Sweep date: **2026-12-05** | commit: `10ad164` | repo type: **fedora** | packages: **75**.
 Exit code is the verdict; this report is the receipt.
 
 | Package | Distfile | Pinned | Internal | Status | Note |
@@ -42,7 +42,7 @@ Exit code is the verdict; this report is the receipt.
 | helium-browser | LICENSE | 0.22.7.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | helium-browser | LICENSE.ungoogled_chromium | 0.22.7.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | hellwal | hellwal-1.0.9.tar.gz | 1.0.9 | $(shell | **SOURCE-OK** | tar Makefile=$(shell (hellwal-1.0.9/Makefile) \| hash no-checksum-pinned \| weak internal evidence $(shell (not authoritative) |
-| hermes-agent-desktop | live NousResearch/hermes-agent | a6d60eda2aa6 | bccad28c3c24 | **OK** | live NousResearch/hermes-agent pin a6d60eda2aa6 is the newest stable tag v0.23.6 selected by update.sh; upstream HEAD bccad28c3c24 is development |
+| hermes-agent-desktop | live NousResearch/hermes-agent | a6d60eda2aa6 | ba07a99eda0a | **OK** | live NousResearch/hermes-agent pin a6d60eda2aa6 is the newest stable tag v0.23.6 selected by update.sh; upstream HEAD ba07a99eda0a is development |
 | heroic-games-launcher | Heroic-2.22.4-linux-x86_64.rpm | 2.22.4 | 2.22.4 | **OK** | rpm header heroic=2.22.4-1 (tags NAME/VERSION/RELEASE) \| pinned 2.22.4 \| internal 2.22.4 |
 | heroic-games-launcher | COPYING | 2.22.4 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | ladybird-unstable | 0f1f5fb566f93ce9e7aa7363b5a1375c0df29634.tar.gz | 0.0.0 | 0.1.0 | **SOURCE-OK** | tar Cargo.toml=0.1.0 (ladybird-0f1f5fb566f93ce9e7aa7363b5a1375c0df29634/AK/Rust/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 0.1.0 (not authoritative) |
@@ -184,18 +184,14 @@ rustypipe-botguard-api 1 \| pinned 0.1.2 \| internal 0.1.2 |
 | zen-browser | upstream github.com/zen-browser/desktop | 1.25b | 1.25b | **OK** | at upstream latest 1.25b [releases/latest] |
 | zoolander-git | upstream git.pika-os.com/otter-shell/zoolander | 0.1.54+git20261204211859.884cd15 | v0.1.54 | **OK** | at upstream latest v0.1.54 [ls-remote] |
 | zoolander-settings-git | upstream git.pika-os.com/otter-shell/zoolander-settings | 0.13.57 | v0.13.57 | **OK** | at upstream latest v0.13.57 [ls-remote] |
-| fluxer | anitya:390114 | 2026.1129.234430 | 2026.1129.234430 | **OK** | upstream 2026.1129.234430 == pinned 2026.1129.234430 [freshness via anitya:390114; repology unreachable] |
-| gpu-screen-recorder | anitya:388142 | 6.2.1 | 6.2.1 | **OK** | upstream 6.2.1 == pinned 6.2.1 [freshness via anitya:388142; repology unreachable] |
-| python3-materialyoucolor | pypi:materialyoucolor | 3.1.0 | 3.1.0 | **OK** | upstream 3.1.0 == pinned 3.1.0 [freshness via pypi:materialyoucolor; repology unreachable] |
-| matugen | anitya:388385 | 4.2.0 | 4.2.0 | **OK** | upstream 4.2.0 == pinned 4.2.0 [freshness via anitya:388385; repology unreachable] |
-| opencode-desktop | redirect:opencode.ai | 2.4.5 | 2.4.5 | **OK** | upstream 2.4.5 == pinned 2.4.5 [freshness via redirect:opencode.ai; repology unreachable] |
-| python-yt-dlp-ejs | pypi:yt-dlp-ejs | 0.8.0 | 0.8.0 | **OK** | upstream 0.8.0 == pinned 0.8.0 [freshness via pypi:yt-dlp-ejs; repology unreachable] |
-| python-yt-dlp-get-pot | pypi:yt-dlp-get-pot | 0.3.0 | 0.3.0 | **OK** | upstream 0.3.0 == pinned 0.3.0 [freshness via pypi:yt-dlp-get-pot; repology unreachable] |
-| python-yt-dlp-get-pot-rustypipe | pypi:yt-dlp-get-pot-rustypipe | 0.2.0 | 0.2.0 | **OK** | upstream 0.2.0 == pinned 0.2.0 [freshness via pypi:yt-dlp-get-pot-rustypipe; repology unreachable] |
-| python-ytmusicapi | pypi:ytmusicapi | 1.12.4 | 1.12.4 | **OK** | upstream 1.12.4 == pinned 1.12.4 [freshness via pypi:ytmusicapi; repology unreachable] |
-| qoder | electron-feed:download.qoder.com.cn | 0.6.2 | 0.6.2 | **OK** | upstream 0.6.2 == pinned 0.6.2 [freshness via electron-feed:download.qoder.com.cn; repology unreachable] |
-| rootapp | live-artifact-md5 | 0.9.172 | 0.9.172 | **OK** | upstream 0.9.172 == pinned 0.9.172 [freshness via live-artifact-md5; repology unreachable] |
-| zig0.17 | ziglang.org/download/index.json | 0.17.1 | 0.17.1 | **OK** | upstream 0.17.1 == pinned 0.17.1 [freshness via ziglang.org/download/index.json; repology unreachable] |
+| cline-desktop | aur | 0.0.51 | 0.0.43 | **OK** | pinned 0.0.51 >= repology 0.0.43 (aur); tracker behind |
+| python3-materialyoucolor | pypi:materialyoucolor | 3.1.0 | 3.1.0 | **OK** | upstream 3.1.0 == pinned 3.1.0 [freshness via pypi:materialyoucolor; repology has no entry] |
+| python-yt-dlp-ejs | pypi:yt-dlp-ejs | 0.8.0 | 0.8.0 | **OK** | upstream 0.8.0 == pinned 0.8.0 [freshness via pypi:yt-dlp-ejs; repology has no entry] |
+| python-yt-dlp-get-pot | pypi:yt-dlp-get-pot | 0.3.0 | 0.3.0 | **OK** | upstream 0.3.0 == pinned 0.3.0 [freshness via pypi:yt-dlp-get-pot; repology has no entry] |
+| python-yt-dlp-get-pot-rustypipe | pypi:yt-dlp-get-pot-rustypipe | 0.2.0 | 0.2.0 | **OK** | upstream 0.2.0 == pinned 0.2.0 [freshness via pypi:yt-dlp-get-pot-rustypipe; repology has no entry] |
+| python-ytmusicapi | pypi:ytmusicapi | 1.12.4 | 1.12.4 | **OK** | upstream 1.12.4 == pinned 1.12.4 [freshness via pypi:ytmusicapi; repology has no entry] |
+| rootapp | aur | 0.9.172 | 0.9.172 | **OK** | pinned 0.9.172 >= repology 0.9.172 (aur); tracker behind |
+| zig0.17 | ziglang.org/download/index.json | 0.17.1 | 0.17.1 | **OK** | upstream 0.17.1 == pinned 0.17.1 [freshness via ziglang.org/download/index.json; repology has no entry] |
 | LIBYEAR | freshness | 0.15 yr | 2 pkgs | **METRIC** | threshold=20 libyears |
 
 **Verdict: PASS** (0 failure(s))
