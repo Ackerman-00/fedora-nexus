@@ -8,7 +8,7 @@
 
 Name:           ladybird-unstable
 Version:        0.0.0
-Release:        60.20261204git0aaea2e%{?dist}
+Release:        61.20261204git0aaea2e%{?dist}
 Summary:        Truly independent web browser (git master; unstable)
 License:        BSD-2-Clause
 URL:            https://ladybird.org
@@ -101,9 +101,6 @@ Ladybird browser built from the git master branch (unstable).
 # cargo >= 1.100 nests build-script output as <crate>/<hash>/run/root-output; upstream glob still matches the old <crate>-<hash>/root-output
 sed -i 's|${CRATE_NAME}-\*/root-output")|${CRATE_NAME}-*/root-output" "${CARGO_BUILD_SCRIPT_DIR}/${CRATE_NAME}/*/run/root-output")|' Meta/CMake/sync_rust_ffi_header.cmake
 grep -q 'run/root-output' Meta/CMake/sync_rust_ffi_header.cmake
-# GCC 15 reads a constexpr read only inside a generic lambda as set-but-unused; GCC 16 does not
-sed -i 's/static constexpr int max_row_index = 1.000.000;/&\n    (void)max_row_index;/' UI/Qt/AccessibilityInterface.cpp
-grep -q '(void)max_row_index;' UI/Qt/AccessibilityInterface.cpp
 %if 0%{?fedora} < 45
 tar -xzf %{SOURCE7} && mv icu-release-78.3 icu
 %endif
@@ -188,6 +185,9 @@ gtk-update-icon-cache -q %{_datadir}/icons/hicolor 2>/dev/null || :
 gtk-update-icon-cache -q %{_datadir}/icons/hicolor 2>/dev/null || :
 
 %changelog
+* Sat Dec 05 2026 Ackerman-00 <no-reply> - 0.0.0-61.20261204git0aaea2e
+- Drop the expired max_row_index workaround: upstream moved the constexpr to file scope, so the injected (void) statement broke the build
+
 * Fri Dec 04 2026 Ackerman-00 <no-reply> - 0.0.0-60.20261204git0aaea2e
 - Refresh snapshot 52e21b7 -> 0aaea2e (upstream commit dated 2026-12-04T21:45:08Z)
 
