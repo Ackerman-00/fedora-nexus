@@ -6,7 +6,7 @@
 
 Name:               helium-browser
 Version:        0.22.7.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:            Private, fast, and honest web browser
 
 License:            GPL-3.0-only AND BSD-3-Clause
@@ -96,6 +96,8 @@ esac
 %{_datadir}/icons/hicolor/256x256/apps/helium.png
 
 %changelog
+* Sat Dec 05 2026 Ackerman-00 <no-reply> - 0.22.7.1-2
+- Correct %changelog NVR to match shipped 0.22.7.1 release; bump Release
 * Thu Dec 03 2026 Ackerman-00 <no-reply> - 0.22.6.1-1
 - Update to upstream release 0.22.6.1 (Chromium 158.0.8127.107, read from the
   shipped binary with --version; tarball sha256 verified)
