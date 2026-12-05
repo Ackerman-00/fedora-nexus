@@ -1,4 +1,4 @@
-%global tag         v0.6.9
+%global tag         v0.6.10
 %global app_id      com.vysp3r.ProtonPlus
 %global forgeurl    https://github.com/vysp3r/ProtonPlus
 %forgemeta
@@ -6,7 +6,7 @@
 
 Name:           protonplus
 Version:        %{fileref}
-Release:        3%{?dist}
+Release:        1%{?dist}
 Summary:        A modern compatibility tools manager
 ExclusiveArch:  x86_64
 
@@ -74,13 +74,5 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{app_id}.desktop
 %{_metainfodir}/%{app_id}.metainfo.xml
 
 %changelog
-* Fri Dec 04 2026 Ackerman-00 <no-reply> - 0.6.9-3
-- Drop the libnotify BuildRequires: upstream 0.6.9 uses GNotification only,
-  no Notify symbol appears in the source tree
-
-* Thu Nov 26 2026 Ackerman-00 <no-reply> - 0.6.9-2
-- Add yaml and sqlite BuildRequires, match upstream Fedora check deps
-- Add ca-certificates, dconf and glib-networking runtime requires
-
-* Thu Nov 26 2026 Ackerman-00 <no-reply> - 0.6.9-1
-- Update to version 0.6.9
+* Sat Dec 05 2026 Ackerman-00 <no-reply> - 0.6.10-1
+- Update to version 0.6.10
