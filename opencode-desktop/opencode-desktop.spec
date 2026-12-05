@@ -11,7 +11,7 @@ Summary:        AI coding agent desktop app
 License:        MIT
 URL:            https://opencode.ai
 Source0:        https://opencode.ai/files/bin/%{version}/opencode-desktop-linux-amd64.deb
-# sha256: 3a8aac029410fab3de5548efc37ac5dd2c68043f6a6ac41fd67912bfa2d74e6f
+# sha256: a26e0cb1602ce0b1618f4b2128f2a009dadf99435c853c2d6ed0e24278a0f508
 
 ExclusiveArch:  x86_64
 
