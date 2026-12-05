@@ -1,6 +1,6 @@
-%global commit          f3803323d16fb61b64784444e7c97047c50cd718
+%global commit          41fd2195296b77463fd2e0f9051b7250f2906d4b
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261201175626
+%global gitdate         20261205144844
 
 Name:           xdg-desktop-portal-umbriel-git
 Version:        0.1.0^%{gitdate}git%{shortcommit}
@@ -91,5 +91,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %config(noreplace) %{_datadir}/xdg-desktop-portal/umbriel-portals.conf
 
 %changelog
-* Wed Dec 02 2026 Ackerman-00 <no-reply> - 0.1.0^20261201175626gitf380332-1
-- Nightly sync with upstream main branch (Commit: f380332)
+* Sat Dec 05 2026 Ackerman-00 <no-reply> - 0.1.0^20261205144844git41fd219-1
+- Nightly sync with upstream main branch (Commit: 41fd219)
