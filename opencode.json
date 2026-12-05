@@ -87,6 +87,21 @@
             "context": 1048576,
             "output": 65536
           }
+        },
+        "subq-savant-1.4-free": {
+          "name": "SubQ Savant 1.4 Free",
+          "modelID": "subq-savant-1.4-free",
+          "limit": {
+            "context": 4194304
+          }
+        },
+        "tinsel-alpha-free": {
+          "name": "Tinsel Alpha Free",
+          "modelID": "tinsel-alpha-free",
+          "limit": {
+            "context": 1048576,
+            "output": 524288
+          }
         }
       }
     }
