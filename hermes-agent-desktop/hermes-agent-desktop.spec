@@ -3,18 +3,20 @@
 %global __requires_exclude_from ^/opt/HermesDesktop/.*$
 %global __provides_exclude_from ^/opt/HermesDesktop/.*$
 %global __brp_mangle_shebangs_exclude_from ^/opt/HermesDesktop/.*$
-%global commit          f9af83d66f1914637c386e9e074b58b947df7c8d
+%global commit          a6d60eda2aa6d0bf59189a79647ca8e35600a141
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261204225747
+%global gitdate         20261202042031
 
 Name:           hermes-agent-desktop
+# epoch 1: stable-tag re-pin
+Epoch:          1
 Version:        0.23.6^%{gitdate}git%{shortcommit}
 Release:        1%{?dist}
 Summary:        Native desktop shell for Hermes Agent (git snapshot)
 License:        MIT
 URL:            https://github.com/NousResearch/hermes-agent
 Source0:        https://github.com/NousResearch/hermes-agent/archive/%{commit}.tar.gz
-# sha256:  34017f5b08d879e377fffc7951cb9c8fc536b89cd322597d7305d8e37076b440
+# sha256:  bf8032249be5d5e64bbed77aef555dbc67da90ee3897388047a030feec44a0c7
 Source1:        https://nodejs.org/download/release/v26.12.1/node-v26.12.1-linux-x64.tar.xz
 # sha256: 6170b2d474e1c626f43cff3adc118df9fe3b573258a4fc3d850c8dbc6b079bbd
 Source2:        https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.15.0.tgz
@@ -62,7 +64,7 @@ Requires(postun): gtk-update-icon-cache
 %description
 Hermes Agent desktop: chat sessions, background agent work, file browsing and
 management, integrated terminal/browser, previews, sessions, memory and skills.
-This package is built from the current upstream git snapshot.
+This package is built from the latest upstream stable tag.
 
 %prep
 %autosetup -n hermes-agent-%{commit}
@@ -141,5 +143,8 @@ esac
 %{_datadir}/icons/hicolor/512x512/apps/hermes-agent-desktop.png
 
 %changelog
+* Sat Dec 05 2026 Ackerman-00 <no-reply> - 1:0.23.6^20261202042031gita6d60ed-1
+- Pin to stable tag v0.23.6: main-snapshot UI needed a backend RPC stable lacks
+
 * Fri Dec 04 2026 Ackerman-00 <no-reply> - 0.23.6^20261204225747gitf9af83d-1
 - Nightly sync with upstream main branch (Commit: f9af83d)

@@ -12,21 +12,23 @@ PACKAGER="Ackerman-00 <no-reply>"
 
 echo "Checking for upstream updates on $GITHUB_REPO..."
 
-LATEST_COMMIT=$(git ls-remote https://github.com/$GITHUB_REPO.git HEAD 2>/dev/null | awk '{print $1}')
-
-if [ -z "$LATEST_COMMIT" ]; then
-    echo "Error: Failed to fetch HEAD commit."
-    exit 1
-fi
-
-SHORT_COMMIT=${LATEST_COMMIT:0:7}
-
 LATEST_TAG=$(git ls-remote --tags https://github.com/$GITHUB_REPO.git 2>/dev/null | awk '{print $2}' | sed 's|refs/tags/||;s/\^{}//' | grep -E '^v0\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
 
 if [ -z "$LATEST_TAG" ]; then
     echo "Error: no stable v0.x.y tag found upstream."
     exit 1
 fi
+
+# stable-tag pin
+LATEST_COMMIT=$(git ls-remote https://github.com/$GITHUB_REPO.git "refs/tags/$LATEST_TAG^{}" 2>/dev/null | awk '{print $1}')
+[ -n "$LATEST_COMMIT" ] || LATEST_COMMIT=$(git ls-remote https://github.com/$GITHUB_REPO.git "refs/tags/$LATEST_TAG" 2>/dev/null | awk '{print $1}')
+
+if [ -z "$LATEST_COMMIT" ]; then
+    echo "Error: Failed to resolve commit for tag $LATEST_TAG."
+    exit 1
+fi
+
+SHORT_COMMIT=${LATEST_COMMIT:0:7}
 
 BASE_VER=$(echo "$LATEST_TAG" | sed 's/^v//')
 echo "Latest upstream stable tag: $LATEST_TAG (base version: $BASE_VER)"
@@ -38,7 +40,7 @@ COMMIT_CHANGED=$([ "$CURRENT_COMMIT" != "$LATEST_COMMIT" ] && echo true || echo 
 BASE_VER_CHANGED=$([ "$CURRENT_BASE_VER" != "$BASE_VER" ] && echo true || echo false)
 
 if [ "$COMMIT_CHANGED" == "false" ] && [ "$BASE_VER_CHANGED" == "false" ]; then
-    echo "Package is already at the latest commit ($SHORT_COMMIT). No update needed."
+    echo "Package is already at the latest stable tag ($LATEST_TAG). No update needed."
     exit 0
 fi
 
@@ -58,7 +60,7 @@ else
     GIT_DATE=$(echo "$COMMIT_DATE_RAW" | tr -d '\-TZ:')
 fi
 
-# upstream commits every ~40 min; the 8 h update-engine schedule owns the bump
+# cadence guard
 MIN_INTERVAL_HOURS=8
 PIN_STAMP=$(grep -E "^%global gitdate" "$SPEC_FILE" | awk '{print $3}')
 if [ "${#PIN_STAMP}" -ge 14 ]; then
@@ -103,12 +105,13 @@ sed -i -E "s/^Release:.*/Release:        1%{?dist}/" "$SPEC_FILE"
 sed -i -E "s/^Version:.*/Version:        ${BASE_VER}^%{gitdate}git%{shortcommit}/" "$SPEC_FILE"
 
 DATE_STRING=$(LC_ALL=C date +"%a %b %d %Y")
-CHANGELOG_VER="${BASE_VER}^${GIT_DATE}git${SHORT_COMMIT}-1"
+# epoch 1: stable pin
+CHANGELOG_VER="1:${BASE_VER}^${GIT_DATE}git${SHORT_COMMIT}-1"
 sed -i '/^%changelog/,$d' "$SPEC_FILE"
 {
     echo "%changelog"
     echo "* $DATE_STRING $PACKAGER - $CHANGELOG_VER"
-    echo "- Nightly sync with upstream main branch (Commit: $SHORT_COMMIT)"
+    echo "- Sync with upstream stable tag $LATEST_TAG (Commit: $SHORT_COMMIT)"
 } >> "$SPEC_FILE"
 
 echo "Successfully patched $SPEC_FILE."
