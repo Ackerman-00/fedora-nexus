@@ -388,12 +388,15 @@ for text, want in RELAYS:
     check("relay_next_start: %r" % text[:40], hunt.relay_next_start(text), want)
 
 LEDGERS = [
-    ("run_id: 1\n| pkg | 11 | 44 | pkg-1-1.fc44 | PASS |\n", {"pkg": 11}),
-    ("run_id: 1\n| pkg | 11 | 44 | pkg-1-1.fc44 | PASS |\n"
-     "| pkg | 12 | 45 | pkg-1-1.fc45 | PASS |\n", {"pkg": 12}),
-    ("run_id: 1\n| old | 99 | 44 | old-1-1.fc44 | PASS |\nrun_id: 2\n"
-     "| new | 5 | 44 | new-1-1.fc44 | PASS |\n", {"old": 99, "new": 5}),
+    ("run_id: 1\n| pkg | 11000011 | 44 | pkg-1-1.fc44 | PASS |\n", {"pkg": 11000011}),
+    ("run_id: 1\n| pkg | 44 | 11000012 | pkg-1-1.fc44 | PASS |\n", {"pkg": 11000012}),
+    ("run_id: 1\n| pkg | 11000011 | 44 | pkg-1-1.fc44 | PASS |\n"
+     "| pkg | 11000012 | 45 | pkg-1-1.fc45 | PASS |\n", {"pkg": 11000012}),
+    ("run_id: 1\n| old | 11000099 | 44 | old-1-1.fc44 | PASS |\nrun_id: 2\n"
+     "| new | 11000005 | 44 | new-1-1.fc44 | PASS |\n", {"old": 11000099, "new": 11000005}),
     ("run_id: 1\n| pkg | - | 44 | pkg-1-1.fc44 | PASS |\n", {}),
+    ("run_id: 1\n| pkg | 11000011 | 44 | pkg-1-1.fc44 | PASS |\n| package | upstream deps found | 13 BuildRequires | x |\n",
+     {"pkg": 11000011}),
 ]
 for text, want in LEDGERS:
     check("newest_ledger_build: %r" % text[:40], hunt.newest_ledger_build(text), want)

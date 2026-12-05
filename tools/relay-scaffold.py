@@ -106,6 +106,9 @@ def install_table(rows_paths):
     sweep per chroot means the caller passes several files.
     """
     builds = {name: v[3] for name, v in H.newest_builds().items()}
+    names = {}
+    for sp in H.specs():
+        names[os.path.basename(os.path.dirname(sp))] = (H.spec_field(sp, "Name") or "").strip()
     out = ["| package | COPR build | chroot | installed NVR | verdict |",
            "| --- | --- | --- | --- | --- |"]
     seen = {}
@@ -120,8 +123,8 @@ def install_table(rows_paths):
             seen[(pkg, chroot)] = (nvr, verdict)
     for (pkg, chroot) in sorted(seen):
         nvr, verdict = seen[(pkg, chroot)]
-        out.append("| %s | %s | %s | %s | %s |"
-                   % (pkg, builds.get(pkg, "-"), chroot, nvr or "-", verdict))
+        bid = builds.get(pkg) or builds.get(names.get(pkg, ""), "-")
+        out.append("| %s | %s | %s | %s | %s |" % (pkg, bid, chroot, nvr or "-", verdict))
     return "\n".join(out)
 
 

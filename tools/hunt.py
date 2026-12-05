@@ -387,15 +387,23 @@ def build_settled(state):
 def newest_ledger_build(text):
     """Highest build id per package across every relay block's install table.
 
-    A row's build id is the binary that was actually installed, and build ids
-    only grow, so the maximum is the build the last install test covered.
+    The build id is the only value that says which binary an install test
+    covered, and build ids only grow, so the maximum is that binary. The two
+    table generators disagree on column order (build id second or third), so
+    every numeric cell that cannot be a Fedora release is a candidate.
     """
     out = {}
     for line in text.splitlines():
-        m = re.match(r"^\|\s*([a-z0-9][a-z0-9._+-]*)\s*\|\s*(\d+)\s*\|\s*[0-9]+\s*\|", line)
-        if m:
-            bid = int(m.group(2))
-            out[m.group(1)] = max(out.get(m.group(1), 0), bid)
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 4 or not re.match(r"^[a-z0-9][a-z0-9._+-]*$", cells[0]):
+            continue
+        if cells[0].lower() == "package":
+            continue
+        ids = [int(c) for c in cells[1:] if re.match(r"^\d{4,}$", c)]
+        if ids:
+            out[cells[0]] = max(out.get(cells[0], 0), max(ids))
     return out
 
 
