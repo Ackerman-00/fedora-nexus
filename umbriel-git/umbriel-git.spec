@@ -1,6 +1,5 @@
-%global commit          331e106c1f878e0f9a15d5f48cdfef922af5ecc7
+%global commit          80531c0bd63bb48f02f46ef63000a8e82542ac6d
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261204220214
 
 %global _lto_cflags %{nil}
 
