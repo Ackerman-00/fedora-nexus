@@ -333,6 +333,10 @@ def test_updater_tag_policy():
     ok = got == ("v0.23.6", "b" * 40)
     failures += 0 if ok else 1
     print(f"{'PASS' if ok else 'FAIL'}: stable tag pick {got}")
+    got = ts._pick_tag({"1.x": "a" * 40, "1.2.3": "b" * 40}, r"^v?[0-9]")
+    ok = got == ("1.2.3", "b" * 40)
+    failures += 0 if ok else 1
+    print(f"{'PASS' if ok else 'FAIL'}: odd tag sorts low {got}")
     return failures
 
 

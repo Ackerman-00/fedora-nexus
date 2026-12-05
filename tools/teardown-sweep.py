@@ -2130,16 +2130,21 @@ def _updater_tag_pattern(pkg):
     return m.group(1) if m else None
 
 
+def _tag_order(t):
+    """Numeric segment list, so 'v1.2.3' outranks 'v1.x' and never mixes types."""
+    return [int(x) for x in re.findall(r"\d+", re.sub(r"^[^0-9]*", "", t))]
+
+
 def _pick_tag(shas, pattern):
     """Highest tag name matching the updater's filter from a name->sha map."""
     try:
-        cand = [n for n in shas if re.search(pattern, n)]
+        cand = [n for n in shas if re.search(pattern, n) and re.search(r"\d", n)]
     except re.error:
         return None
     if not cand:
         return None
-    name = sorted(cand, key=lambda t: _tagkey(re.sub(r"^[^0-9]*", "", t)))[-1]
-    return name, shas[name]
+    cand.sort(key=_tag_order)
+    return cand[-1], shas[cand[-1]]
 
 
 def _newest_tag_sha(repo, pattern):
