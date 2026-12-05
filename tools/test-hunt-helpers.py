@@ -401,6 +401,26 @@ LEDGERS = [
 for text, want in LEDGERS:
     check("newest_ledger_build: %r" % text[:40], hunt.newest_ledger_build(text), want)
 
+FILEREF = ("%global tag         v0.6.10\n"
+           "Name: protonplus\n"
+           "Version:        %{fileref}\n"
+           "Release:        1%{?dist}\n")
+check("pinned_version_text falls back to the tag macro when Version is an external macro",
+      hunt.pinned_version_text(FILEREF), "0.6.10")
+FILEREF_OLD = FILEREF.replace("v0.6.10", "v0.6.9")
+check("pinned_version_text exposes a behind fileref package",
+      hunt.vge(hunt.pinned_version_text(FILEREF_OLD), "0.6.10"), False)
+LOCALMACRO = ("%global ghostty_version 1.4.0\n"
+              "Name: ghostty\n"
+              "Version:        %{ghostty_version}\n")
+check("pinned_version_text expands a local version macro",
+      hunt.pinned_version_text(LOCALMACRO), "1.4.0")
+GITPIN = ("%global base_version 0.1.54\n"
+          "%global shortcommit abcdef1\n"
+          "Version:        %{base_version}+git20261204.%{shortcommit}\n")
+check("pinned_version_text strips a git suffix to the base version",
+      hunt.pinned_version_text(GITPIN), "0.1.54")
+
 if FAILS:
     for f in FAILS:
         print("FAIL " + f)

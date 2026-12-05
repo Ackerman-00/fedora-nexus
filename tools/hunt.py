@@ -160,9 +160,8 @@ def fetch_sha256(url, attempts=4):
             pass
 
 
-def resolve_version(path, raw):
+def expand_from_text(txt, raw):
     """Expand %{macro} in a spec field from the spec's own %global definitions."""
-    txt = open(path, encoding="utf-8", errors="replace").read()
     for _ in range(3):
         m = re.search(r"%\{(\w+)\}", raw)
         if not m:
@@ -172,6 +171,28 @@ def resolve_version(path, raw):
             break
         raw = raw.replace(m.group(0), g.group(1))
     return expand_shell(raw)
+
+
+def resolve_version(path, raw):
+    """Expand %{macro} in a spec field from the spec's own %global definitions."""
+    txt = open(path, encoding="utf-8", errors="replace").read()
+    return expand_from_text(txt, raw)
+
+
+def pinned_version_text(txt):
+    """The spec's real version: Version:, else the tag macro an external macro hides it in."""
+    m = re.search(r"^Version:\s*(\S.*?)\s*$", txt, re.M)
+    raw = m.group(1) if m else ""
+    ver = strip_packaging(expand_from_text(txt, raw).lstrip("v"))
+    if "%{" in ver or not re.search(r"\d", ver):
+        g = re.search(r"^%global\s+tag\s+(\S+)", txt, re.M)
+        if g:
+            ver = strip_packaging(g.group(1).lstrip("v"))
+    return ver
+
+
+def pinned_version(sp):
+    return pinned_version_text(open(sp, encoding="utf-8", errors="replace").read())
 
 
 def expand_shell(raw):
@@ -759,7 +780,7 @@ def probe_upstream(sp):
     """One spec's pin vs the live upstream: (pkg, ref, ok, command, err)."""
     pkg = os.path.basename(os.path.dirname(sp))
     txt = open(sp, encoding="utf-8", errors="replace").read()
-    ver = strip_packaging(resolve_version(sp, spec_field(sp, "Version")).lstrip("v"))
+    ver = pinned_version(sp)
     vref, vcmd = vendor_version(pkg, txt)
     if vref:
         ok = not (re.search(r"\d", ver) and re.search(r"\d", vref) and not vge(ver, vref))
