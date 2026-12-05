@@ -387,6 +387,17 @@ RELAYS = [
 for text, want in RELAYS:
     check("relay_next_start: %r" % text[:40], hunt.relay_next_start(text), want)
 
+LEDGERS = [
+    ("run_id: 1\n| pkg | 11 | 44 | pkg-1-1.fc44 | PASS |\n", {"pkg": 11}),
+    ("run_id: 1\n| pkg | 11 | 44 | pkg-1-1.fc44 | PASS |\n"
+     "| pkg | 12 | 45 | pkg-1-1.fc45 | PASS |\n", {"pkg": 12}),
+    ("run_id: 1\n| old | 99 | 44 | old-1-1.fc44 | PASS |\nrun_id: 2\n"
+     "| new | 5 | 44 | new-1-1.fc44 | PASS |\n", {"old": 99, "new": 5}),
+    ("run_id: 1\n| pkg | - | 44 | pkg-1-1.fc44 | PASS |\n", {}),
+]
+for text, want in LEDGERS:
+    check("newest_ledger_build: %r" % text[:40], hunt.newest_ledger_build(text), want)
+
 if FAILS:
     for f in FAILS:
         print("FAIL " + f)

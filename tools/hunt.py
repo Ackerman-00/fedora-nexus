@@ -384,6 +384,21 @@ def build_settled(state):
     return state not in IN_FLIGHT_STATES
 
 
+def newest_ledger_build(text):
+    """Highest build id per package across every relay block's install table.
+
+    A row's build id is the binary that was actually installed, and build ids
+    only grow, so the maximum is the build the last install test covered.
+    """
+    out = {}
+    for line in text.splitlines():
+        m = re.match(r"^\|\s*([a-z0-9][a-z0-9._+-]*)\s*\|\s*(\d+)\s*\|\s*[0-9]+\s*\|", line)
+        if m:
+            bid = int(m.group(2))
+            out[m.group(1)] = max(out.get(m.group(1), 0), bid)
+    return out
+
+
 def newest_builds():
     """Per package: the newest build's state, and the NVR of the newest SRPM.
 
@@ -1909,6 +1924,50 @@ def dep_floor_findings(text):
     return (scanned.group(1) if scanned else "0"), findings
 
 
+def hunt_install_coverage():
+    """A rebuilt binary invalidates the install test that covered the old one.
+
+    The relay install table records the build id each test installed. COPR's
+    newest succeeded build is what users get today, so a package whose newest
+    build is newer than its ledger row has never been install-tested in that
+    form.
+    """
+    relay = os.path.join(ROOT, ".opencode-relay.md")
+    text = open(relay, encoding="utf-8", errors="replace").read() if os.path.exists(relay) else ""
+    ledger = newest_ledger_build(text)
+    newest, off = {}, 0
+    while True:
+        d = get_json("%s/build/list?ownername=ackerman&projectname=nexus&limit=200&offset=%d"
+                     % (COPR, off))
+        rows = d.get("items", [])
+        if not rows:
+            break
+        for b in rows:
+            sp = b.get("source_package")
+            name = sp.get("name") if isinstance(sp, dict) else None
+            if not name or b.get("state") != "succeeded":
+                continue
+            newest[name] = max(newest.get(name, 0), b.get("id", 0))
+        off += 200
+        if off > 3000:
+            break
+    findings, untested, n = [], [], 0
+    for sp in specs():
+        n += 1
+        pkg = os.path.basename(os.path.dirname(sp))
+        name = (spec_field(sp, "Name") or pkg).strip()
+        tested = max(ledger.get(pkg, 0), ledger.get(name, 0))
+        built = max(newest.get(pkg, 0), newest.get(name, 0))
+        if not tested:
+            untested.append(pkg)
+        elif built > tested:
+            findings.append((pkg, "newest succeeded build %d is newer than the install-tested %d"
+                             % (built, tested)))
+    note = "never install-tested: %s" % (", ".join(sorted(untested)) or "none")
+    return ("install-coverage", "%d packages, %d changed-since-tested, %d never tested"
+            % (n, len(findings), len(untested)), note, findings)
+
+
 def hunt_dep_floors():
     """Reconcile every dependency floor the pinned source tree declares.
 
@@ -1932,7 +1991,7 @@ HUNTS = (hunt_builds, hunt_network_build, hunt_chroots, hunt_copr_config, hunt_u
          hunt_licenses, hunt_release_discipline, hunt_version_probe, hunt_sources,
          hunt_pins, hunt_readme, hunt_published_nvr, hunt_probes, hunt_probe_paths, hunt_sandbox,
          hunt_macros, hunt_fedora_releases, hunt_chroot_docs, hunt_slice, hunt_files_syntax,
-         hunt_updaters, hunt_base_ver, hunt_emails, hunt_report_freshness)
+         hunt_updaters, hunt_base_ver, hunt_emails, hunt_report_freshness, hunt_install_coverage)
 
 
 def main():
