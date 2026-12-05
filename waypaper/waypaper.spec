@@ -1,6 +1,6 @@
 Name:           waypaper
 Version:        2.9
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        GUI wallpaper manager for Wayland and Xorg Linux systems
 
 License:        GPL-3.0-only AND MIT AND BSD-2-Clause
@@ -11,6 +11,8 @@ Source2:        https://files.pythonhosted.org/packages/source/i/imageio-ffmpeg/
 
 BuildArch:      noarch
 
+BuildRequires:  gtk3
+BuildRequires:  gobject-introspection
 BuildRequires:  pyproject-rpm-macros
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -18,6 +20,10 @@ BuildRequires:  python3-wheel
 BuildRequires:  python3-build
 BuildRequires:  python3-pip
 BuildRequires:  python3-installer
+BuildRequires:  python3-gobject
+BuildRequires:  python3-imageio
+BuildRequires:  python3-pillow
+BuildRequires:  python3-platformdirs
 
 Requires:           hicolor-icon-theme
 Requires:       python3-gobject
@@ -48,6 +54,9 @@ tar -xzf %{SOURCE2} --strip-components=1 imageio_ffmpeg-0.6.0/imageio_ffmpeg
 %build
 %pyproject_wheel
 
+%check
+PYTHONPATH=. python3 -m unittest discover -s tests
+
 %install
 %pyproject_install
 for f in %{buildroot}%{python3_sitelib}/waypaper-*.dist-info/METADATA; do
@@ -76,6 +85,11 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_datadir}/systemd/user/waypaperd.service
 
 %changelog
+* Sat Dec 05 2026 Ackerman-00 <no-reply> - 2.9-6
+- Run upstream's 54 unit tests in %check: the suite only needs the vendored
+  screeninfo/imageio_ffmpeg modules plus gtk3 and python3-gobject, so a
+  dependency or import regression fails the build instead of shipping.
+
 * Thu Nov 19 2026 Ackerman-00 <no-reply> - 2.9-5
 - Recommend a wallpaper backend: waypaper is only a frontend and upstream's
   README says to install at least one backend, but the backend dropdown was
