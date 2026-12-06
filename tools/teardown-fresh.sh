@@ -7,6 +7,7 @@ SMOKE=${3:-}
 RPMN=${4:-}
 R=${TD_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
 SPEC=$(basename "$(ls "$R/$PKG"/*.spec 2>/dev/null | head -1)")
+SPEC_SHA_START=$(sha256sum "$R/$PKG/$SPEC" 2>/dev/null | awk '{print $1}')
 if [ -z "$RPMN" ]; then
   # the installed name is the spec's Name:, not always the directory
   RPMN=$(awk '/^Name:/{print $2; exit}' "$R/$PKG/$SPEC" 2>/dev/null)
@@ -65,6 +66,11 @@ if ! grep -q 'RPMBUILD_EXIT=0' <<< "$build" || ! ls "$OUTDIR"/*.rpm >/dev/null 2
 fi
 
 SECOPT=""
+# a spec the host replaced mid-build must not report a PASS
+if [ "$SPEC_SHA_START" != "$(sha256sum "$R/$PKG/$SPEC" 2>/dev/null | awk '{print $1}')" ]; then
+  echo "TEARDOWN_$PKG=FAIL stale-spec (host spec changed during the build; rerun)"
+  exit 7
+fi
 EXTRAPKG="util-linux ${TD_EXTRAPKG:-}"
 if ! compgen -G "$OUTDIR/*.rpm" >/dev/null; then
   echo "HARNESS_ERROR no rpm in $OUTDIR after a passing build: $(ls -A "$OUTDIR" | tr '\n' ' ')"
