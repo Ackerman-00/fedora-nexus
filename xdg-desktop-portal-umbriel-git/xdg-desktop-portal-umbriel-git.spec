@@ -4,13 +4,13 @@
 
 Name:           xdg-desktop-portal-umbriel-git
 Version:        0.1.0^%{gitdate}git%{shortcommit}
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        XDG Desktop Portal backend for Umbriel
 
 License:        MIT
 URL:            https://github.com/noctalia-dev/xdg-desktop-portal-umbriel
 Source0:        %{url}/archive/%{commit}/xdg-desktop-portal-umbriel-%{shortcommit}.tar.gz
-# sha256: 3d4a086523b2484a590a5aba4e744d312ff5d223c73e23799e83f1d0ee99b526
+# sha256: c71e3073ae517d766ca3edd370e6b3aa70e8ca82a19e784a2577fd71432894bc
 
 ExclusiveArch:  x86_64 aarch64
 
@@ -93,6 +93,9 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %config(noreplace) %{_datadir}/xdg-desktop-portal/umbriel-portals.conf
 
 %changelog
+* Sun Dec 06 2026 Ackerman-00 <no-reply> - 0.1.0^20261206144525git62bb045-3
+- Refresh the sha256 pin so it names the tarball this release ships
+
 * Sun Dec 06 2026 Ackerman-00 <no-reply> - 0.1.0^20261206144525git62bb045-2
 - Package the global shortcuts editor binary upstream installs to bindir
 
