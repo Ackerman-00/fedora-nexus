@@ -232,7 +232,12 @@ jobs:
 
       - name: Refresh stale sha256 pins
         run: |
-          python3 tools/hunt.py --fix-pins
+          mapfile -t dirs < <(git diff --name-only -- '*.spec' | cut -d/ -f1 | sort -u)
+          if [ ${#dirs[@]} -eq 0 ]; then
+            echo "no changed spec, nothing to refresh"
+            exit 0
+          fi
+          python3 tools/hunt.py --fix-pins "${dirs[@]}"
 
       - name: Check for Changes
         id: changes
