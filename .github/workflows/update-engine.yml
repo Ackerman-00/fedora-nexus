@@ -230,6 +230,10 @@ jobs:
         run: |
           bash tools/source-url-check.sh --revert
 
+      - name: Refresh stale sha256 pins
+        run: |
+          python3 tools/hunt.py --fix-pins
+
       - name: Check for Changes
         id: changes
         run: |

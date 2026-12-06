@@ -421,6 +421,21 @@ GITPIN = ("%global base_version 0.1.54\n"
 check("pinned_version_text strips a git suffix to the base version",
       hunt.pinned_version_text(GITPIN), "0.1.54")
 
+PIN_SPEC = ("Source0:        https://example.invalid/x-%{version}.tar.gz\n"
+            "# sha256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n")
+PIN_SPEC2 = ("Source0:        https://example.invalid/x-1.tar.gz\n"
+             "# sha256: aaaaaaaa\n"
+             "Source1:        https://example.invalid/y-1.tar.gz\n"
+             "# sha256: aaaaaaaa\n")
+NEW = "b" * 64
+check("pin_rewrite replaces the single stale pin",
+      hunt.pin_rewrite(PIN_SPEC, "a" * 64, NEW),
+      PIN_SPEC.replace("a" * 64, NEW))
+check("pin_rewrite refuses a hash that two sources share",
+      hunt.pin_rewrite(PIN_SPEC2, "a" * 8, NEW), None)
+check("pin_rewrite is a no-op when the stale value is absent",
+      hunt.pin_rewrite(PIN_SPEC, NEW, "c" * 64), None)
+
 if FAILS:
     for f in FAILS:
         print("FAIL " + f)

@@ -225,7 +225,7 @@ def sweep_module():
     return mod
 
 
-def specs():
+def specs(only=None):
     out = []
     for d in sorted(os.listdir(ROOT)):
         pdir = os.path.join(ROOT, d)
@@ -233,6 +233,8 @@ def specs():
             continue
         for f in sorted(os.listdir(pdir)):
             if f.endswith(".spec"):
+                if only and d not in only and f not in only and os.path.join(d, f) not in only:
+                    continue
                 out.append(os.path.join(pdir, f))
     return out
 
@@ -1729,6 +1731,63 @@ def hunt_pins():
             note, findings)
 
 
+def pin_rewrite(text, old, new):
+    """Rewrite one stale pin, or refuse an ambiguous one.
+
+    A pin is a receipt for the artifact beside it. Refusing a duplicate keeps
+    the rewrite from silently retargeting a second source that shares a hash.
+    """
+    pat = re.compile(r"(#[ \t]*sha256:[ \t]*)%s(?![0-9a-f])" % re.escape(old))
+    if len(pat.findall(text)) != 1:
+        return None
+    return pat.sub(lambda m: m.group(1) + new, text, count=1)
+
+
+def fix_pins(only=None):
+    """Refresh every stale `# sha256:` pin so it names the artifact it ships.
+
+    The git-snapshot updaters rewrite %{commit} but not the adjacent pin, so a
+    nightly refresh leaves a receipt for the previous tarball.
+    """
+    ts = sweep_module()
+    fixed, refused, errors = [], [], []
+    for sp in specs(only):
+        try:
+            txt = open(sp, encoding="utf-8", errors="replace").read()
+        except OSError as exc:
+            errors.append("%s: %s" % (sp, exc))
+            continue
+        if "# sha256:" not in txt:
+            continue
+        vars_ = ts.spec_vars(txt)
+        new_text = txt
+        for url, name, sha in ts.parse_spec_sources(txt, vars_):
+            if not sha:
+                continue
+            if not url.startswith("http"):
+                digest, why = local_pin_digest(url, sp)
+                if why:
+                    continue
+            else:
+                digest, why = fetch_sha256(url)
+            if why:
+                errors.append("%s %s: %s" % (os.path.basename(sp), name, why))
+                continue
+            if digest == sha:
+                continue
+            rewritten = pin_rewrite(new_text, sha, digest)
+            if rewritten is None:
+                refused.append("%s %s: pin %s appears more than once"
+                               % (os.path.basename(sp), name, sha[:16]))
+                continue
+            new_text = rewritten
+            fixed.append((os.path.basename(sp), name, sha, digest))
+        if new_text != txt:
+            with open(sp, "w", encoding="utf-8") as fh:
+                fh.write(new_text)
+    return fixed, refused, errors
+
+
 def repo_filelists(chroot, wanted):
     """Published name -> set of shipped paths, from one chroot's filelists metadata."""
     base = "https://download.copr.fedorainfracloud.org/results/ackerman/nexus/%s" % chroot
@@ -2031,6 +2090,18 @@ def main():
     if "--upstream-rows" in sys.argv:
         for row in upstream_rows():
             print(row, flush=True)
+        return
+    if "--fix-pins" in sys.argv:
+        argv = [a for a in sys.argv[1:] if not a.startswith("--")]
+        fixed, refused, errors = fix_pins(set(argv) or None)
+        for pkg, name, old, new in fixed:
+            print("pin-fixed: %s %s %s -> %s" % (pkg, name, old[:16], new[:16]))
+        for line in refused:
+            print("pin-refused: %s" % line)
+        for line in errors:
+            print("pin-error: %s" % line)
+        print("pins: %d refreshed, %d refused, %d fetch errors"
+              % (len(fixed), len(refused), len(errors)))
         return
     only = [a.replace("_", "-") for a in sys.argv[1:]] or None
     alias = {"upstream": "upstream-versions"}
