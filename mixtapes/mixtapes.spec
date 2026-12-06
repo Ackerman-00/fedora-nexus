@@ -1,5 +1,5 @@
-%global commit          a123fd838b0af45f03abc8ee69e96b9578f9e0cf
-%global gitdate         20261129185953
+%global commit          9db3835dc4c0e0989cb82253b3ea075c4688771e
+%global gitdate         20261206142259
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 
 Name:           mixtapes
@@ -96,6 +96,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/com.pocoguy.Muse.desk
 %{_datadir}/icons/hicolor/scalable/apps/com.pocoguy.Muse*.svg
 
 %changelog
+* Sun Dec 06 2026 Ackerman-00 <no-reply> - 0^20261206142259git9db3835-1
+- Nightly sync with upstream main branch (Commit: 9db3835)
+
 * Mon Nov 30 2026 Ackerman-00 <no-reply> - 0^20261129185953gita123fd8-1
 - Nightly sync with upstream main branch (Commit: a123fd8)
 
