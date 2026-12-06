@@ -528,6 +528,10 @@ prompt; if the two ever disagree, actionlint wins and the prompt is wrong.
   Fedora is stable, re-read from the mirror). It prints the relay-ready
   `hunt:` lines and every finding. The container
   categories - deps, install-tests, spec-lint, smoke - are still yours.
+  `python3 tools/hunt.py --fix-pins [pkg ...]` recomputes every stale
+  `# sha256:` pin from the artifact beside it and refuses an ambiguous
+  rewrite; `update-engine.yml` runs it on the changed packages after a
+  version bump.
 - `python3 tools/teardown-sweep.py --type fedora` - the full teardown sweep:
   downloads and tears every artifact apart, reads internal versions,
   compares them with upstream, and writes the receipt. Its OSV hits are
