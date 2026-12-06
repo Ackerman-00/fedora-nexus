@@ -1,16 +1,16 @@
-%global commit          ed365d282a78d0950c5fde55b716a6897db9e2ca
+%global commit          25b4695f853d9b9d177b4c5d3430477f1b6c29c6
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261202103215
+%global gitdate         20261206055910
 
 Name:           noctalia-greeter
 Version:        1.7.2^%{gitdate}git%{shortcommit}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        Login greeter for greetd with the Noctalia Shell look and feel
 
 License:        MIT AND Apache-2.0
 URL:            https://github.com/noctalia-dev/noctalia-greeter
 Source0:        %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
-# sha256: 313a7701a03c3bf2613e06421dda45878e7b3403a5852fa92aeec24aaa64e335
+# sha256: 1c50e14655cb542b69ef4339f861f0b560632427b3767a6d5e500aeb5c936ea5
 Source1:        https://raw.githubusercontent.com/google/wuffs/a14745aa458fd2b2785034efa04eab3c7b5b91e0/LICENSE-APACHE
 # sha256: 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
 Source2:        https://raw.githubusercontent.com/google/wuffs/a14745aa458fd2b2785034efa04eab3c7b5b91e0/LICENSE-MIT
@@ -57,6 +57,8 @@ Recommends:     polkit
 Requires:       /usr/bin/bash
 Requires:       /usr/bin/dbus-run-session
 Requires:       greetd
+# upstream PACKAGING.md: xsessions entries need startx at runtime
+Recommends:     xorg-x11-xinit
 Requires:       wlroots >= 0.20.2
 
 %description
@@ -80,6 +82,7 @@ grep -q -- '-march=native' %{_vpath_builddir}/build.ninja && {
 
 %install
 %meson_install
+# tmpfiles drop-in hardcodes greeter:greeter; %post sets up the real greetd user
 rm -f %{buildroot}%{_tmpfilesdir}/noctalia-greeter.conf
 install -d %{buildroot}%{_licensedir}/%{name}/third_party
 install -d %{buildroot}%{_licensedir}/%{name}/third_party/wuffs
@@ -153,9 +156,6 @@ if [ "$1" -eq 0 ] && [ -L /etc/systemd/system/display-manager.service ]; then
 fi
 
 %changelog
-* Fri Dec 04 2026 Ackerman-00 <no-reply> - 1.7.2^20261202103215gited365d2-2
-- Require python3 explicitly: upstream meson.build runs the login-flow test
-  through find_program('python3') from %meson_test
-
-* Wed Dec 02 2026 Ackerman-00 <no-reply> - 1.7.2^20261202103215gited365d2-1
-- Nightly sync with upstream main branch (Commit: ed365d2)
+* Sun Dec 06 2026 Ackerman-00 <no-reply> - 1.7.2^20261206055910git25b4695-1
+- Nightly sync with upstream main branch (Commit: 25b4695)
+- Recommend xorg-x11-xinit so X11 session entries can start
