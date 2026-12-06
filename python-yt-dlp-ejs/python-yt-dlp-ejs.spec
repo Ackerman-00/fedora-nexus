@@ -1,8 +1,8 @@
 %global debug_package %{nil}
 
 Name:           python-yt-dlp-ejs
-Version:        0.8.0
-Release:        7%{?dist}
+Version:        0.9.0
+Release:        1%{?dist}
 Summary:        External JavaScript runtimes for yt-dlp
 
 License:        Unlicense AND MIT AND ISC
@@ -45,6 +45,9 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %license %{_licensedir}/%{name}/LICENSE
 
 %changelog
+* Sun Dec 06 2026 Ackerman-00 <no-reply> - 0.9.0-1
+- Auto-update to upstream PyPI release 0.9.0
+
 * Sat Nov 14 2026 Ackerman-00 <no-reply> - 0.8.0-7
 - Move the in-app updater strip into %install
 
