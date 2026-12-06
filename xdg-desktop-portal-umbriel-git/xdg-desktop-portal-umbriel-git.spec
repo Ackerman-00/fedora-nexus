@@ -4,7 +4,7 @@
 
 Name:           xdg-desktop-portal-umbriel-git
 Version:        0.1.0^%{gitdate}git%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        XDG Desktop Portal backend for Umbriel
 
 License:        MIT
@@ -83,6 +83,7 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %files
 %license LICENSE
 %doc README.md
+%{_bindir}/umbriel-global-shortcuts-editor
 %{_userunitdir}/xdg-desktop-portal-umbriel.service
 %{_libexecdir}/umbriel-share-picker
 %{_libexecdir}/xdg-desktop-portal-umbriel
@@ -92,5 +93,8 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %config(noreplace) %{_datadir}/xdg-desktop-portal/umbriel-portals.conf
 
 %changelog
+* Sun Dec 06 2026 Ackerman-00 <no-reply> - 0.1.0^20261206144525git62bb045-2
+- Package the global shortcuts editor binary upstream installs to bindir
+
 * Sun Dec 06 2026 Ackerman-00 <no-reply> - 0.1.0^20261206144525git62bb045-1
 - Nightly sync with upstream main branch (Commit: 62bb045)
