@@ -436,6 +436,20 @@ check("pin_rewrite refuses a hash that two sources share",
 check("pin_rewrite is a no-op when the stale value is absent",
       hunt.pin_rewrite(PIN_SPEC, NEW, "c" * 64), None)
 
+SHADOW_SPEC = ("Source0:        https://example.invalid/a/archive/abc.tar.gz\n"
+               "Source1:        https://example.invalid/a/archive/def.tar.gz#/vendor-def.tar.gz\n")
+SHADOW = hunt.remote_source_basenames(SHADOW_SPEC)
+check("remote_source_basenames reads the plain basename",
+      sorted(SHADOW), ["abc.tar.gz", "vendor-def.tar.gz"])
+check("a tracked tarball that a remote Source fetches is flagged",
+      len(hunt.repo_artifact_findings(["pkg/abc.tar.gz"], {"pkg": SHADOW})), 1)
+check("the #/name form catches the renamed local copy",
+      len(hunt.repo_artifact_findings(["pkg/vendor-def.tar.gz"], {"pkg": SHADOW})), 1)
+check("a vendored local Source is not flagged",
+      len(hunt.repo_artifact_findings(["pkg/vendor-local.tar.gz"], {"pkg": SHADOW})), 0)
+check("a non-artifact file is never flagged",
+      len(hunt.repo_artifact_findings(["pkg/abc.tar.gz.sha256"], {"pkg": SHADOW})), 0)
+
 if FAILS:
     for f in FAILS:
         print("FAIL " + f)

@@ -1124,6 +1124,58 @@ def hunt_sources():
             % (checked, skipped, len(findings)), "", findings)
 
 
+ARTIFACT_RE = re.compile(
+    r"\.(?:tar\.gz|tgz|tar\.xz|txz|tar\.bz2|tbz2|zip|rpm|deb|appimage|asar|whl|jar)$", re.I)
+
+
+def remote_source_basenames(txt):
+    """Basename of every remote Source, including the `url#/name` fragment form."""
+    out = {}
+    for m in re.finditer(r"^Source\d*:\s*(\S+)", txt, re.M):
+        src = m.group(1)
+        if not (src.startswith("http") or src.startswith("%{url}") or "://" in src):
+            continue
+        if "#/" in src:
+            base = src.rsplit("#/", 1)[1]
+        else:
+            base = src.rstrip("/").split("/")[-1].split("?")[0]
+        if not base or base.startswith("%{"):
+            continue
+        out[re.sub(r"%\{\w+\}", "*", base)] = src
+    return out
+
+
+def repo_artifact_findings(tracked, sources_by_pkg):
+    """A tracked upstream binary that a spec also fetches from a live URL."""
+    findings = []
+    for path in tracked:
+        base = os.path.basename(path)
+        if not ARTIFACT_RE.search(base):
+            continue
+        for pkg in sorted(sources_by_pkg):
+            for pattern, src in sources_by_pkg[pkg].items():
+                if fnmatch.fnmatch(base, pattern):
+                    findings.append((pkg, "tracked %s duplicates the live Source %s; "
+                                     "the build must fetch it, not carry a copy" % (path, src)))
+    return findings
+
+
+def hunt_repo_artifacts():
+    """No committed copy of an artifact a Source already fetches remotely."""
+    r = subprocess.run(["git", "-C", ROOT, "ls-files"],
+                       capture_output=True, text=True)
+    tracked = [p for p in r.stdout.splitlines() if p]
+    sources = {}
+    for sp in specs():
+        pkg = os.path.basename(os.path.dirname(sp))
+        sources[pkg] = remote_source_basenames(
+            open(sp, encoding="utf-8", errors="replace").read())
+    bins = [p for p in tracked if ARTIFACT_RE.search(os.path.basename(p))]
+    findings = repo_artifact_findings(tracked, sources)
+    return ("repo-artifacts", "%d tracked binaries, %d shadowing a live Source"
+            % (len(bins), len(findings)), "", findings)
+
+
 def hunt_readme():
     """Every package directory needs a row in the README's package table."""
     try:
@@ -2078,6 +2130,7 @@ HUNTS = (hunt_builds, hunt_network_build, hunt_chroots, hunt_copr_config, hunt_u
          hunt_official, hunt_dep_floors,
          hunt_licenses, hunt_release_discipline, hunt_version_probe, hunt_sources,
          hunt_pins, hunt_readme, hunt_published_nvr, hunt_probes, hunt_probe_paths, hunt_sandbox,
+         hunt_repo_artifacts,
          hunt_macros, hunt_fedora_releases, hunt_chroot_docs, hunt_slice, hunt_files_syntax,
          hunt_updaters, hunt_base_ver, hunt_emails, hunt_report_freshness, hunt_install_coverage)
 
