@@ -340,6 +340,29 @@ def test_updater_tag_policy():
     return failures
 
 
+def test_forge_tag_version():
+    """A forge tag answers only when the repo carries the package's own series."""
+    def check(name, got, want):
+        status = "PASS" if got == want else "FAIL"
+        print(f"{status}: {name} -> {got!r} (want {want!r})")
+        return 0 if got == want else 1
+    n = 0
+    n += check("pinned tag is in the repo series",
+               ts.forge_tag_version(["v0.1.2", "v0.1.1"], "0.1.2"), "v0.1.2")
+    n += check("a newer stable tag wins",
+               ts.forge_tag_version(["v0.1.2", "v0.1.3"], "0.1.2"), "v0.1.3")
+    n += check("prerelease tags are skipped",
+               ts.forge_tag_version(["v0.1.2", "v0.2.0-beta.1"], "0.1.2"), "v0.1.2")
+    n += check("a foreign project's tags cannot answer",
+               ts.forge_tag_version(["v9.9.9"], "0.1.2"), None)
+    n += check("no tags -> no answer", ts.forge_tag_version([], "0.1.2"), None)
+    n += check("Codeberg source resolves to a clone URL",
+               ts.forge_slug_from_url("https://codeberg.org/o/r/releases/download/"
+                                      "v1/x.tar.xz")[1],
+               "https://codeberg.org/o/r.git")
+    return n
+
+
 def test_electron_feed():
     """A vendor feed answers only when it names our own distfile."""
     body = ("version: 0.6.2\nfiles:\n  - url: https://x/0.6.2/Qoder-linux-amd64.deb\n"
@@ -374,6 +397,7 @@ def main():
     failures += test_live_cadence()
     failures += test_updater_tag_policy()
     failures += test_electron_feed()
+    failures += test_forge_tag_version()
     print(f"\n{'ALL PASS' if not failures else str(failures) + ' FAILURE(S)'}"
           f" ({len(CASES)} cases)")
     return 1 if failures else 0

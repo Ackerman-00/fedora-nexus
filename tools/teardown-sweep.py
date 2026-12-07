@@ -2709,7 +2709,7 @@ def check_upstream_latest(pkgs):
 
         latest = None
         source = None
-        if api_repo:
+        if api_repo and "github.com" in clone:
             headers = {"Accept": "application/vnd.github+json"}
             tok = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
             if tok:
@@ -2728,11 +2728,11 @@ def check_upstream_latest(pkgs):
         all_tags = None
         ns_tags = []
         if not latest:
-            all_tags = _lsremote_version_tags(clone)
+            all_tags = forge_tags(api_repo, clone)
             ns_tags = [t for t in _lsremote_version_tags(clone, include_namespaced=True)
                        if "/" in t]
             if all_tags:
-                latest, source = max(all_tags, key=_tagkey), "ls-remote"
+                latest, source = max(all_tags, key=_tagkey), "forge-tags"
 
         if not latest:
             rep_ver, rep_repo = repology_newest(pkg)
@@ -3163,7 +3163,63 @@ def fallback_freshness(pkg, clean_pv, homepage, srcs):
         if _upstream_newer(up, clean_pv):
             return "outdated", up, source
         return "newest", up, source
+    up, source = forge_release_latest(clean_pv, srcs)
+    if up:
+        if _upstream_newer(up, clean_pv):
+            return "outdated", up, source
+        return "newest", up, source
     return None, None, None
+
+
+PRERELEASE_RE = re.compile(
+    r"(?i)(alpha|beta|rc\d|[-.]pre|[-.]dev|nightly|canary)")
+
+
+def forge_tag_version(tags, clean_pv):
+    """Newest stable tag, only when the repo carries the package's own series.
+
+    The pinned version has to be one of the repo's tags, so a monorepo's
+    other component or a same-named foreign project cannot answer."""
+    if not tags or not any(versions_match(t, clean_pv) for t in tags):
+        return None
+    stable = [t for t in tags if not PRERELEASE_RE.search(t)]
+    pool = stable or tags
+    return max(pool, key=_tagkey)
+
+
+def forge_tags(slug, clone):
+    """Version-like tags for a forge repo. REST first: Codeberg answers git
+    over HTTPS with 504 while its API serves, so ls-remote alone is blind."""
+    if slug:
+        host = clone.split("/")[2].lower() if clone.count("/") >= 3 else ""
+        url = {"codeberg.org": "https://codeberg.org/api/v1/repos/%s/tags" % slug,
+               "github.com": "https://api.github.com/repos/%s/tags" % slug}.get(host)
+        if url:
+            try:
+                data = json.loads(fetch(url, timeout=60).decode())
+                tags = [t.get("name") for t in data if isinstance(t, dict)]
+                tags = [t for t in tags if t and re.match(r"^v?\d", t) and "/" not in t]
+                if tags:
+                    return tags
+            except Exception as e:
+                log("    [forge] %s tags API failed: %s" % (slug, e))
+    return _lsremote_version_tags(clone)
+
+
+def forge_release_latest(clean_pv, srcs):
+    """Newest tag from the spec's own forge repository, for a project no
+    tracker carries. Covers Codeberg/GitHub/GitLab/Gitea release binaries."""
+    for item in srcs or []:
+        url = item[0] if isinstance(item, tuple) else None
+        if not isinstance(url, str) or not url.startswith("http"):
+            continue
+        slug, clone = forge_slug_from_url(url)
+        if not clone:
+            continue
+        tag = forge_tag_version(forge_tags(slug, clone), clean_pv)
+        if tag:
+            return tag.lstrip("v"), "forge-tags:%s" % clone
+    return None, None
 
 
 def vendor_index_latest(pkg, clean_pv, srcs):
