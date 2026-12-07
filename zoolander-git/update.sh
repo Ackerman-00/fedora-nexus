@@ -39,9 +39,10 @@ if [ "$CURRENT_ZL" = "$ZL_COMMIT" ] && [ "$CURRENT_ZO" = "$ZOOLAND_COMMIT" ]; th
 fi
 echo "New zoolander: ${CURRENT_ZL:0:7} -> ${ZL_COMMIT:0:7}; zooland: ${CURRENT_ZO:0:7} -> ${ZOOLAND_COMMIT:0:7}"
 
-rm -f zoolander-*.tar.gz zooland-*.tar.gz
-ZGRL_TARBALL="zoolander-$ZL_COMMIT.tar.gz"
-ZOLR_TARBALL="zooland-$ZOOLAND_COMMIT.tar.gz"
+WORKDIR=$(mktemp -d)
+trap 'rm -rf "$WORKDIR"' EXIT
+ZGRL_TARBALL="$WORKDIR/zoolander-$ZL_COMMIT.tar.gz"
+ZOLR_TARBALL="$WORKDIR/zooland-$ZOOLAND_COMMIT.tar.gz"
 curl -fsSL --retry 3 --connect-timeout 30 "https://git.pika-os.com/api/v1/repos/$ZGR/archive/$ZL_COMMIT.tar.gz" -o "$ZGRL_TARBALL" || { echo "Download failed (zoolander)." >&2; exit 1; }
 curl -fsSL --retry 3 --connect-timeout 30 "https://git.pika-os.com/api/v1/repos/$ZLR/archive/$ZOOLAND_COMMIT.tar.gz" -o "$ZOLR_TARBALL" || { echo "Download failed (zooland)." >&2; exit 1; }
 tar -tzf "$ZGRL_TARBALL" > /dev/null
