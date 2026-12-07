@@ -2161,22 +2161,27 @@ def main():
     matched = 0
     for fn in HUNTS:
         slug = fn.__name__.replace("hunt_", "").replace("_", "-")
+        # skip the probe itself, not just its output: a selected run must not
+        # pay for the categories it did not ask for
         if only and slug not in only and alias.get(slug, slug) not in only:
             continue
         try:
             cat, summary, note, findings = fn()
         except Exception as exc:
-            print("hunt: %s - UNAVAILABLE (%s: %s)" % (slug, type(exc).__name__, exc))
+            print("hunt: %s - UNAVAILABLE (%s: %s)" % (slug, type(exc).__name__, exc),
+                  flush=True)
             matched += 1
             continue
         if only and cat not in only and slug not in only:
             continue
         matched += 1
-        print("hunt: %s - %s" % (cat, summary))
+        # flush per category: a killed run still leaves the categories it proved
+        print("hunt: %s - %s" % (cat, summary), flush=True)
         if note:
-            print("    %s" % note)
+            print("    %s" % note, flush=True)
         for f in findings:
-            print("    FINDING %s: %s" % (f[0], " | ".join(str(x) for x in f[1:])))
+            print("    FINDING %s: %s" % (f[0], " | ".join(str(x) for x in f[1:])),
+                  flush=True)
     if only and matched == 0:
         valid = sorted(fn.__name__.replace("hunt_", "").replace("_", "-") for fn in HUNTS)
         print("hunt: no category matched %r; valid slugs: %s" %
