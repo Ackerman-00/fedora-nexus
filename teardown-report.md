@@ -1,6 +1,6 @@
 # Teardown Sweep Report
 
-Sweep date: **2026-12-07** | commit: `39cce06c` | repo type: **fedora** | packages: **75**.
+Sweep date: **2026-12-07** | commit: `2ec46f57` | repo type: **fedora** | packages: **75**.
 Exit code is the verdict; this report is the receipt.
 
 | Package | Distfile | Pinned | Internal | Status | Note |
@@ -42,10 +42,10 @@ Exit code is the verdict; this report is the receipt.
 | helium-browser | LICENSE | 0.22.7.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | helium-browser | LICENSE.ungoogled_chromium | 0.22.7.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | hellwal | hellwal-1.0.9.tar.gz | 1.0.9 | $(shell | **SOURCE-OK** | tar Makefile=$(shell (hellwal-1.0.9/Makefile) \| hash no-checksum-pinned \| weak internal evidence $(shell (not authoritative) |
-| hermes-agent-desktop | live NousResearch/hermes-agent | a6d60eda2aa6 | 68907e965913 | **OK** | live NousResearch/hermes-agent pin a6d60eda2aa6 is the newest stable tag v0.23.6 selected by update.sh; upstream HEAD 68907e965913 is development |
+| hermes-agent-desktop | live NousResearch/hermes-agent | a6d60eda2aa6 | 3b951ad82ed6 | **OK** | live NousResearch/hermes-agent pin a6d60eda2aa6 is the newest stable tag v0.23.6 selected by update.sh; upstream HEAD 3b951ad82ed6 is development |
 | heroic-games-launcher | Heroic-2.22.4-linux-x86_64.rpm | 2.22.4 | 2.22.4 | **OK** | rpm header heroic=2.22.4-1 (tags NAME/VERSION/RELEASE) \| pinned 2.22.4 \| internal 2.22.4 |
 | heroic-games-launcher | COPYING | 2.22.4 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| ladybird-unstable | c2881f544f789288ea1913c6767b2d646cc6113c.tar.gz | 0.0.0 | 0.1.0 | **SOURCE-OK** | tar Cargo.toml=0.1.0 (ladybird-c2881f544f789288ea1913c6767b2d646cc6113c/AK/Rust/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 0.1.0 (not authoritative) |
+| ladybird-unstable | 094e6eca4e773a730c03bf912e51ea4bfb6991ea.tar.gz | 0.0.0 | 0.1.0 | **SOURCE-OK** | tar Cargo.toml=0.1.0 (ladybird-094e6eca4e773a730c03bf912e51ea4bfb6991ea/AK/Rust/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 0.1.0 (not authoritative) |
 | ladybird-unstable | harfbuzz-overlay-portfile.cmake | 0.0.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | ladybird-unstable | harfbuzz-overlay-vcpkg.json | 0.0.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | ladybird-unstable | harfbuzz-overlay-fix-win32-build.patch | 0.0.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
@@ -60,8 +60,8 @@ Exit code is the verdict; this report is the receipt.
 | logseq | Logseq-linux-x86_64-2.0.4.zip | 2.0.4 | 2.0.4 | **OK** | zip asar=2.0.4 (resources/app.asar) \| pinned 2.0.4 \| internal 2.0.4 |
 | logseq | logseq.png | 2.0.4 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | logseq | LICENSE.md | 2.0.4 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| luciole-git | live noctalia-dev/luciole | ae974b98f667 | ae974b98f667 | **OK** | live noctalia-dev/luciole pin ae974b98f667 is 0h past the pin and inside the 6h update.sh cadence; upstream HEAD is ae974b98f667 |
-| mangowm | 0.19.11.tar.gz | 0.19.11 | 0.19.11 | **SOURCE-OK** | tar meson.build=0.19.11 (mango-0.19.11/meson.build) \| hash no-checksum-pinned \| weak internal evidence 0.19.11 (not authoritative) |
+| luciole-git | live noctalia-dev/luciole | c77b56544f08 | e0f221437073 | **OK** | live noctalia-dev/luciole pin c77b56544f08 is 5h past the pin and inside the 6h update.sh cadence; upstream HEAD is e0f221437073 |
+| mangowm | 0.19.12.tar.gz | 0.19.12 | 0.19.12 | **SOURCE-OK** | tar meson.build=0.19.12 (mango-0.19.12/meson.build) \| hash no-checksum-pinned \| weak internal evidence 0.19.12 (not authoritative) |
 | material-symbols-fonts | live google/material-design-icons | 10ecc1479061 | 10ecc1479061 | **OK** | live google/material-design-icons pin 10ecc1479061 vs upstream 10ecc1479061 |
 | python3-materialyoucolor | materialyoucolor-3.1.0.tar.gz | 3.1.0 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash no-checksum-pinned \| source tarball (version = PV by construction) |
 | matugen | matugen-4.2.0.crate | 4.2.0 |  | **SOURCE-OK** | crate (cargo package tarball), source by construction \| hash no-checksum-pinned \| source tarball (version = PV by construction) |
@@ -70,8 +70,8 @@ Exit code is the verdict; this report is the receipt.
 | noctalia-greeter | live noctalia-dev/noctalia-greeter | 0561e79ee702 | 0561e79ee702 | **OK** | live noctalia-dev/noctalia-greeter pin 0561e79ee702 vs upstream 0561e79ee702 |
 | nwg-look | v1.2.1.tar.gz | 1.2.1 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash no-checksum-pinned \| source tarball (version = PV by construction) |
 | obsidian | obsidian_1.15.1_amd64.deb | 1.15.1 | 1.15.1 | **OK** | deb pkg=obsidian (control control.tar.xz) \| pinned 1.15.1 \| internal 1.15.1 |
-| omnirush-desktop | omnirush-linux-amd64-4.1.3.deb | 4.1.3 | 4.1.3 | **OK** | deb pkg=omnirush.ai (control control.tar.xz) \| pinned 4.1.3 \| internal 4.1.3 |
-| omnirush-desktop | omnirush-desktop-rpmlintrc | 4.1.3 |  | **OK** | bundled aux/doc asset in repo, no download needed |
+| omnirush-desktop | omnirush-linux-amd64-4.1.4.deb | 4.1.4 | 4.1.4 | **OK** | deb pkg=omnirush.ai (control control.tar.xz) \| pinned 4.1.4 \| internal 4.1.4 |
+| omnirush-desktop | omnirush-desktop-rpmlintrc | 4.1.4 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | opencad-studio | OpenCADStudio-v2026.49-linux-x86_64.AppImage | 2026.49 | 2026.49 | **OK** | AppImage strings 2026.49 (AppRun) \| pinned 2026.49 \| internal 2026.49 |
 | opencad-studio | LICENSE | 2026.49 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | openchamber | OpenChamber-2.9.0-linux-x86_64.rpm | 2.9.0 | 2.9.0 | **OK** | rpm header OpenChamber=2.9.0-1 (tags NAME/VERSION/RELEASE) \| pinned 2.9.0 \| internal 2.9.0 |
@@ -106,7 +106,7 @@ rustypipe-botguard-api 1 \| pinned 0.1.2 \| internal 0.1.2 |
 | stoat-desktop | stoat.png | 1.6.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | chat.stoat.StoatDesktop.metainfo.xml | 1.6.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | LICENSE | 1.6.0 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| umbriel-git | live noctalia-dev/umbriel | d8be2f4bf738 | d8be2f4bf738 | **OK** | live noctalia-dev/umbriel pin d8be2f4bf738 is 0h past the pin and inside the 6h update.sh cadence; upstream HEAD is d8be2f4bf738 |
+| umbriel-git | live noctalia-dev/umbriel | dc7e8a940a90 | dc7e8a940a90 | **OK** | live noctalia-dev/umbriel pin dc7e8a940a90 is 0h past the pin and inside the 6h update.sh cadence; upstream HEAD is dc7e8a940a90 |
 | vesktop | vesktop-1.7.2.x86_64.rpm | 1.7.2 | 1.7.2 | **OK** | rpm header vesktop=1.7.2-1 (tags NAME/VERSION/RELEASE) \| pinned 1.7.2 \| internal 1.7.2 |
 | vesktop | LICENSE | 1.7.2 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | vesktop | dev.vencord.Vesktop.metainfo.xml | 1.7.2 |  | **OK** | hash hash-OK \| license/doc/aux asset, not an artifact |
@@ -155,15 +155,15 @@ rustypipe-botguard-api 1 \| pinned 0.1.2 \| internal 0.1.2 |
 | helium-browser | upstream github.com/imputnet/helium-linux | 0.22.7.1 | 0.22.7.1 | **OK** | at upstream latest 0.22.7.1 [releases/latest] |
 | hellwal | upstream github.com/danihek/hellwal | 1.0.9 | v1.0.9 | **OK** | at upstream latest v1.0.9 [releases/latest] |
 | heroic-games-launcher | upstream github.com/Heroic-Games-Launcher/HeroicGamesLauncher | 2.22.4 | v2.22.4 | **OK** | at upstream latest v2.22.4 [releases/latest] |
-| ladybird-unstable | upstream github.com/LadybirdBrowser/ladybird | 0.0.0 | 2026.49.1 | **OK** | at upstream latest 2026.49.1 [releases/latest] |
+| ladybird-unstable | upstream github.com/LadybirdBrowser/ladybird | 0.0.0 | 2026.49.2 | **OK** | at upstream latest 2026.49.2 [releases/latest] |
 | libcava | upstream github.com/LukashonakV/cava | 1.0.0 | 1.0.0 | **OK** | at upstream latest 1.0.0 [releases/latest] |
 | localsend | upstream github.com/localsend/localsend | 1.19.0 | v1.19.0 | **OK** | at upstream latest v1.19.0 [releases/latest] |
 | logseq | upstream github.com/logseq/logseq | 2.0.4 | 2.0.4 | **OK** | at upstream latest 2.0.4 [releases/latest] |
-| mangowm | upstream github.com/mangowm/mango | 0.19.11 | 0.19.11 | **OK** | at upstream latest 0.19.11 [releases/latest] |
+| mangowm | upstream github.com/mangowm/mango | 0.19.12 | 0.19.12 | **OK** | at upstream latest 0.19.12 [releases/latest] |
 | mpvpaper | upstream github.com/GhostNaN/mpvpaper | 1.9 | 1.9 | **OK** | at upstream latest 1.9 [releases/latest] |
 | nwg-look | upstream github.com/nwg-piotr/nwg-look | 1.2.1 | v1.2.1 | **OK** | at upstream latest v1.2.1 [releases/latest] |
 | obsidian | upstream github.com/obsidianmd/obsidian-releases | 1.15.1 | v1.15.1 | **OK** | at upstream latest v1.15.1 [releases/latest] |
-| omnirush-desktop | upstream github.com/omnirush-ai/omnirush-gui | 4.1.3 | v4.1.3 | **OK** | at upstream latest v4.1.3 [releases/latest] |
+| omnirush-desktop | upstream github.com/omnirush-ai/omnirush-gui | 4.1.4 | v4.1.4 | **OK** | at upstream latest v4.1.4 [releases/latest] |
 | opencad-studio | upstream github.com/HakanSeven12/OpenCADStudio | 2026.49 | v2026.49 | **OK** | at upstream latest v2026.49 [releases/latest] |
 | openchamber | upstream github.com/openchamber/openchamber | 2.9.0 | v2.9.0 | **OK** | at upstream latest v2.9.0 [releases/latest] |
 | openclaw-desktop | upstream github.com/openclaw/openclaw | 2026.12.4 | v2026.12.4 | **OK** | at upstream latest v2026.12.4 [releases/latest] |
