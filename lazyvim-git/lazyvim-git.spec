@@ -1,6 +1,6 @@
-%global commit          5c26fac21fd3896024a23f2dbc62b722f9a731db
+%global commit          855de2264b7522ee0946c75127acc2ddca674e1b
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261108202129
+%global gitdate         20261208173445
 
 Name:           lazyvim-git
 Epoch:          1
@@ -52,5 +52,5 @@ fi
 %{_datadir}/lazyvim/
 
 %changelog
-* Sat Nov 28 2026 Ackerman-00 <no-reply> - 1:0.1^20261108202129git5c26fac-1
-- Sync with upstream main branch (Commit: 5c26fac)
+* Wed Dec 09 2026 Ackerman-00 <no-reply> - 1:0.1^20261208173445git855de22-1
+- Sync with upstream main branch (Commit: 855de22)

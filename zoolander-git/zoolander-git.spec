@@ -1,7 +1,7 @@
-%global zooland_commit   bb4cf1fcb58f8932b7633d208fb0f1966a98722b
-%global shortcommit     884cd15
-%global gitdate         20261204211859
-%global base_version    0.1.54
+%global zooland_commit   6eafb56c5d60910b13f437b300c485f4c49e5318
+%global shortcommit     b0f225d
+%global gitdate         20261209004743
+%global base_version    0.1.57
 
 Name:           zoolander-git
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
@@ -10,10 +10,10 @@ Summary:        Zoolander Wayland compositor, built from the git snapshot
 
 License:        MIT
 URL:            https://git.pika-os.com/otter-shell/zoolander
-Source0:        https://git.pika-os.com/api/v1/repos/otter-shell/zoolander/archive/884cd157d5eb483e97a50e585dd551c7fdd5b2d8.tar.gz#/zoolander-884cd157d5eb483e97a50e585dd551c7fdd5b2d8.tar.gz
-# sha256: ff784a741a6e5644946f752b7b985ef785b056d5f34c6b1bef75e2c7b776b0da
-Source1:        https://git.pika-os.com/api/v1/repos/otter-shell/zooland/archive/bb4cf1fcb58f8932b7633d208fb0f1966a98722b.tar.gz#/zooland-bb4cf1fcb58f8932b7633d208fb0f1966a98722b.tar.gz
-# sha256: b4b92fa26519c79ed95b75fb41b40731364704d30f52b294f2005e0f86d2fa33
+Source0:        https://git.pika-os.com/api/v1/repos/otter-shell/zoolander/archive/b0f225d343c8e661d5616e35e41b39fb7903f63a.tar.gz#/zoolander-b0f225d343c8e661d5616e35e41b39fb7903f63a.tar.gz
+# sha256: 96aaa0795d6418d5551bb240650986a05accb98b3b349dfa46b7dec35be46bf1
+Source1:        https://git.pika-os.com/api/v1/repos/otter-shell/zooland/archive/6eafb56c5d60910b13f437b300c485f4c49e5318.tar.gz#/zooland-6eafb56c5d60910b13f437b300c485f4c49e5318.tar.gz
+# sha256: e751c9c39ea4c17722582e5d42a0e435f813c3efdd191be5afebf5e678201d95
 
 # built by the otr toolchain over mold: no build-id note to link
 %global debug_package %{nil}
@@ -143,5 +143,5 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
-* Fri Dec 04 2026 Ackerman-00 <no-reply> - 0.1.54+git20261204211859.884cd15-1
-- Nightly sync with upstream main branch (Commit: 884cd15)
+* Wed Dec 09 2026 Ackerman-00 <no-reply> - 0.1.57+git20261209004743.b0f225d-1
+- Nightly sync with upstream main branch (Commit: b0f225d)

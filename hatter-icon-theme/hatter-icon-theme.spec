@@ -1,13 +1,13 @@
 %global debug_package %{nil}
 
 Name:           hatter-icon-theme
-Version:        4.2
+Version:        4.3
 Release:        1%{?dist}
 Summary:        Icon theme from Mibea/Hatter
 License:        GPL-3.0-or-later
 URL:            https://github.com/Mibea/Hatter
-Source0:        https://github.com/Mibea/Hatter/archive/refs/tags/V4.2.tar.gz
-# sha256: e82a1a5a8049c0778b454fbb2a746cb344d65ad2f59ad3b715106ea1b7fea095
+Source0:        https://github.com/Mibea/Hatter/archive/refs/tags/V4.3.tar.gz
+# sha256: e990efd55eef7d53723bb6c2661744bccd24d5df46ce75c2d7e74e71c139870f
 
 BuildRequires:  bash
 BuildRequires:  rsync
@@ -20,11 +20,11 @@ BuildRequires:  gtk-update-icon-cache
 BuildArch:      noarch
 
 %description
-Hatter icon theme (V4.2 release), built from the upstream Hatter sources.
+Hatter icon theme (V4.3 release), built from the upstream Hatter sources.
 Ships the base theme, nine colour variants and nine Yaru colour variants.
 
 %prep
-%setup -q -n Hatter-4.2
+%setup -q -n Hatter-4.3
 find . -depth -name '* *' -exec bash -c 'for f; do mv -- "$f" "${f// /-}"; done' _ {} +
 
 %build
@@ -57,5 +57,5 @@ for t in %{_datadir}/icons/Hatter*/; do
 done
 
 %changelog
-* Sun Nov 22 2026 Ackerman-00 <no-reply> - 4.2-1
-- Update to V4.2
+* Wed Dec 09 2026 Ackerman-00 <no-reply> - 4.3-1
+- Update to V4.3

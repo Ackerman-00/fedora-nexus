@@ -5,14 +5,14 @@
 %global __provides_exclude_from ^/opt/omnirush/.*$
 %global __brp_mangle_shebangs_exclude_from ^/opt/omnirush/.*$
 Name:           omnirush-desktop
-Version:        4.1.4
+Version:        4.1.7
 Release:        1%{?dist}
 Summary:        OmniRush.ai desktop shell (Electron)
 License:        SUSE-Freeware
 Group:          Productivity/Networking/Talk/Clients
 URL:            https://omnirush.ai
-Source0:        https://github.com/omnirush-ai/omnirush-gui/releases/download/v4.1.4/omnirush-linux-amd64-4.1.4.deb
-# sha256:  101a873845979ad6cfce532cd192da1cdea351cc7c9362b1944f802cc0d2097d
+Source0:        https://github.com/omnirush-ai/omnirush-gui/releases/download/v4.1.7/omnirush-linux-amd64-4.1.7.deb
+# sha256:  557249c0dfad16986fb84f5665fed823492e8ef0dfb63bc0bb55f81dfba64989
 Source1:        omnirush-desktop-rpmlintrc
 BuildRequires:  binutils
 BuildRequires:  desktop-file-utils
@@ -129,5 +129,5 @@ if [ "$1" = 0 ] && [ -f %{_sysconfdir}/apparmor.d/omnirush ]; then
 fi
 
 %changelog
-* Mon Dec 07 2026 Ackerman-00 <no-reply> - 4.1.4-1
-- Update to upstream release 4.1.4
+* Wed Dec 09 2026 Ackerman-00 <no-reply> - 4.1.7-1
+- Update to upstream release 4.1.7

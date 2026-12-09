@@ -1,16 +1,16 @@
-%global commit          62bb04560bd8a073049259c130533ac8d3126607
+%global commit          605ae52badf5895c9c7d9fc577fb152f2aed5896
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261206144525
+%global gitdate         20261208133744
 
 Name:           xdg-desktop-portal-umbriel-git
-Version:        0.1.0^%{gitdate}git%{shortcommit}
-Release:        3%{?dist}
+Version:        1.0.0^%{gitdate}git%{shortcommit}
+Release:        1%{?dist}
 Summary:        XDG Desktop Portal backend for Umbriel
 
 License:        MIT
 URL:            https://github.com/noctalia-dev/xdg-desktop-portal-umbriel
 Source0:        %{url}/archive/%{commit}/xdg-desktop-portal-umbriel-%{shortcommit}.tar.gz
-# sha256: c71e3073ae517d766ca3edd370e6b3aa70e8ca82a19e784a2577fd71432894bc
+# sha256: e835c1ba9bb2f4d86c7a016a2de9034ccda315569d0dbfc74c829003e70c2b46
 
 ExclusiveArch:  x86_64 aarch64
 
@@ -93,11 +93,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %config(noreplace) %{_datadir}/xdg-desktop-portal/umbriel-portals.conf
 
 %changelog
-* Sun Dec 06 2026 Ackerman-00 <no-reply> - 0.1.0^20261206144525git62bb045-3
-- Refresh the sha256 pin so it names the tarball this release ships
-
-* Sun Dec 06 2026 Ackerman-00 <no-reply> - 0.1.0^20261206144525git62bb045-2
-- Package the global shortcuts editor binary upstream installs to bindir
-
-* Sun Dec 06 2026 Ackerman-00 <no-reply> - 0.1.0^20261206144525git62bb045-1
-- Nightly sync with upstream main branch (Commit: 62bb045)
+* Wed Dec 09 2026 Ackerman-00 <no-reply> - 1.0.0^20261208133744git605ae52-1
+- Nightly sync with upstream main branch (Commit: 605ae52)
