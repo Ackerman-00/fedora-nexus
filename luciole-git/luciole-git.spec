@@ -1,6 +1,6 @@
-%global commit          ff27a2d0248b1b474791384b8a2d045b66bad8ac
+%global commit          f02755f633944f263e6a03459148739c6f36872f
 %global shortcommit    %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261208205504
+%global gitdate         20261209144957
 
 Name:           luciole-git
 Version:        1.1.0^%{gitdate}git%{shortcommit}
@@ -10,7 +10,7 @@ Summary:        Native Wayland file manager using Noctalia rendering and control
 License:        MIT
 URL:            https://github.com/noctalia-dev/luciole
 Source0:        %{url}/archive/%{commit}/luciole-%{shortcommit}.tar.gz
-# sha256: af4bf19d0ab03379c436c9caf7d3ce4ed5100a84c25f2eb414ba17cddb1bad85
+# sha256: 4054ad64e629807cda2e123dc667104794cac49afc1d69e6d16f9e969836f53b
 
 ExclusiveArch:  x86_64
 
@@ -107,5 +107,5 @@ grep -q -- '-march=native' %{_vpath_builddir}/build.ninja && {
 %{_datadir}/fish/vendor_completions.d/luciole.fish
 
 %changelog
-* Wed Dec 09 2026 Ackerman-00 <no-reply> - 1.1.0^20261208205504gitff27a2d-1
-- Nightly sync with upstream main branch (Commit: ff27a2d)
+* Wed Dec 09 2026 Ackerman-00 <no-reply> - 1.1.0^20261209144957gitf02755f-1
+- Nightly sync with upstream main branch (Commit: f02755f)
