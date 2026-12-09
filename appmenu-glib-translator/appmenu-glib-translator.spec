@@ -1,6 +1,6 @@
-%global commit          5ce840def43ba095e7f72b923629ef42386456e2
+%global commit          8bc95e0a0f1bdc237d43a2106aec95ba201251ef
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261208125642
+%global gitdate         20261209210849
 
 %global _vpath_srcdir subprojects/appmenu-glib-translator
 
@@ -12,7 +12,7 @@ Summary:        appmenu-glib-translator
 License:        LGPL-3.0-or-later
 URL:            https://github.com/rilian-la-te/vala-panel-appmenu/blob/master/subprojects/appmenu-glib-translator
 Source:         https://github.com/rilian-la-te/vala-panel-appmenu/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
-# sha256: ec76aa886be4f7c00dd5f43143ffd5f4ebfb60660e82346c0ed8756e52706816
+# sha256: fe354cb5c774dbd8d19b3493be1d8827e9bfde45da757ce5378dd871a4182f9a
 
 BuildRequires:  meson >= 1.3.0
 BuildRequires:  gcc
@@ -65,5 +65,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_libdir}/pkgconfig/appmenu-glib-translator.pc
 
 %changelog
-* Wed Dec 09 2026 Ackerman-00 <no-reply> - 26.11.1^20261208125642git5ce840d-1
-- Nightly sync with upstream main branch (Commit: 5ce840d)
+* Wed Dec 09 2026 Ackerman-00 <no-reply> - 26.11.1^20261209210849git8bc95e0-1
+- Nightly sync with upstream main branch (Commit: 8bc95e0)
