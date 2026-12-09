@@ -4,7 +4,7 @@
 
 Name:           sonora
 Version:        0.53.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Native music streaming client
 
 License:        GPL-3.0-or-later AND OFL-1.1 AND ISC AND MIT AND Apache-2.0 AND CC-BY-4.0
@@ -18,6 +18,7 @@ ExclusiveArch:  x86_64
 
 # dlopened by wgpu/wayland: invisible to autorequires
 BuildRequires:  alsa-lib
+BuildRequires:  fontconfig
 BuildRequires:  libxcb
 BuildRequires:  libxkbcommon
 BuildRequires:  libxkbcommon-x11
@@ -114,5 +115,7 @@ esac
 %{_metainfodir}/%{appid}.metainfo.xml
 
 %changelog
+* Wed Dec 09 2026 Ackerman-00 <no-reply> - 0.53.0-2
+- BuildRequires fontconfig: the payload links libfontconfig.so.1 and the build runs it
 * Wed Dec 09 2026 Ackerman-00 <no-reply> - 0.53.0-1
 - Repackage the upstream prebuilt x86_64 binary
