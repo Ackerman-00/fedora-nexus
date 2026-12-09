@@ -12,8 +12,10 @@ mimo-v2.6-flash-free
 # tier 2 - scored, lower index or single-source
 # AA Intelligence Index 14 - source: artificialanalysis.ai/leaderboards/models, Nemotron 3.5 Super VL - 2026-11-12
 nemotron-3.5-super-vl-free
-# AA Coding Index 48.3 estimated, medium confidence; SWE-bench Verified 74.2 vendor - source: Benchgap - 2026-11-09
-flint-40b-free
+# successor id for the retired flint-40b-free; 262K ctx, no re-confirmed independent score yet - source: https://opencode.ai/inference/v1/models 2026-12-09
+flint-v1.1-free
+# benchleader.com/leaderboards/best/coding 2026-12-09 places Muse Ember 1.1 at 71.3, a single-source lead over DeepSeek 70.7; tier 2 until a second board agrees
+muse-ember-1.1-free
 # ModelComp 57.2 overall (48 agent reports, read 2026-11-15): SWE-bench Verified 68%, Terminal-Bench 49.4%; stealth id, 200K ctx, slowest median of the free roster and reported to lose track past 50-70K ctx - treat as last resort for long edits
 big-pickle
 
@@ -28,8 +30,6 @@ seaglass-alpha-free
 hy4-flash-free
 # 2026-12-05: 4M-token reasoning chat model, tools + PDF input, no independent coding score - source: https://opencode.ai/inference/v1/models 2026-12-05
 subq-savant-1.4-free
-# 2026-12-05: stealth reasoning chat model, 1M ctx, tools, no independent coding score - source: https://opencode.ai/inference/v1/models 2026-12-05
-tinsel-alpha-free
 
 # vetoed by owner (2026-10-22): glm-5.3-flash-free, jev-1.13-free (probabilistic classifier, not a coding model)
 # retired from the live catalog: crouton-alpha-free (2026-11-10), Pulse Alpha Free (2026-11-06), inkling-2-small-free (gone after 2026-11-04, absent from the 2026-11-20 catalog read), longcat-2.5-free (absent from the 2026-11-23 catalog read, 105 ids, 10 free chat models)
@@ -55,3 +55,4 @@ tinsel-alpha-free
 # leader re-read 2026-12-06 (run 47622632563): https://opencode.ai/inference/v1/models serves 110 ids; zero-price ids are the 11 -free ids plus big-pickle, all listed here, and jev-1.13-free stays vetoed. beam-free no longer exists in the catalog, so its opencode.json entry is removed. freebuff.com/blog/best-free-ai-models-for-coding-2026 still puts DeepSeek V4.1 Flash at 74.2 DeepSWE v1.1 (Opus 5: 74.0) with MiMo-V2.6-Flash next among free ids. Order stands.
 # leader re-read 2026-12-07 (run 47776079699): https://opencode.ai/inference/v1/models serves 110 ids and 11 zero-price chat ids (the 10 -free ids plus big-pickle), exactly the set this file lists; jev-1.13-free stays out on the owner veto, so no new free id to tier. benchlm.ai/coding and the SWE-bench Verified boards read today still top out on paid Claude/GPT/Kimi ids that this provider does not serve at zero price, and DeepSeek V4.1 Flash remains the highest independently scored free-selectable coder (MiMo-V2.6-Flash next). Order stands.
 # leader re-read 2026-12-07 (run 47927104983): the live catalog serves 111 ids and the same 12 free ones already listed here, so no new id needs a tier; artificialwatch.com/coding (read 2026-12-07) still ranks DeepSeek V4.1 Flash highest among open-weights models (coding index 70.8, #13 of 52), so the order stands.
+# leader re-read 2026-12-09 (run 48430191642): https://opencode.ai/inference/v1/models serves 116 ids and 11 zero-price -free ids; flint-40b-free and tinsel-alpha-free are retired and replaced by flint-v1.1-free (262K ctx, tier 2) and muse-ember-1.1-free (1M ctx, benchleader 71.3), jev-1.13-free stays vetoed. DeepSeek V4.1 Flash still leads because several independent boards (freebuff 74.2 DeepSWE, artificialwatch 70.8, llmbenchmark 66.8 coding) put it first among free-selectable coders while Muse Ember has one board. Order stands.
