@@ -1,12 +1,12 @@
-%global commit          ef195066241919ad1e08cc98d32799a47c283073
+%global commit          b8694bb2dc46dca763aa711a3660d4c1aa211b01
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261209000159
+%global gitdate         20261209145211
 
 %global _lto_cflags %{nil}
 
 Name:           umbriel-git
 Version:        1.0.0^%{gitdate}git%{shortcommit}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        Wayland compositor with scrolling and dwindle layouts
 
 License:        MIT
@@ -127,7 +127,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_prefix}/lib/dinit.d/user/umbriel-session
 
 %changelog
-* Wed Dec 09 2026 Ackerman-00 <no-reply> - 1.0.0^20261209000159gitef19506-2
-- Drop the localed meson option, removed upstream (build fix)
-* Wed Dec 09 2026 Ackerman-00 <no-reply> - 1.0.0^20261209000159gitef19506-1
-- Nightly sync with upstream main branch (Commit: ef19506)
+* Wed Dec 09 2026 Ackerman-00 <no-reply> - 1.0.0^20261209145211gitb8694bb-1
+- Nightly sync with upstream main branch (Commit: b8694bb)
