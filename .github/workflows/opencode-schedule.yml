@@ -91,24 +91,9 @@ jobs:
             *) echo "FATAL: could not parse opencode version from '$ver'" >&2; exit 1 ;;
           esac
 
-      - name: Import OpenCode account credentials
-        shell: bash
-        env:
-          OPENCODE_AUTH_JSON: ${{ secrets.OPENCODE_AUTH_JSON }}
-        run: |
-          export PATH="$HOME/.opencode/bin:$PATH"
-          if [ -n "$OPENCODE_AUTH_JSON" ]; then
-            printf '%s\n' "$OPENCODE_AUTH_JSON" > "$RUNNER_TEMP/opencode-auth.json"
-            if opencode auth import "$RUNNER_TEMP/opencode-auth.json"; then
-              echo "OpenCode account credentials imported (authenticated run)"
-            else
-              echo "WARN: opencode auth import failed - falling back to anonymous limits"
-            fi
-            rm -f "$RUNNER_TEMP/opencode-auth.json"
-          else
-            echo "OPENCODE_AUTH_JSON secret not set - running with anonymous free-tier limits"
-          fi
-
+      # keyless on purpose (same as opencode.yml): no stored credential to expire.
+      # Free models fall back to the shared public key; a stored-but-stale credential
+      # instead hard-fails every model with "Reconnect OpenCode Console to continue".
       - name: Run opencode
         shell: bash
         timeout-minutes: 300
@@ -294,6 +279,7 @@ jobs:
           echo "=== free-model cascade: ${CASCADE[*]} ==="
           quota_hits=0
           region_hits=0
+          auth_hits=0
           for model in "${CASCADE[@]}"; do
             echo "=== opencode run attempt with $model ==="
             exit_code=0
@@ -321,6 +307,14 @@ jobs:
                   model_skip=quota
                   break
                 fi
+                # credential state rejected server-side (keyless run, so nothing to drop):
+                # every cascade model shares the opencode provider - stop, don't burn 3x11 attempts
+                if grep -qi 'Reconnect OpenCode Console to continue' "$OCLOG"; then
+                  echo "=== $model: server answered 'Reconnect OpenCode Console to continue' - stopping cascade, no retry ==="
+                  auth_hits=$((auth_hits + 1))
+                  model_skip=auth
+                  break
+                fi
               fi
               if [ "$exit_code" -eq 0 ]; then
                 break
@@ -337,6 +331,9 @@ jobs:
             fi
             if [ "$model_skip" = "region" ]; then
               continue
+            fi
+            if [ "$model_skip" = "auth" ]; then
+              break
             fi
             if [ "$exit_code" -eq 0 ]; then
               ok=0
@@ -358,10 +355,12 @@ jobs:
             fi
             sleep 60
           done
-          if [ "$quota_hits" -ge "${#CASCADE[@]}" ]; then
+          if [ "$auth_hits" -gt 0 ]; then
+            echo "GAP: external - free models answered 'Reconnect OpenCode Console to continue' on a keyless run (no stored credential); the server now requires a signed-in account - refresh the OPENCODE_AUTH_JSON secret via opencode auth export on a signed-in machine [probe: cascade output above]; cleanup opens the tracking issue"
+          elif [ "$quota_hits" -ge "${#CASCADE[@]}" ]; then
             echo "GAP: external - every free model in the cascade answered 'Free usage limit reached' (${CASCADE[*]}) [probe: cascade output above]; quota exhaustion is outside the repo, cleanup opens the tracking issue"
           else
-            echo "cascade ended: quota-blocked=$quota_hits region-blocked=$region_hits of ${#CASCADE[@]} models"
+            echo "cascade ended: quota-blocked=$quota_hits region-blocked=$region_hits auth-blocked=$auth_hits of ${#CASCADE[@]} models"
           fi
           exit 1
         env:

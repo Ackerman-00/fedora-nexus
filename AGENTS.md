@@ -685,6 +685,19 @@ each `update.sh` in update-engine.yml runs under `timeout 600`; a timeout logs
 `FAILED (timeout 600s)` for that package and the loop continues. fetch-sha256's
 1800s cap is for the human-run path; in CI the per-package timeout is the bound.
 
+## The scheduler runs keyless (2026-12-09)
+
+`opencode-schedule.yml` imports no credential (same as `opencode.yml`): with
+nothing stored, free models use the shared public key. A stored-but-stale
+`OPENCODE_AUTH_JSON` is worse than none - `auth import` succeeds locally (it
+only writes the file), then the server rejects the expired/revoked sign-in on
+every model with `Reconnect OpenCode Console to continue` (runs 48044148170
+and 48208103801, 2026-12-08/09; the same secret still worked on 2026-12-07
+under CLI 2.4.5). The cascade now stops on that message instead of burning
+3x11 attempts and records a `GAP: external` naming the refresh command. To
+get authenticated limits back: `opencode auth export` on a signed-in machine,
+store it as the `OPENCODE_AUTH_JSON` secret, and restore the import step.
+
 ## No owner approval gates (2026-11-16)
 
 The scheduler is the owner: wildcard tool permissions, write-scope workflows,
