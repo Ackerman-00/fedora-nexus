@@ -129,20 +129,47 @@ def install_table(rows_paths):
 
 
 def seed_block(run_id):
-    """Minimal audit anchor written before the agent starts.
+    """Audit anchor written before the agent starts.
 
-    A run killed in its first minutes must still leave the inventory and the
-    dependency rows on main, so the next run reads state instead of a blank.
+    A run killed in its first minutes must still leave the inventory, the
+    version table and the dated upstream rows on main, so the next run reads
+    state instead of a blank. One probe per package feeds both tables.
     """
     today = time.strftime("%Y-%m-%d", time.gmtime())
-    pkgs = len(list(H.specs()))
+    specs = list(H.specs())
     deps = dep_table(set(), set(), {})
+    vrows = ["| package | packaged version | upstream latest | status |",
+             "| --- | --- | --- | --- |"]
+    urows = []
+    for sp in specs:
+        pkg = os.path.basename(os.path.dirname(sp))
+        ver = changelog_version(sp) or H.strip_packaging(
+            H.resolve_version(sp, H.spec_field(sp, "Version")).lstrip("v"))
+        _p, ref, ok, cmd, err = H.probe_safe(sp)
+        if ok is True:
+            vrows.append("| %s | %s | %s | up-to-date |" % (pkg, ver, ref))
+            state = "%s == spec" % ref
+        elif ok == "held":
+            vrows.append("| %s | %s | %s | held (live_hold_reason) |" % (pkg, ver, ref))
+            state = "%s held (live_hold_reason)" % ref
+        elif ok == "cadence":
+            vrows.append("| %s | %s | %s | held (updater cadence) |" % (pkg, ver, ref))
+            state = "%s held (updater cadence)" % ref
+        elif ok is False:
+            vrows.append("| %s | %s | %s | needs-build |" % (pkg, ver, ref))
+            state = "%s != spec (behind)" % ref
+        else:
+            vrows.append("| %s | %s | unprobed (%s) | needs-build |" % (pkg, ver, err))
+            state = "unprobed (%s)" % (err or "no feed")
+        urows.append("upstream: %s %s | %s | %s" % (pkg, state, cmd or "no probe", today))
     return ("run_id: %s\nstatus: unfinished\n\n### Run %s (%s) - seeded at job start\n\n"
             "scope: %d specs; this block is written and pushed before the agent "
-            "starts, so a run killed early still leaves the inventory and its "
-            "dependency rows on main.\n\nchanged:\n\ndefects-found: 0\ndefects-fixed: 0\n\n%s\n\n"
-            "## upstream live checks\n\n## version check\n"
-            % (run_id, today, run_id, pkgs, deps))
+            "starts, so a run killed early still leaves the inventory, its version "
+            "table, its dated upstream rows and its dependency rows on main.\n\n"
+            "changed:\n\ndefects-found: 0\ndefects-fixed: 0\n\n"
+            "## version accuracy table\n\n%s\n\n## upstream live checks\n\n%s\n\n%s\n"
+            % (run_id, today, run_id, len(specs), "\n".join(vrows),
+               "\n".join(urows), deps))
 
 
 def seed(run_id):
