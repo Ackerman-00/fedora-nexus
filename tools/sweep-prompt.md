@@ -1224,12 +1224,12 @@ against our %files:
  CURRENT spec (fresh container per package, up to 4 parallel
  `docker run` jobs): `rpmbuild -bb`, install the result, smoke
  test. A failure here enters the priority-1 loop exactly like a
- failed COPR build. The full fleet must rotate through within 8
+ failed COPR build. The full fleet must rotate through within 4
  runs; record the slice ledger in the relay as
  `teardown-slice: <pkg> <pkg> ... | next-start: <pkg>`
  (packages space-separated before the pipe, exactly one
  next-start package after it). The slice MUST contain at least
- ceil(<spec-count>/8) packages - a smaller slice is rejected by
+ ceil(<spec-count>/4) packages - a smaller slice is rejected by
  the gate and can never clear the fleet within 4 runs. Fan out with
  parallel subagents (one per batch); serialize only pushes.
  Time-box the SLICE, never the rigor. Every slice package emits one evidence
