@@ -4,11 +4,11 @@
 %global __requires_exclude_from ^/opt/ladybird/.*$
 %global __provides_exclude_from ^/opt/ladybird/.*$
 %global __brp_mangle_shebangs_exclude_from ^/opt/ladybird/.*$
-%global commit         fafc6ddf0371cda22041a15b5381ef19505dc42d
+%global commit         2b1f52a9e534d9f7161344af7a08b55d2ec0738b
 
 Name:           ladybird-unstable
 Version:        0.0.0
-Release:        68.20261209gitfafc6dd%{?dist}
+Release:        69.20261210git2b1f52a%{?dist}
 Summary:        Truly independent web browser (git master; unstable)
 License:        BSD-2-Clause
 URL:            https://ladybird.org
@@ -185,6 +185,9 @@ gtk-update-icon-cache -q %{_datadir}/icons/hicolor 2>/dev/null || :
 gtk-update-icon-cache -q %{_datadir}/icons/hicolor 2>/dev/null || :
 
 %changelog
+* Thu Dec 10 2026 Ackerman-00 <no-reply> - 0.0.0-69.20261210git2b1f52a
+- Refresh snapshot fafc6dd -> 2b1f52a (upstream commit dated 2026-12-10T01:49:46Z)
+
 * Wed Dec 09 2026 Ackerman-00 <no-reply> - 0.0.0-68.20261209gitfafc6dd
 - Refresh snapshot f95e988 -> fafc6dd (upstream commit dated 2026-12-09T22:54:57Z)
 
