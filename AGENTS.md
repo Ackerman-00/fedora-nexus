@@ -698,6 +698,28 @@ under CLI 2.4.5). The cascade now stops on that message instead of burning
 get authenticated limits back: `opencode auth export` on a signed-in machine,
 store it as the `OPENCODE_AUTH_JSON` secret, and restore the import step.
 
+## A dead REPO_FULL_ACCESS_TOKEN breaks every git command (checked 2026-12-11)
+
+`opencode-schedule.yml` rewrites every `https://github.com/` URL to
+`https://x-access-token:<REPO_FULL_ACCESS_TOKEN>@github.com/`. When that PAT is
+expired the rewrite still happens, so `git fetch` and `git push` fail with
+`remote: Invalid username or token` even though `GITHUB_TOKEN` is fine. Probe
+the PAT, then push through the installation token:
+
+    code=$(curl -s -o /dev/null -w '%{http_code}' \
+      -H "Authorization: token $REPO_FULL_ACCESS_TOKEN" \
+      https://api.github.com/repos/Ackerman-00/fedora-nexus)
+    git remote set-url origin https://github.com/Ackerman-00/fedora-nexus
+    HDR=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+    git -c http.extraheader="AUTHORIZATION: basic $HDR" fetch origin main
+    git -c http.extraheader="AUTHORIZATION: basic $HDR" push origin main
+
+Specs, tools, README and the relay push this way. A `.github/workflows/*`
+edit is still rejected (`refusing to allow a GitHub App to create or update
+workflow ... without workflows permission`): record it as a `GAP: external`
+with that exact output and keep the workflow change out of main until the PAT
+is restored. A `code` other than 200 is the probe.
+
 ## No owner approval gates (2026-11-16)
 
 The scheduler is the owner: wildcard tool permissions, write-scope workflows,
