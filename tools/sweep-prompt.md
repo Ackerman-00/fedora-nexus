@@ -857,6 +857,34 @@ with no error when libudev-devel was absent). For EVERY package:
       keyring, duplicate docs). An unexplained delta is a defect
       in one direction or the other.
 
+UPSTREAM PACKAGING CHECK (MANDATORY - every package you touch, and
+the nine mains every run; the check that caught umbriel's new init
+option, luciole's opt-in codec pack, and nimbra's apt payload):
+ 1. PIN VS HEAD: ls-remote the upstream HEAD and latest tag; compare
+    with the spec's %global commit. Behind means re-derive (RE-TEAR
+    RULE), never just bump the numbers.
+ 2. BUILD SURFACE AT THE PIN: read every build file at the pinned
+    commit in full, all subdirs (meson.build + meson_options.txt,
+    Cargo.toml/Cargo.lock, CMakeLists.txt, go.mod, pyproject.toml),
+    plus any upstream PACKAGING.md or install docs. Note options
+    added or renamed and install targets changed since the pin.
+ 3. DEPS: derive from those files with version floors and
+    required:false fallbacks read in context (a fallback-only dep
+    such as epoxy needs no BR when the primary dep is present; an
+    opt-in pack the app does not enable needs none either), map
+    each to Fedora (dnf repoquery), and diff against the spec in
+    BOTH directions - missing deps and rot alike.
+ 4. LAYOUT: diff upstream's install layout at the pin against
+    %files; ship or deliberately exclude every payload file, with
+    the reason recorded in the spec.
+ 5. LICENSE: upstream LICENSE/PACKAGING.md expression against the
+    spec License: field; vendored third_party texts shipped.
+ 6. STATE: the latest COPR build for the pin (api_3 build/list,
+    chroot states read individually) - green at a stale pin is
+    still stale.
+Record the diff (or "no delta: <evidence>") in the deps:/plan:
+lines BEFORE editing. version-checked rows still owe steps 1 and 6.
+
 SKILL REGISTRY: at the start of every run load these with the skill tool
 (bodies live in .opencode/skills/<id>/SKILL.md) and follow them throughout:
 @web-research @linux-packaging @rpm-copr @security-audit @code-review
@@ -2263,12 +2291,6 @@ tools/model-cascade.sh builds the CI cascade from the live free-model
 catalog and tools/model-rank.txt holds the order that decides which model
 leads. Do not trust yesterday's order: on EVERY run, check the web for the
 current strongest free coding models and put the best one first.
-OWNER DIRECTIVE (2026-12-11, overrides the web recheck until the owner
-revokes it): muse-ember-1.1-free leads the cascade; re-rank every other
-free model below it by score. A run that demotes muse-ember below the
-owner's pick because one board disagrees is disobeying the owner, not
-following evidence - note score changes in comments under the leader
-instead.
   1. Search the web for today's free-model coding scores and rankings (the
      AA coding index, Vals, Bito, vendor evals). Independent published
      scores beat vendor claims; a model with no independent score ranks
