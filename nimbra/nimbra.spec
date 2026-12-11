@@ -2,13 +2,13 @@
 # prebuilt Rust binary
 %global __strip /bin/true
 Name:           nimbra
-Version:        0.1.51
+Version:        0.1.52
 Release:        1%{?dist}
 Summary:        A calm, fast email client (native Rust/GPUI)
 License:        MIT
 URL:            https://nimbra.me
 Source0:        https://github.com/nimbra-mail/desktop/releases/download/v%{version}/nimbra_%{version}_amd64.deb
-# sha256:  cd0f3362d0eaf232a710371e70cba41c222b50ecee227eb58bb0c77469d993d3
+# sha256:  fdd6a57a8c98c9aa4cdd75f7f08878b8b339c5d51d31bc5453088d5e062e1b3a
 Source1:        https://raw.githubusercontent.com/nimbra-mail/desktop/v%{version}/LICENSE
 BuildRequires:  binutils
 BuildRequires:  desktop-file-utils
@@ -86,6 +86,5 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/com.riangle.nimbra.de
 %{_datadir}/icons/hicolor/*/apps/com.riangle.nimbra.png
 
 %changelog
-* Fri Dec 11 2026 Ackerman-00 <no-reply> - 0.1.51-1
-- Initial package: re-pack upstream DEB 0.1.51 (Rust/GPUI email client);
-  apt source and keyring from the DEB payload deliberately not installed
+* Fri Dec 11 2026 Ackerman-00 <no-reply> - 0.1.52-1
+- Update to upstream release 0.1.52
