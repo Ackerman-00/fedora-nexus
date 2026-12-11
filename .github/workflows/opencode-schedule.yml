@@ -110,6 +110,7 @@ jobs:
             fi
             grep -qx "run_id: $RUN_ID" <<< "$content" || return 1
             content=$(printf '%s\n' "$content" | awk -v id="run_id: $RUN_ID" 'f && /^run_id: /{exit} $0==id{f=1;next} f')
+            content=$(printf '%s\n' "$content" | awk '/^----- VERIFICATION REPORT -----$/ { report = 1; next } report && /^$/ { report = 0; next } report { next } { print }')
             grep -qix "status: complete" <<< "$content" || return 1
             grep -q "| package | upstream deps found |" <<< "$content" || return 1
             local expected dep_rows unproven_rows tool today yest pkg
