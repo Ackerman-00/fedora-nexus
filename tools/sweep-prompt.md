@@ -842,6 +842,20 @@ with no error when libudev-devel was absent). For EVERY package:
        longer matches upstream is dead weight: grep the
        extracted Source0 for the pattern to prove expiry, then
        delete it with a Release bump, never carry it.
+   g. OPTIONS AND INSTALL LAYOUT (pin-vs-spec diff): read
+      meson_options.txt (or the CMake option surface) at the pin.
+      Every -D flag the spec passes must exist upstream at that
+      pin, and any option whose upstream default changed, or that
+      gates files listed in %files, must be pinned explicitly in
+      %build (umbriel gained an init option between pins; the spec
+      now passes -Dinit=both so a future default flip cannot
+      silently drop shipped units). Then diff upstream's install
+      layout at the pin (install_data/install_subdir target dirs
+      and configure_file outputs) against %files: every payload
+      file is either shipped or deliberately excluded with the
+      reason recorded in the spec (a DEB's apt sources and archive
+      keyring, duplicate docs). An unexplained delta is a defect
+      in one direction or the other.
 
 SKILL REGISTRY: at the start of every run load these with the skill tool
 (bodies live in .opencode/skills/<id>/SKILL.md) and follow them throughout:
@@ -898,7 +912,13 @@ UPSTREAM -> TEAR APART -> FEDORA DEPS -> DEEP IMPROVEMENT -> FIX (MANDATORY FOR 
     correct %files paths, private-payload guards, chrome-sandbox attr, updater
     strip where applicable. If bundled libraries must remain, declare
     `Provides: bundled(<lib>) = <version>` per Fedora's Bundled Software
-    policy. A fix without the artifact/deps tokens fails.
+    policy. A NEW package also gets, in the same commit: a README
+    table row, a tools/probes.txt row (`pkg|dnf-name|smoke`), an
+    rpmlintrc only if rpmlint proves one needed, and its COPR
+    package record (registration section above) - hunt.py's
+    readme/probes/published-nvr categories fail the run while any
+    is missing, so a spec without them does not exist for users.
+    A fix without the artifact/deps tokens fails.
  6. Prove the result with rpmspec -P, rpmlint, dnf builddep and a clean
     container build/install/smoke. A plausible story without a probe is not
     evidence.
@@ -2243,6 +2263,12 @@ tools/model-cascade.sh builds the CI cascade from the live free-model
 catalog and tools/model-rank.txt holds the order that decides which model
 leads. Do not trust yesterday's order: on EVERY run, check the web for the
 current strongest free coding models and put the best one first.
+OWNER DIRECTIVE (2026-12-11, overrides the web recheck until the owner
+revokes it): muse-ember-1.1-free leads the cascade; re-rank every other
+free model below it by score. A run that demotes muse-ember below the
+owner's pick because one board disagrees is disobeying the owner, not
+following evidence - note score changes in comments under the leader
+instead.
   1. Search the web for today's free-model coding scores and rankings (the
      AA coding index, Vals, Bito, vendor evals). Independent published
      scores beat vendor claims; a model with no independent score ranks

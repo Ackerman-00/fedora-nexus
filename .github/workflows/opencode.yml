@@ -117,7 +117,7 @@ jobs:
           export PATH="$HOME/.opencode/bin:$PATH"
           mapfile -t CASCADE < <(bash tools/model-cascade.sh 2>/dev/null)
           if [ "${#CASCADE[@]}" -eq 0 ]; then
-            CASCADE=(opencode/deepseek-v4.1-flash-free opencode/inkling-2-small-free opencode/mimo-v2.6-flash-free)
+            CASCADE=(opencode/muse-ember-1.1-free opencode/deepseek-v4.1-flash-free opencode/mimo-v2.6-flash-free)
           fi
           echo "=== free-model cascade: ${CASCADE[*]} ==="
           for model in "${CASCADE[@]}"; do
@@ -150,8 +150,8 @@ jobs:
           done
           exit 1
         env:
-          MODEL: opencode/deepseek-v4.1-flash-free
-          OPENCODE_CONFIG_CONTENT: '{"agents":{"title":{"model":"opencode/deepseek-v4.1-flash-free"}},"websearch":{"provider":"random"}}'
+          MODEL: opencode/muse-ember-1.1-free
+          OPENCODE_CONFIG_CONTENT: '{"agents":{"title":{"model":"opencode/muse-ember-1.1-free"}},"websearch":{"provider":"random"}}'
           COPR_LOGIN: ${{ secrets.COPR_LOGIN }}
           COPR_USERNAME: ${{ secrets.COPR_USERNAME }}
           COPR_TOKEN: ${{ secrets.COPR_TOKEN }}

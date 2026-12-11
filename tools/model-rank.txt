@@ -3,7 +3,8 @@
 # order is set by the per-run web check in tools/sweep-prompt.md, not by hand
 
 # tier 1 - independently scored leaders
-# 2026-12-05 recheck: DeepSeek V4.1 Flash is the top open-weight coder on the December 2026 aggregators (aibirdview.com/blog/best-open-source-ai-models, lmspedia.org/best-open-weights-models-december-2026); live catalog still serves the same 11 free ids, no new scored id; prior scores kept below
+# 2026-12-11 owner directive: muse-ember-1.1-free is the main model, deepseek second. Live catalog re-read 2026-12-11: 117 ids, 12 free (big-pickle + 11 -free incl. flint-v1.1-free and muse-ember-1.1-free; jev-1.13-free vetoed). benchleader.com/leaderboards/best/coding 2026-12-09: Muse Ember 1.1 at 71.3 vs DeepSeek 70.7
+muse-ember-1.1-free
 # 2026-11-22: LiveBench 2.0 coding 80.4, highest open-weight model (deepinfra.com/blog/best-open-source-models-for-coding, 2026-11-17); llmbenchmark.ai 2026-11-22 coding 66.8 for the 1017 build, 56.7 for V4.1 Flash; llmperks AA index 39.5; arena.ai coding 1525, #5 open model
 deepseek-v4.1-flash-free
 # 2026-11-22: llmbenchmark.ai coding 54.8; llm-stats 2026-11-19 overall 43.4; ModelComp 2026-11-19 rates it 87.5 overall on 58 agent reports, so it is the fallback when the leader stalls
@@ -14,8 +15,6 @@ mimo-v2.6-flash-free
 nemotron-3.5-super-vl-free
 # successor id for the retired flint-40b-free; 262K ctx, no re-confirmed independent score yet - source: https://opencode.ai/inference/v1/models 2026-12-09
 flint-v1.1-free
-# benchleader.com/leaderboards/best/coding 2026-12-09 places Muse Ember 1.1 at 71.3, a single-source lead over DeepSeek 70.7; tier 2 until a second board agrees
-muse-ember-1.1-free
 # ModelComp 57.2 overall (48 agent reports, read 2026-11-15): SWE-bench Verified 68%, Terminal-Bench 49.4%; stealth id, 200K ctx, slowest median of the free roster and reported to lose track past 50-70K ctx - treat as last resort for long edits
 big-pickle
 
