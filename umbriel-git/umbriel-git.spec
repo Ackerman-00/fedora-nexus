@@ -1,12 +1,12 @@
-%global commit          c11876453ff379ff13d19bcaef02ce205c0003cc
+%global commit          6d7fedda447450b7bb8e17fa14e301fdf29ff8a7
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261211050722
+%global gitdate         20261211123921
 
 %global _lto_cflags %{nil}
 
 Name:           umbriel-git
 Version:        1.0.0^%{gitdate}git%{shortcommit}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        Wayland compositor with scrolling and dwindle layouts
 
 License:        MIT
@@ -96,7 +96,7 @@ sh -n data/start-umbriel.in
 
 %build
 %meson -Db_lto=true -Dtests=disabled -Dharness=disabled \
-    -Dtracy=disabled -Djemalloc=enabled -Dlcms2=enabled -Dinit=both
+    -Dtracy=disabled -Djemalloc=enabled -Dlcms2=enabled -Dinit=all
 %meson_build
 
 %install
@@ -128,9 +128,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_prefix}/lib/dinit.d/user/umbriel-session
 
 %changelog
-* Fri Dec 11 2026 Ackerman-00 <no-reply> - 1.0.0^20261211050722gitc118764-2
-- Recommend xdg-desktop-portal-gtk: upstream umbriel-portals.conf routes
-  default and FileChooser fallback to gtk, which no spec declared before
-
-* Fri Dec 11 2026 Ackerman-00 <no-reply> - 1.0.0^20261211050722gitc118764-1
-- Nightly sync with upstream main branch (Commit: c118764)
+* Fri Dec 11 2026 Ackerman-00 <no-reply> - 1.0.0^20261211123921git6d7fedd-1
+- Nightly sync with upstream main branch (Commit: 6d7fedd)
