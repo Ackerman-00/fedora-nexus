@@ -51,7 +51,7 @@ sudo dnf install <package-name>
 ## 📦 Packages
 
 <details>
-<summary>Click to expand — 75 packages</summary>
+<summary>Click to expand — 76 packages</summary>
 
 <br />
 
@@ -97,6 +97,7 @@ sudo dnf install <package-name>
 | `mixtapes` | Modern, Linux-first YouTube Music player (Git Snapshot) | Git |
 | `matugen` | Material You color generation tool | Stable |
 | `mpvpaper` | Video wallpaper program for wlroots based Wayland compositors | Stable |
+| `nimbra` | A calm, fast email client (native Rust/GPUI; deb repackage) | Stable |
 | `noctalia-greeter` | Minimal greetd login greeter matching Noctalia Shell (Git Snapshot) | Git |
 | `nwg-look` | GTK3 settings editor adapted for the wlroots environment | Stable |
 | `obsidian` | Knowledge base over a local folder of plain-text Markdown files | Stable |

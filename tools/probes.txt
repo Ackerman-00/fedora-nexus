@@ -37,6 +37,7 @@ materialyoucolor|python3-materialyoucolor|python3 -c "import materialyoucolor, m
 matugen|matugen|matugen --version
 mixtapes|mixtapes|test -x /usr/bin/mixtapes
 mpvpaper|mpvpaper|test -x /usr/bin/mpvpaper
+nimbra|nimbra|test -x /usr/bin/nimbra
 noctalia-greeter|noctalia-greeter|noctalia-greeter --version
 nwg-look|nwg-look|test -x /usr/bin/nwg-look
 obsidian|obsidian|test -f /opt/Obsidian/resources/app.asar
