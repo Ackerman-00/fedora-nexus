@@ -26,13 +26,22 @@ CURRENT_VERSION=$(grep -E "^Version:" "$SPEC_FILE" | awk '{print $2}')
 if [ "$CURRENT_VERSION" != "$LATEST_VERSION" ]; then
     echo "Update available: $CURRENT_VERSION -> $LATEST_VERSION"
 
-    if ! curl -s -o /dev/null --fail "https://dec05eba.com/snapshot/gpu-screen-recorder.git.${LATEST_VERSION}.tar.gz"; then
+    TMP_TAR=$(mktemp)
+    if ! curl -sL --fail -o "$TMP_TAR" "https://dec05eba.com/snapshot/gpu-screen-recorder.git.${LATEST_VERSION}.tar.gz"; then
         echo "Error: Snapshot tarball for $LATEST_VERSION is not available. Aborting."
+        rm -f "$TMP_TAR"
         exit 1
     fi
+    SHA256=$(sha256sum "$TMP_TAR" | awk '{print $1}')
+    rm -f "$TMP_TAR"
 
     sed -i "s/^Version:.*/Version:        $LATEST_VERSION/" "$SPEC_FILE"
     sed -i "s/^Release:.*/Release:        1%{?dist}/" "$SPEC_FILE"
+    if grep -q '^# sha256:' "$SPEC_FILE"; then
+        sed -i -E "s|^# sha256:.*|# sha256: $SHA256|" "$SPEC_FILE"
+    else
+        sed -i "/^Source0:/a # sha256: $SHA256" "$SPEC_FILE"
+    fi
 
     DATE=$(LC_ALL=C date +"%a %b %d %Y")
     sed -i '/^%changelog/,$d' "$SPEC_FILE"
