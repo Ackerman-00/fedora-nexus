@@ -81,7 +81,7 @@ sudo dnf install <package-name>
 | `freebuff-desktop` | Freebuff Desktop, the graphical Electron agent (`freebuff-desktop`, owns the menu entry) | Stable |
 | `ghostty` | Fast, feature-rich, cross-platform terminal emulator (Deb repackage) | Stable |
 | `gpu-screen-recorder` | Shadowplay-like screen recorder for Linux (NVIDIA/AMD/Intel) | Stable |
-| `hatter-icon-theme` | Hatter icon theme (multi-color variants, V4.0) | Stable |
+| `hatter-icon-theme` | Hatter icon theme (multi-color variants, V4.3) | Stable |
 | `hellwal` | Pywal-like color palette generator, but faster and in C | Stable |
 | `helium-browser` | Private, fast, and honest web browser | Stable |
 | `heroic-games-launcher` | Open source launcher for GOG, Epic, and Amazon Games | Stable |
