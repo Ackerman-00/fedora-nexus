@@ -1,6 +1,6 @@
-%global commit          3dbed23609202ade5790a60f7264a2189f24b68b
+%global commit          d5d7ad0bcc4abba4aa9fe0d85ebf3c99d4c33efe
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261210111826
+%global gitdate         20261211001203
 
 %global _lto_cflags %{nil}
 
@@ -95,7 +95,7 @@ sh -n data/start-umbriel.in
 
 %build
 %meson -Db_lto=true -Dtests=disabled -Dharness=disabled \
-    -Dtracy=disabled -Djemalloc=enabled -Dlcms2=enabled
+    -Dtracy=disabled -Djemalloc=enabled -Dlcms2=enabled -Dinit=both
 %meson_build
 
 %install
@@ -127,5 +127,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_prefix}/lib/dinit.d/user/umbriel-session
 
 %changelog
-* Thu Dec 10 2026 Ackerman-00 <no-reply> - 1.0.0^20261210111826git3dbed23-1
-- Nightly sync with upstream main branch (Commit: 3dbed23)
+* Fri Dec 11 2026 Ackerman-00 <no-reply> - 1.0.0^20261211001203gitd5d7ad0-1
+- Nightly sync with upstream main branch (Commit: d5d7ad0)
