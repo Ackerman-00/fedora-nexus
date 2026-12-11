@@ -1,6 +1,6 @@
 # Teardown Sweep Report
 
-Sweep date: **2026-12-11** | commit: `565f99d9` | repo type: **fedora** | packages: **76**.
+Sweep date: **2026-12-11** | commit: `4e02a709` | repo type: **fedora** | packages: **76**.
 Exit code is the verdict; this report is the receipt.
 
 | Package | Distfile | Pinned | Internal | Status | Note |
@@ -35,14 +35,14 @@ Exit code is the verdict; this report is the receipt.
 | freebuff-desktop | freebuff-desktop-rpmlintrc | 0.0.211 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | ghostty | ghostty_1.4.0-0.ppa2_amd64_trixie.deb | 1.4.0 | 1.4.0-0~ppa2 | **OK** | deb pkg=ghostty (control control.tar.xz) \| pinned 1.4.0 \| internal 1.4.0-0~ppa2 |
 | ghostty | LICENSE | 1.4.0 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| gpu-screen-recorder | gpu-screen-recorder.git.6.2.1.tar.gz | 6.2.1 | 6.2.1 | **SOURCE-OK** | tar meson.build=6.2.1 (meson.build) \| hash no-checksum-pinned \| weak internal evidence 6.2.1 (not authoritative) |
+| gpu-screen-recorder | gpu-screen-recorder.git.6.2.2.tar.gz | 6.2.2 | 6.2.2 | **SOURCE-OK** | tar meson.build=6.2.2 (meson.build) \| hash no-checksum-pinned \| weak internal evidence 6.2.2 (not authoritative) |
 | hatter-icon-theme | V4.3.tar.gz | 4.3 | 1.1 | **SOURCE-OK** | tar changelog=1.1 (Hatter-4.3/Building-blocks/Hatter-mono/16/actions/news-subscribe.svg) \| hash hash-OK \| weak internal evidence 1.1 (not authoritative) |
 | helium-browser | helium-0.23.1.1-x86_64_linux.tar.xz | 0.23.1.1 | 0.23.1.1 | **OK** | tar runtime probe chrome --version: Helium 0.23.1.1 (Chromium 159.0.8154.58) \| pinned 0.23.1.1 \| internal 0.23.1.1 |
 | helium-browser | net.imput.helium.metainfo.xml | 0.23.1.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | helium-browser | LICENSE | 0.23.1.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | helium-browser | LICENSE.ungoogled_chromium | 0.23.1.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | hellwal | hellwal-1.0.9.tar.gz | 1.0.9 | $(shell | **SOURCE-OK** | tar Makefile=$(shell (hellwal-1.0.9/Makefile) \| hash no-checksum-pinned \| weak internal evidence $(shell (not authoritative) |
-| hermes-agent-desktop | live NousResearch/hermes-agent | a6d60eda2aa6 | a97614dbe066 | **OK** | live NousResearch/hermes-agent pin a6d60eda2aa6 is the newest stable tag v0.23.6 selected by update.sh; upstream HEAD a97614dbe066 is development |
+| hermes-agent-desktop | live NousResearch/hermes-agent | a6d60eda2aa6 | 19ff1bea8087 | **OK** | live NousResearch/hermes-agent pin a6d60eda2aa6 is the newest stable tag v0.23.6 selected by update.sh; upstream HEAD 19ff1bea8087 is development |
 | heroic-games-launcher | Heroic-2.22.4-linux-x86_64.rpm | 2.22.4 | 2.22.4 | **OK** | rpm header heroic=2.22.4-1 (tags NAME/VERSION/RELEASE) \| pinned 2.22.4 \| internal 2.22.4 |
 | heroic-games-launcher | COPYING | 2.22.4 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | ladybird-unstable | c6fc6df7bce7fefdd08e2862aa0c54309a43bab2.tar.gz | 0.0.0 | 0.1.0 | **SOURCE-OK** | tar Cargo.toml=0.1.0 (ladybird-c6fc6df7bce7fefdd08e2862aa0c54309a43bab2/AK/Rust/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 0.1.0 (not authoritative) |
@@ -67,13 +67,13 @@ Exit code is the verdict; this report is the receipt.
 | matugen | matugen-4.2.0.crate | 4.2.0 |  | **SOURCE-OK** | crate (cargo package tarball), source by construction \| hash no-checksum-pinned \| source tarball (version = PV by construction) |
 | mixtapes | live m-obeid/Mixtapes | 9db3835dc4c0 | 9db3835dc4c0 | **OK** | live m-obeid/Mixtapes pin 9db3835dc4c0 vs upstream 9db3835dc4c0 |
 | mpvpaper | 1.9.tar.gz | 1.9 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash no-checksum-pinned \| source tarball (version = PV by construction) |
-| nimbra | nimbra_0.1.51_amd64.deb | 0.1.51 | 0.1.51 | **OK** | deb pkg=nimbra (control control.tar.xz) \| pinned 0.1.51 \| internal 0.1.51 |
-| nimbra | LICENSE | 0.1.51 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
+| nimbra | nimbra_0.1.53_amd64.deb | 0.1.53 | 0.1.53 | **OK** | deb pkg=nimbra (control control.tar.xz) \| pinned 0.1.53 \| internal 0.1.53 |
+| nimbra | LICENSE | 0.1.53 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | noctalia-greeter | live noctalia-dev/noctalia-greeter | ae4db8dbcc10 | ae4db8dbcc10 | **OK** | live noctalia-dev/noctalia-greeter pin ae4db8dbcc10 vs upstream ae4db8dbcc10 |
 | nwg-look | v1.2.1.tar.gz | 1.2.1 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash no-checksum-pinned \| source tarball (version = PV by construction) |
 | obsidian | obsidian_1.15.1_amd64.deb | 1.15.1 | 1.15.1 | **OK** | deb pkg=obsidian (control control.tar.xz) \| pinned 1.15.1 \| internal 1.15.1 |
-| omnirush-desktop | omnirush-linux-amd64-4.2.1.deb | 4.2.1 | 4.2.1 | **OK** | deb pkg=omnirush.ai (control control.tar.xz) \| pinned 4.2.1 \| internal 4.2.1 |
-| omnirush-desktop | omnirush-desktop-rpmlintrc | 4.2.1 |  | **OK** | bundled aux/doc asset in repo, no download needed |
+| omnirush-desktop | omnirush-linux-amd64-4.2.3.deb | 4.2.3 | 4.2.3 | **OK** | deb pkg=omnirush.ai (control control.tar.xz) \| pinned 4.2.3 \| internal 4.2.3 |
+| omnirush-desktop | omnirush-desktop-rpmlintrc | 4.2.3 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | opencad-studio | OpenCADStudio-v2026.49-linux-x86_64.AppImage | 2026.49 | 2026.49 | **OK** | AppImage strings 2026.49 (AppRun) \| pinned 2026.49 \| internal 2026.49 |
 | opencad-studio | LICENSE | 2026.49 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | openchamber | OpenChamber-2.9.1-linux-x86_64.rpm | 2.9.1 | 2.9.1 | **OK** | rpm header OpenChamber=2.9.1-1 (tags NAME/VERSION/RELEASE) \| pinned 2.9.1 \| internal 2.9.1 |
@@ -108,7 +108,7 @@ rustypipe-botguard-api 1 \| pinned 0.1.2 \| internal 0.1.2 |
 | stoat-desktop | stoat.png | 1.6.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | chat.stoat.StoatDesktop.metainfo.xml | 1.6.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | LICENSE | 1.6.0 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| umbriel-git | live noctalia-dev/umbriel | d5d7ad0bcc4a | 1262ebe59a65 | **OK** | live noctalia-dev/umbriel pin d5d7ad0bcc4a is 1h past the pin and inside the 6h update.sh cadence; upstream HEAD is 1262ebe59a65 |
+| umbriel-git | live noctalia-dev/umbriel | c11876453ff3 | c11876453ff3 | **OK** | live noctalia-dev/umbriel pin c11876453ff3 is 0h past the pin and inside the 6h update.sh cadence; upstream HEAD is c11876453ff3 |
 | vesktop | vesktop-1.7.2.x86_64.rpm | 1.7.2 | 1.7.2 | **OK** | rpm header vesktop=1.7.2-1 (tags NAME/VERSION/RELEASE) \| pinned 1.7.2 \| internal 1.7.2 |
 | vesktop | LICENSE | 1.7.2 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | vesktop | dev.vencord.Vesktop.metainfo.xml | 1.7.2 |  | **OK** | hash hash-OK \| license/doc/aux asset, not an artifact |
@@ -163,10 +163,10 @@ rustypipe-botguard-api 1 \| pinned 0.1.2 \| internal 0.1.2 |
 | logseq | upstream github.com/logseq/logseq | 2.0.4 | 2.0.4 | **OK** | at upstream latest 2.0.4 [releases/latest] |
 | mangowm | upstream github.com/mangowm/mango | 0.19.14 | 0.19.14 | **OK** | at upstream latest 0.19.14 [releases/latest] |
 | mpvpaper | upstream github.com/GhostNaN/mpvpaper | 1.9 | 1.9 | **OK** | at upstream latest 1.9 [releases/latest] |
-| nimbra | upstream github.com/nimbra-mail/desktop | 0.1.51 | v0.1.52 | **OK** | at upstream latest v0.1.52 [releases/latest] |
+| nimbra | upstream github.com/nimbra-mail/desktop | 0.1.53 | v0.1.53 | **OK** | at upstream latest v0.1.53 [releases/latest] |
 | nwg-look | upstream github.com/nwg-piotr/nwg-look | 1.2.1 | v1.2.1 | **OK** | at upstream latest v1.2.1 [releases/latest] |
 | obsidian | upstream github.com/obsidianmd/obsidian-releases | 1.15.1 | v1.15.1 | **OK** | at upstream latest v1.15.1 [releases/latest] |
-| omnirush-desktop | upstream github.com/omnirush-ai/omnirush-gui | 4.2.1 | v4.2.3 | **OK** | at upstream latest v4.2.3 [releases/latest] |
+| omnirush-desktop | upstream github.com/omnirush-ai/omnirush-gui | 4.2.3 | v4.2.3 | **OK** | at upstream latest v4.2.3 [releases/latest] |
 | opencad-studio | upstream github.com/HakanSeven12/OpenCADStudio | 2026.49 | v2026.49 | **OK** | at upstream latest v2026.49 [releases/latest] |
 | openchamber | upstream github.com/openchamber/openchamber | 2.9.1 | v2.9.1 | **OK** | at upstream latest v2.9.1 [releases/latest] |
 | openclaw-desktop | upstream github.com/openclaw/openclaw | 2026.12.8 | v2026.12.8 | **OK** | at upstream latest v2026.12.8 [releases/latest] |
@@ -193,8 +193,8 @@ rustypipe-botguard-api 1 \| pinned 0.1.2 \| internal 0.1.2 |
 | python-yt-dlp-get-pot | pypi:yt-dlp-get-pot | 0.3.0 | 0.3.0 | **OK** | upstream 0.3.0 == pinned 0.3.0 [freshness via pypi:yt-dlp-get-pot; repology has no entry] |
 | python-yt-dlp-get-pot-rustypipe | pypi:yt-dlp-get-pot-rustypipe | 0.2.0 | 0.2.0 | **OK** | upstream 0.2.0 == pinned 0.2.0 [freshness via pypi:yt-dlp-get-pot-rustypipe; repology has no entry] |
 | python-ytmusicapi | pypi:ytmusicapi | 1.12.4 | 1.12.4 | **OK** | upstream 1.12.4 == pinned 1.12.4 [freshness via pypi:ytmusicapi; repology has no entry] |
-| rootapp | aur | 0.9.173 | 0.9.172 | **OK** | pinned 0.9.173 >= repology 0.9.172 (aur); tracker behind |
+| rootapp | aur | 0.9.173 | 0.9.173 | **OK** | pinned 0.9.173 >= repology 0.9.173 (aur); tracker behind |
 | zig0.17 | ziglang.org/download/index.json | 0.17.1 | 0.17.1 | **OK** | upstream 0.17.1 == pinned 0.17.1 [freshness via ziglang.org/download/index.json; repology has no entry] |
-| LIBYEAR | freshness | 0.18 yr | 5 pkgs | **METRIC** | threshold=20 libyears |
+| LIBYEAR | freshness | 0.17 yr | 3 pkgs | **METRIC** | threshold=20 libyears |
 
 **Verdict: PASS** (0 failure(s))
