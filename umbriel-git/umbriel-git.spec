@@ -6,7 +6,7 @@
 
 Name:           umbriel-git
 Version:        1.0.0^%{gitdate}git%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Wayland compositor with scrolling and dwindle layouts
 
 License:        MIT
@@ -56,6 +56,7 @@ Requires:       xdg-desktop-portal-umbriel-git
 Requires:       mesa-dri-drivers
 Requires:       mesa-libEGL
 Requires:       xdg-desktop-portal
+Recommends:     xdg-desktop-portal-gtk
 Requires:       systemd
 Recommends:     dinit
 Requires:       dbus-daemon
@@ -127,5 +128,9 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_prefix}/lib/dinit.d/user/umbriel-session
 
 %changelog
+* Fri Dec 11 2026 Ackerman-00 <no-reply> - 1.0.0^20261211050722gitc118764-2
+- Recommend xdg-desktop-portal-gtk: upstream umbriel-portals.conf routes
+  default and FileChooser fallback to gtk, which no spec declared before
+
 * Fri Dec 11 2026 Ackerman-00 <no-reply> - 1.0.0^20261211050722gitc118764-1
 - Nightly sync with upstream main branch (Commit: c118764)
