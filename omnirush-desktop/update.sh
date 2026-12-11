@@ -76,7 +76,10 @@ echo "Update found: $CURRENT_VERSION -> $LATEST_VERSION"
 SHA=$(bash "$_update_sh_dir/../tools/fetch-sha256.sh" "$ASSET_URL") || { echo "Error: could not download $ASSET_URL."; exit 1; }
 
 sed -i -E "s/^Version:.*/Version:        $LATEST_VERSION/" "$SPEC_FILE"
-sed -i -E "s|^Source0:.*|Source0:        $ASSET_URL|" "$SPEC_FILE"
+CUR_SRC=$(grep -m1 '^Source0:' "$SPEC_FILE" | sed 's/^Source0:[[:space:]]*//')
+if [ "$(printf '%s' "$CUR_SRC" | sed "s|%{version}|$LATEST_VERSION|g")" != "$ASSET_URL" ]; then
+  sed -i -E "s|^Source0:.*|Source0:        $ASSET_URL|" "$SPEC_FILE"
+fi
 sed -i -E "s|^# sha256:.*|# sha256:  $SHA|" "$SPEC_FILE"
 sed -i -E "s|^Release:.*|Release:        1%{?dist}|" "$SPEC_FILE"
 

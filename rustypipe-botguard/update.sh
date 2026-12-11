@@ -48,7 +48,10 @@ fi
 
 sed -i -E "s/^Version:.*/Version:        $LATEST_VERSION/" "$SPEC_FILE"
 sed -i -E "s/^Release:.*/Release:        1%{?dist}/" "$SPEC_FILE"
-sed -i -E "s|^Source0:.*|Source0:        $ASSET_URL|" "$SPEC_FILE"
+CUR_SRC=$(grep -m1 '^Source0:' "$SPEC_FILE" | sed 's/^Source0:[[:space:]]*//')
+if [ "$(printf '%s' "$CUR_SRC" | sed "s|%{version}|$LATEST_VERSION|g")" != "$ASSET_URL" ]; then
+  sed -i -E "s|^Source0:.*|Source0:        $ASSET_URL|" "$SPEC_FILE"
+fi
 sed -i -E "s/^# sha256:.*/# sha256: $NEW_SHA/" "$SPEC_FILE"
 
 DATE=$(LC_ALL=C date +"%a %b %d %Y")
