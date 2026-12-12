@@ -4,13 +4,13 @@
 %global __provides_exclude_from ^%{_libdir}/localsend_app/.*$
 
 Name:           localsend
-Version:        1.19.0
-Release:        2%{?dist}
+Version:        1.19.1
+Release:        1%{?dist}
 Summary:        An open source cross-platform alternative to AirDrop
 
 License:        Apache-2.0
 URL:            https://github.com/localsend/localsend
-Source0:        %{url}/releases/download/v1.19.0/LocalSend-1.19.0-linux-x86-64.deb
+Source0:        %{url}/releases/download/v1.19.1/LocalSend-1.19.1-linux-x86-64.deb
 Source1:        %{url}/raw/v%{version}/LICENSE
 
 ExclusiveArch:  x86_64
@@ -88,10 +88,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_libdir}/localsend_app/
 
 %changelog
-* Wed Nov 25 2026 Ackerman-00 <no-reply> - 1.19.0-2
-- Accept the upstream desktop entry rename (org.localsend.localsend_app.desktop)
-- Declare the toolkit sonames the payload links; the private tree is excluded
-  from autorequires
-
-* Wed Nov 25 2026 Ackerman-00 <no-reply> - 1.19.0-1
-- Auto-update to upstream release v1.19.0
+* Sat Dec 12 2026 Ackerman-00 <no-reply> - 1.19.1-1
+- Auto-update to upstream release v1.19.1
