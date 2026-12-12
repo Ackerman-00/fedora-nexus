@@ -14,7 +14,7 @@
 
 Name:           zoolander-settings-git
 Version:        %{zsver}
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Graphical settings app for the Zoolander compositor
 
 License:        MIT
@@ -90,11 +90,13 @@ tar -xzf %{SOURCE5}
 tar -xzf %{SOURCE6}
 tar -xzf %{SOURCE7}
 tar -xzf %{SOURCE8}
+mkdir -p cdeps-cache
+cp %{SOURCE10} %{SOURCE11} %{SOURCE12} %{SOURCE13} %{SOURCE14} %{SOURCE15} %{SOURCE16} cdeps-cache/
 
 %build
 cd zoolander-settings
 # Baseline CPU
-export OTR_CDEPS_CACHE=%{_sourcedir}
+export OTR_CDEPS_CACHE=%{_builddir}/cdeps-cache
 DESTDIR=%{_builddir}/staging OTR_CPU=baseline otr run otr/build.otr -- install \
     --prefix %{_prefix} --cpu baseline
 
@@ -117,6 +119,10 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
+* Sat Dec 12 2026 Ackerman-00 <no-reply> - 0.13.75-3
+- Stage the c-deps cache under the builddir in %prep instead of
+  pointing OTR_CDEPS_CACHE at the sources dir (rpmlint E:
+  use-of-RPM_SOURCE_DIR)
 * Sat Dec 12 2026 Ackerman-00 <no-reply> - 0.13.75-2
 - Seed the otr c-deps archives (freetype, harfbuzz, libpng, zlib,
   zlib-ng, UAX #9 data) as pinned Sources and pass them through
