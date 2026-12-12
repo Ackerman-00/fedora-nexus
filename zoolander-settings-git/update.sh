@@ -80,6 +80,32 @@ for i in "${!REPOS[@]}"; do
     pin_for "${REPOS[$i]}" "${sha[$i]}"
 done
 
+# otr c-deps Sources follow otter-render's fetch.sh pins at the new tag
+python3 - "$SPEC_FILE" "$TMP/4.tar.gz" <<'PYEOF'
+import re, sys, tarfile
+spec_path, render_tar = sys.argv[1], sys.argv[2]
+with tarfile.open(render_tar) as tf:
+    member = next(m for m in tf.getmembers() if m.name.endswith("otr/c-deps/fetch.sh"))
+    text = tf.extractfile(member).read().decode()
+text = text.replace("\\\n", " ")
+entries = []
+for kind in ("fetch", "fetch_file"):
+    for m in re.finditer(rf"^{kind}\s+(\S+)\s+(\S+)\s+([0-9a-f]{{64}})", text, re.M):
+        entries.append((m.start(), m.group(1), m.group(2), m.group(3)))
+entries.sort()
+if not entries:
+    sys.exit("FATAL: no c-deps entries parsed from fetch.sh")
+lines = ["# otr c-deps cache"]
+for i, (_pos, name, url, sha) in enumerate(entries, start=10):
+    lines.append(f"Source{i}:{' ' * (8 - len(str(i)))} {url}#/{name}")
+    lines.append(f"# sha256: {sha}")
+spec = open(spec_path).read()
+start = spec.index("# otr c-deps cache")
+tail = spec[start:]
+nl = tail.index("\n", tail.index("# sha256:", tail.rindex("# sha256:"))) + 1
+open(spec_path, "w").write(spec[:start] + "\n".join(lines) + "\n" + tail[nl:])
+PYEOF
+
 sed -i -E "s/^Release: .*/Release:        1%{?dist}/" "$SPEC_FILE"
 DATE=$(date -u "+%a %b %d %Y")
 sed -i '/^%changelog/,$d' "$SPEC_FILE"

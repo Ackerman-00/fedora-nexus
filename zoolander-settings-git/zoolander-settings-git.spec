@@ -14,7 +14,7 @@
 
 Name:           zoolander-settings-git
 Version:        %{zsver}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Graphical settings app for the Zoolander compositor
 
 License:        MIT
@@ -41,6 +41,21 @@ Source8:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-desktop/a
 # sha256: 96abd56285a1bbc2998b231c2e5241ab3592df39d855adf49bbb1457dd6b60ca
 Source9:        LICENSE
 # sha256: f115a091c7a4554849e153c0afa5c4ecf74de59ae017645263b76c1fe74df1c7
+# otr c-deps cache
+Source10:       https://download.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.xz#/freetype-2.14.3.tar.xz
+# sha256: 36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f
+Source11:       https://github.com/harfbuzz/harfbuzz/archive/refs/tags/14.1.0.tar.gz#/harfbuzz-14.1.0.tar.gz
+# sha256: 9deffe9dded3c367c7d08265fd0a64193fad505a362a4889d898568c1cd46812
+Source12:       https://github.com/glennrp/libpng/archive/refs/tags/v1.6.57.tar.gz#/libpng-1.6.57.tar.gz
+# sha256: 4cbb7b0746edc1683c9581b373365e955133b7f1243f171b7d1535b4415dfedb
+Source13:       https://github.com/madler/zlib/archive/refs/tags/v1.3.2.tar.gz#/zlib-1.3.2.tar.gz
+# sha256: b99a0b86c0ba9360ec7e78c4f1e43b1cbdf1e6936c8fa0f6835c0cd694a495a1
+Source14:       https://github.com/zlib-ng/zlib-ng/archive/refs/tags/2.2.4.tar.gz#/zlib-ng-2.2.4.tar.gz
+# sha256: a73343c3093e5cdc50d9377997c3815b878fd110bf6511c2c7759f2afb90f5a3
+Source15:       https://www.unicode.org/Public/16.0.0/ucd/BidiTest.txt#/BidiTest.txt
+# sha256: 93e5eb9d88ca89dcf895f5576486a3363762ad2aa8f2db2fa56fe60cb82b9520
+Source16:       https://www.unicode.org/Public/16.0.0/ucd/BidiCharacterTest.txt#/BidiCharacterTest.txt
+# sha256: d04a51a90052dcd71c4e91ee5b3a9d973ee35c12406b5a99875ac8163c8f2804
 
 ExclusiveArch:  x86_64 aarch64
 
@@ -79,6 +94,7 @@ tar -xzf %{SOURCE8}
 %build
 cd zoolander-settings
 # Baseline CPU
+export OTR_CDEPS_CACHE=%{_sourcedir}
 DESTDIR=%{_builddir}/staging OTR_CPU=baseline otr run otr/build.otr -- install \
     --prefix %{_prefix} --cpu baseline
 
@@ -101,6 +117,11 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
+* Sat Dec 12 2026 Ackerman-00 <no-reply> - 0.13.75-2
+- Seed the otr c-deps archives (freetype, harfbuzz, libpng, zlib,
+  zlib-ng, UAX #9 data) as pinned Sources and pass them through
+  OTR_CDEPS_CACHE, so the build never fetches at build time
+  (rawhide build 11477608 died on a curl reset during fetch.sh)
 * Sat Dec 12 2026 Ackerman-00 <no-reply> - 0.13.75-1
 - Update the Otter sources to their newest tags (settings 0.13.75,
   geo 0.13.45, utils 0.13.61, conf 0.13.73, render 0.13.57,
