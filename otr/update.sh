@@ -23,7 +23,7 @@ tar -tzf /tmp/otr-$LATEST_VERSION.tar.gz > /dev/null || { echo "Corrupt tarball.
 SHA256=$(sha256sum /tmp/otr-$LATEST_VERSION.tar.gz | awk '{print $1}')
 rm -f otr-*.tar.gz
 sed -i -E "s/^Version: .*/Version:        $LATEST_VERSION/" "$SPEC_FILE"
-sed -i -E "s/^Source0: .*/Source0:        %{url}\/archive\/v$LATEST_VERSION.tar.gz#\/otr-v$LATEST_VERSION.tar.gz/" "$SPEC_FILE"
+sed -i -E "s|^Source0: .*|Source0:        https://git.pika-os.com/api/v1/repos/$REPO/archive/v$LATEST_VERSION.tar.gz#/otr-v$LATEST_VERSION.tar.gz|" "$SPEC_FILE"
 sed -i -E "s/^# sha256: .*/# sha256: $SHA256/" "$SPEC_FILE"
 sed -i -E "s/^Release: .*/Release:        1%{?dist}/" "$SPEC_FILE"
 DEB_DATE=$(date -u "+%a %b %d %Y")
