@@ -34,6 +34,12 @@ NEW_ISO=$(api "https://api.github.com/repos/$GITHUB_REPO/commits/$LATEST" | pyth
 NEW_EPOCH=$(date -u -d "$NEW_ISO" +%s 2>/dev/null || echo 0)
 [ "$NEW_EPOCH" -gt 0 ] || { echo "Error: cannot read upstream commit date"; exit 1; }
 
+# pin epoch from the pinned commit itself, not the Release date at midnight:
+# a snapshot pinned late in its day would otherwise read a full day older
+PIN_COMMIT_ISO=$(api "https://api.github.com/repos/$GITHUB_REPO/commits/$CURRENT" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("commit",{}).get("committer",{}).get("date",""))' 2>/dev/null)
+PIN_COMMIT_EPOCH=$(date -u -d "$PIN_COMMIT_ISO" +%s 2>/dev/null || echo 0)
+[ "$PIN_COMMIT_EPOCH" -gt 0 ] && PIN_EPOCH=$PIN_COMMIT_EPOCH
+
 AGE_H=$(( (NEW_EPOCH - PIN_EPOCH) / 3600 ))
 if [ "$AGE_H" -lt "$MIN_INTERVAL_HOURS" ]; then
   echo "Upstream moved (${CURRENT:0:7} -> $SHORT) but only ${AGE_H}h past the pinned snapshot; next daily bump later."
