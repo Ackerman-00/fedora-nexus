@@ -3,6 +3,7 @@
 # order is set by the per-run web check in tools/sweep-prompt.md, not by hand
 
 # tier 1 - independently scored leaders
+# expiry watch: muse-ember-1.1-free free access ends 2026-12-15 23:59 PT per opencode announcement (read 2026-12-13); still \$0 in the 2026-12-13 catalog read - re-tier before trusting it past that date
 # 2026-12-11 owner directive: muse-ember-1.1-free is the main model, deepseek second. Live catalog re-read 2026-12-11: 117 ids, 12 free (big-pickle + 11 -free incl. flint-v1.1-free and muse-ember-1.1-free; jev-1.13-free vetoed). benchleader.com/leaderboards/best/coding 2026-12-09: Muse Ember 1.1 at 71.3 vs DeepSeek 70.7
 muse-ember-1.1-free
 # 2026-11-22: LiveBench 2.0 coding 80.4, highest open-weight model (deepinfra.com/blog/best-open-source-models-for-coding, 2026-11-17); llmbenchmark.ai 2026-11-22 coding 66.8 for the 1017 build, 56.7 for V4.1 Flash; llmperks AA index 39.5; arena.ai coding 1525, #5 open model
