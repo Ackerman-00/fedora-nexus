@@ -23,15 +23,14 @@ big-pickle
 nemotron-3.5-lightning-free
 # no independent score; stealth model - source: OpenCode Zen catalog
 iceman-free
-# stealth id added to the catalog 2026-11-26, 1.05M ctx, no independent score - source: https://opencode.ai/inference/v1/models 2026-11-27
-seaglass-alpha-free
 # Hy4 flash launch 2026-11-16 (Tencent): Terminal-Bench 4.0 19.2 vs Hy4 44.4, ProgramBench 16.0 vs 30.0 - built for daily office work, long-horizon coding regressed; placeholder until this repo's own sweep measures it
 hy4-flash-free
 # 2026-12-05: 4M-token reasoning chat model, tools + PDF input, no independent coding score - source: https://opencode.ai/inference/v1/models 2026-12-05
 subq-savant-1.4-free
 
 # vetoed by owner (2026-10-22): glm-5.3-flash-free, jev-1.13-free (probabilistic classifier, not a coding model)
-# retired from the live catalog: crouton-alpha-free (2026-11-10), Pulse Alpha Free (2026-11-06), inkling-2-small-free (gone after 2026-11-04, absent from the 2026-11-20 catalog read), longcat-2.5-free (absent from the 2026-11-23 catalog read, 105 ids, 10 free chat models)
+# retired from the live catalog: crouton-alpha-free (2026-11-10), Pulse Alpha Free (2026-11-06), inkling-2-small-free (gone after 2026-11-04, absent from the 2026-11-20 catalog read), longcat-2.5-free (absent from the 2026-11-23 catalog read, 105 ids, 10 free chat models), seaglass-alpha-free (absent from the 2026-12-13 catalog read, 118 ids, 11 free incl. big-pickle; tools/model-cascade.sh flags RETIRED)
+# leader re-read 2026-12-13 (run 49043192647): https://opencode.ai/inference/v1/models serves 118 ids, 11 free (big-pickle + 10 -free incl. flint-v1.1-free and muse-ember-1.1-free; jev-1.13-free vetoed, seaglass-alpha-free retired). Owner directive 2026-12-11 keeps muse-ember-1.1-free first (benchleader.com coding 71.3 vs DeepSeek 70.7, 2026-12-09); Bito 2026-12 / AA v2.1 boards read 2026-12-13 score only paid models above the free roster, so the order stands.
 
 # leader re-read 2026-11-23 (run 45256098532): catalog serves 105 ids, 10 free chat models; DeepSeek V4.1 Flash 1017 holds 66.8 on the llmbenchmark.ai Vibe Coding Index (rank 28, LiveBench coding 80.4), next free id is MiMo-V2.6-Flash at 54.8, so the order stands.
 # leader re-read 2026-11-20 (run 44778234506): https://opencode.ai/inference/v1/models serves 103 ids, 11 at zero price; this file lists 11 and opencode.json resolves every one. Order unchanged: DeepSeek V4.1 Flash leads every independent coding index read today (llm-stats 48.2 vs 43.4 overall, coding 38.2 vs 31.9).
