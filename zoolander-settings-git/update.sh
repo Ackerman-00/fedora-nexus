@@ -42,6 +42,7 @@ print(sem[-1] if sem else "")'
 }
 
 changed=0
+base_changed=0
 new=()
 for i in "${!REPOS[@]}"; do
     tag=$(latest_tag "${REPOS[$i]}")
@@ -53,6 +54,9 @@ for i in "${!REPOS[@]}"; do
     new+=("$ver")
     cur=$(grep -E "^%global ${MACROS[$i]} " "$SPEC_FILE" | awk '{print $3}')
     [ "$cur" = "$ver" ] || changed=1
+    if [ "$i" -eq 0 ] && [ "$cur" != "$ver" ]; then
+        base_changed=1
+    fi
     echo "${MACROS[$i]}: ${cur} -> ${ver}"
 done
 
@@ -106,12 +110,19 @@ nl = tail.index("\n", tail.index("# sha256:", tail.rindex("# sha256:"))) + 1
 open(spec_path, "w").write(spec[:start] + "\n".join(lines) + "\n" + tail[nl:])
 PYEOF
 
-sed -i -E "s/^Release: .*/Release:        1%{?dist}/" "$SPEC_FILE"
+# release reset only on base version change
+if [ "$base_changed" -eq 1 ]; then
+    NEW_REL=1
+else
+    CUR_REL=$(awk '/^Release:/{print $2}' "$SPEC_FILE" | grep -oE '^[0-9]+' | head -1)
+    NEW_REL=$(( ${CUR_REL:-0} + 1 ))
+fi
+sed -i -E "s/^Release: .*/Release:        ${NEW_REL}%{?dist}/" "$SPEC_FILE"
 DATE=$(date -u "+%a %b %d %Y")
 sed -i '/^%changelog/,$d' "$SPEC_FILE"
 {
     echo "%changelog"
-    echo "* $DATE $PACKAGER - ${new[0]}-1"
+    echo "* $DATE $PACKAGER - ${new[0]}-${NEW_REL}"
     echo "- Update the Otter sources to their newest tags (settings ${new[0]},"
     echo "  geo ${new[1]}, utils ${new[2]}, conf ${new[3]}, render ${new[4]},"
     echo "  wayland ${new[5]}, theme ${new[6]}, ui ${new[7]}, desktop ${new[8]};"

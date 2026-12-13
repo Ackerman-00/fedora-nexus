@@ -14,7 +14,7 @@
 
 Name:           zoolander-settings-git
 Version:        %{zsver}
-Release:        1%{?dist}
+Release:        4%{?dist}
 Summary:        Graphical settings app for the Zoolander compositor
 
 License:        MIT
@@ -119,6 +119,11 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
+* Sun Dec 13 2026 Ackerman-00 <no-reply> - 0.13.75-4
+- Bump Release above published 0.13.75-3: the Otter source refresh reset
+  Release to 1 at the same Version, so the -1 build never superseded -3
+  in the repo (update.sh now resets Release only on a base-version change)
+
 * Sun Dec 13 2026 Ackerman-00 <no-reply> - 0.13.75-1
 - Update the Otter sources to their newest tags (settings 0.13.75,
   geo 0.13.45, utils 0.13.61, conf 0.13.73, render 0.13.57,
