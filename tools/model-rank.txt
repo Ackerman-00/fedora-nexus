@@ -12,20 +12,20 @@ deepseek-v4.1-flash-free
 mimo-v2.6-flash-free
 
 # tier 2 - scored, lower index or single-source
-# AA Intelligence Index 14 - source: artificialanalysis.ai/leaderboards/models, Nemotron 3.5 Super VL - 2026-11-12
-nemotron-3.5-super-vl-free
+# promoted 2026-12-13 (run 49114423342): llmbenchmark.ai Vibe Coding 38.6 vs Nemotron Super VL 14.5 (both read 2026-12-13); benchgap AA-coding estimate 74.5% rank 57 high-confidence 2026-12-12
+hy4-flash-free
 # successor id for the retired flint-40b-free; 262K ctx, no re-confirmed independent score yet - source: https://opencode.ai/inference/v1/models 2026-12-09
 flint-v1.1-free
 # ModelComp 57.2 overall (48 agent reports, read 2026-11-15): SWE-bench Verified 68%, Terminal-Bench 49.4%; stealth id, 200K ctx, slowest median of the free roster and reported to lose track past 50-70K ctx - treat as last resort for long edits
 big-pickle
+# demoted 2026-12-13 (run 49114423342): llmbenchmark.ai coding 14.5, Terminal-Bench 4 0.0% measured (read 2026-12-13); AA Intelligence 14 (2026-11-12) no longer carries it above hy4-flash
+nemotron-3.5-super-vl-free
 
 # tier 3 - no independent coding score (live catalog re-verified 2026-11-20)
 # AA Intelligence Index 6 - source: artificialanalysis.ai/leaderboards/models, Nemotron 3.5 Lightning - 2026-11-12
 nemotron-3.5-lightning-free
 # no independent score; stealth model - source: OpenCode Zen catalog
 iceman-free
-# Hy4 flash launch 2026-11-16 (Tencent): Terminal-Bench 4.0 19.2 vs Hy4 44.4, ProgramBench 16.0 vs 30.0 - built for daily office work, long-horizon coding regressed; placeholder until this repo's own sweep measures it
-hy4-flash-free
 # 2026-12-05: 4M-token reasoning chat model, tools + PDF input, no independent coding score - source: https://opencode.ai/inference/v1/models 2026-12-05
 subq-savant-1.4-free
 
