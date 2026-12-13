@@ -3,10 +3,10 @@
 %global utils    0.13.61
 %global conf     0.13.73
 %global render   0.13.57
-%global wayland  0.13.77
+%global wayland  0.13.86
 %global theme    0.13.50
-%global ui       0.13.82
-%global desktop  0.13.82
+%global ui       0.13.86
+%global desktop  0.13.86
 
 %global debug_package %{nil}
 %global _missing_build_ids_terminate_build 0
@@ -14,7 +14,7 @@
 
 Name:           zoolander-settings-git
 Version:        %{zsver}
-Release:        3%{?dist}
+Release:        1%{?dist}
 Summary:        Graphical settings app for the Zoolander compositor
 
 License:        MIT
@@ -32,13 +32,13 @@ Source3:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-conf/arch
 Source4:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-render/archive/v%{render}.tar.gz#/otter-render-v%{render}.tar.gz
 # sha256: f93e998e7dcc7a2962434348bcba741fb78d856ae23ba685cebfcf1d8ea0e28d
 Source5:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-wayland/archive/v%{wayland}.tar.gz#/otter-wayland-v%{wayland}.tar.gz
-# sha256: 84e9b6b91e6baec2560a069b6a5522e6eb9b461276fded14b7ec4eb20144a90a
+# sha256: f63b72da3c7d121b7d377df25d8cbdd6f37e1278bb47b3aa0cd6bcd99ec8a0c9
 Source6:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-theme/archive/v%{theme}.tar.gz#/otter-theme-v%{theme}.tar.gz
 # sha256: 02f9244c7d6ba25ac3ee495e96c705166f7e5c2355b28244d228992a2423c6d7
 Source7:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-ui/archive/v%{ui}.tar.gz#/otter-ui-v%{ui}.tar.gz
-# sha256: e1a3ef764de4681c34316868246cd8aef5fb55ef737eabb88c4b3e2d7b97ac89
+# sha256: 30db35fdb6220fa7455b0c98cbd1ca2d208866a9670dda900ec02850802452e2
 Source8:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-desktop/archive/v%{desktop}.tar.gz#/otter-desktop-v%{desktop}.tar.gz
-# sha256: 96abd56285a1bbc2998b231c2e5241ab3592df39d855adf49bbb1457dd6b60ca
+# sha256: 774a8d490b32ddbe7faf2d9b72b0def948959d04be9a9011c323ba02bbb8d59a
 Source9:        LICENSE
 # sha256: f115a091c7a4554849e153c0afa5c4ecf74de59ae017645263b76c1fe74df1c7
 # otr c-deps cache
@@ -119,17 +119,8 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
-* Sat Dec 12 2026 Ackerman-00 <no-reply> - 0.13.75-3
-- Stage the c-deps cache under the builddir in %prep instead of
-  pointing OTR_CDEPS_CACHE at the sources dir (rpmlint E:
-  use-of-RPM_SOURCE_DIR)
-* Sat Dec 12 2026 Ackerman-00 <no-reply> - 0.13.75-2
-- Seed the otr c-deps archives (freetype, harfbuzz, libpng, zlib,
-  zlib-ng, UAX #9 data) as pinned Sources and pass them through
-  OTR_CDEPS_CACHE, so the build never fetches at build time
-  (rawhide build 11477608 died on a curl reset during fetch.sh)
-* Sat Dec 12 2026 Ackerman-00 <no-reply> - 0.13.75-1
+* Sun Dec 13 2026 Ackerman-00 <no-reply> - 0.13.75-1
 - Update the Otter sources to their newest tags (settings 0.13.75,
   geo 0.13.45, utils 0.13.61, conf 0.13.73, render 0.13.57,
-  wayland 0.13.77, theme 0.13.50, ui 0.13.82, desktop 0.13.82;
+  wayland 0.13.86, theme 0.13.50, ui 0.13.86, desktop 0.13.86;
   sha256 of every archive verified)

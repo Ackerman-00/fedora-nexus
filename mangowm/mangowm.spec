@@ -1,6 +1,6 @@
 Name:           mangowm
-Version:        0.19.14
-Release:        2%{?dist}
+Version:        0.19.15
+Release:        1%{?dist}
 Summary:        A modern, lightweight, high-performance Wayland compositor built on dwl
 License:        GPL-3.0-or-later AND MIT AND X11 AND CC0-1.0
 Packager:       Ackerman-00 <no-reply>
@@ -97,8 +97,5 @@ esac
 %{_userunitdir}/mango-session.target
 
 %changelog
-* Fri Dec 11 2026 Ackerman-00 <no-reply> - 0.19.14-2
-- Pin -Dxwayland=enabled so an upstream default flip cannot silently drop xcb deps
-
-* Thu Dec 10 2026 Ackerman-00 <no-reply> - 0.19.14-1
-- Auto-update to version 0.19.14
+* Sun Dec 13 2026 Ackerman-00 <no-reply> - 0.19.15-1
+- Auto-update to version 0.19.15
