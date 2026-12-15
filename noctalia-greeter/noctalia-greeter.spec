@@ -1,16 +1,16 @@
-%global commit          ad1c249d442096dda20fb895782e85ab8b422b15
+%global commit          b8bf7b67e4d7a0c121927866941a4a6dccc18f40
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261213115244
+%global gitdate         20261214171418
 
 Name:           noctalia-greeter
-Version:        1.7.2^%{gitdate}git%{shortcommit}
+Version:        1.7.3^%{gitdate}git%{shortcommit}
 Release:        1%{?dist}
 Summary:        Login greeter for greetd with the Noctalia Shell look and feel
 
 License:        MIT AND Apache-2.0
 URL:            https://github.com/noctalia-dev/noctalia-greeter
 Source0:        %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
-# sha256: cd3312f1ef3b44fc553185c0d4fcf192758a6aaec075cca6589eba38f97d32ba
+# sha256: 79321f96eeba1aa477ea5bd4916b3503d1c88f665e3bf2b4f8a1a25519cbc932
 Source1:        https://raw.githubusercontent.com/google/wuffs/a14745aa458fd2b2785034efa04eab3c7b5b91e0/LICENSE-APACHE
 # sha256: 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
 Source2:        https://raw.githubusercontent.com/google/wuffs/a14745aa458fd2b2785034efa04eab3c7b5b91e0/LICENSE-MIT
@@ -156,5 +156,5 @@ if [ "$1" -eq 0 ] && [ -L /etc/systemd/system/display-manager.service ]; then
 fi
 
 %changelog
-* Sun Dec 13 2026 Ackerman-00 <no-reply> - 1.7.2^20261213115244gitad1c249-1
-- Nightly sync with upstream main branch (Commit: ad1c249)
+* Tue Dec 15 2026 Ackerman-00 <no-reply> - 1.7.3^20261214171418gitb8bf7b6-1
+- Nightly sync with upstream main branch (Commit: b8bf7b6)
