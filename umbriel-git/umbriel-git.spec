@@ -1,11 +1,11 @@
-%global commit          1fe24c1f099e033c2f43f2c97ae8c0adeb1938bd
+%global commit          f95340dd403ef4de035c1955c1f53f5b86d38f5f
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261213204156
+%global gitdate         20261214165259
 
 %global _lto_cflags %{nil}
 
 Name:           umbriel-git
-Version:        1.0.0^%{gitdate}git%{shortcommit}
+Version:        1.1.0^%{gitdate}git%{shortcommit}
 Release:        1%{?dist}
 Summary:        Wayland compositor with scrolling and dwindle layouts
 
@@ -128,5 +128,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_prefix}/lib/dinit.d/user/umbriel-session
 
 %changelog
-* Mon Dec 14 2026 Ackerman-00 <no-reply> - 1.0.0^20261213204156git1fe24c1-1
-- Nightly sync with upstream main branch (Commit: 1fe24c1)
+* Tue Dec 15 2026 Ackerman-00 <no-reply> - 1.1.0^20261214165259gitf95340d-1
+- Nightly sync with upstream main branch (Commit: f95340d)
