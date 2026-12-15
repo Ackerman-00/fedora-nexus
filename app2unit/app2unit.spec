@@ -1,10 +1,10 @@
-%global commit          47e23ec6ab9e97bbe335c32fb640744a29bf32f7
+%global commit          c45215520970a698d5ba24d95c5a143f168acf9a
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20260801195144
+%global gitdate         20261214232155
 
 Name:           app2unit
-Version:        1.4.4^%{gitdate}git%{shortcommit}
-Release:        3%{?dist}
+Version:        1.5.2^%{gitdate}git%{shortcommit}
+Release:        1%{?dist}
 Summary:        Launch desktop entries or commands as systemd user units
 
 License:        GPL-3.0-only
@@ -50,13 +50,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_mandir}/man1/app2unit.1*
 
 %changelog
-* Sat Nov 14 2026 Ackerman-00 <no-reply> - 1.4.4^20260801195144git47e23ec-3
-- Move the in-app updater strip into %install
-
-* Wed Nov 11 2026 Ackerman-00 <no-reply> - 1.4.4^20260801195144git47e23ec-2
-- Declare the runtime tools the shipped script calls: xdg-terminal-exec is the
-  -T handler and the command exits 1 without it (app2unit:1491), xdg-utils
-  provides xdg-mime for -O/--open (app2unit:1506,1524). Drop Requires bash:
-  every shipped script is #!/bin/sh with no bashism.
-* Sat Aug 01 2026 Ackerman-00 <no-reply> - 1.4.4^20260801195144git47e23ec-1
-- Nightly sync with upstream master branch (Commit: 47e23ec)
+* Tue Dec 15 2026 Ackerman-00 <no-reply> - 1.5.2^20261214232155gitc452155-1
+- Nightly sync with upstream master branch (Commit: c452155)
