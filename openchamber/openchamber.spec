@@ -5,13 +5,13 @@
 %global __requires_exclude_from ^/opt/OpenChamber/.*$
 
 Name:           openchamber
-Version:        2.10.1
+Version:        2.10.2
 Release:        1%{?dist}
 Summary:        AI coding agent workspace (Electron)
 License:        MIT
 URL:            https://github.com/openchamber/openchamber
-Source0:        https://github.com/openchamber/openchamber/releases/download/v2.10.1/OpenChamber-2.10.1-linux-x86_64.rpm
-# sha256: 17cc11af35e7b2f768c01d6f0a9a9f9312578264ae7db29a30b1fb70c1120c64
+Source0:        https://github.com/openchamber/openchamber/releases/download/v2.10.2/OpenChamber-2.10.2-linux-x86_64.rpm
+# sha256: 784831d77564de87937cc9ba40fc7a1be3b1ebd30b9dcd7a33b7f449b4ef5ee7
 Source1:        %{url}/raw/v%{version}/LICENSE
 
 ExclusiveArch:  x86_64
@@ -93,5 +93,5 @@ chmod 4755 /opt/OpenChamber/chrome-sandbox || true
 if command -v update-desktop-database >/dev/null 2>&1; then update-desktop-database %{_datadir}/applications >/dev/null 2>&1 || true; fi
 
 %changelog
-* Tue Dec 15 2026 Ackerman-00 <no-reply> - 2.10.1-1
-- Auto-update to upstream release v2.10.1
+* Wed Dec 16 2026 Ackerman-00 <no-reply> - 2.10.2-1
+- Auto-update to upstream release v2.10.2
