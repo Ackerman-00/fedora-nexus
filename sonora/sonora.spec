@@ -3,16 +3,16 @@
 %global debug_package %{nil}
 
 Name:           sonora
-Version:        0.53.0
-Release:        2%{?dist}
+Version:        0.54.0
+Release:        1%{?dist}
 Summary:        Native music streaming client
 
 License:        GPL-3.0-or-later AND OFL-1.1 AND ISC AND MIT AND Apache-2.0 AND CC-BY-4.0
 URL:            https://github.com/sonorahq/sonora
 Source0:        %{url}/releases/download/v%{version}/sonora-v%{version}-x86_64-unknown-linux-gnu
-# sha256: 467f5c92602ab3d8f66a8823743280e7255d579c7ad1142de055c5b59d18a9b7
+# sha256: 9d64dc7e6f44138044760a3d1000d558fa412da7d09f4136bdc7bbf6b8d8db34
 Source1:        %{url}/archive/refs/tags/v%{version}.tar.gz
-# sha256: adf316b53835c7d92ede7d1849e7162277f8f56829e76396ace947ca26394616
+# sha256: a9d3de575ccca6e73689fbb0e99d15d2386c5c5404395d32b4e1020736b8a9fe
 
 ExclusiveArch:  x86_64
 
@@ -115,7 +115,5 @@ esac
 %{_metainfodir}/%{appid}.metainfo.xml
 
 %changelog
-* Wed Dec 09 2026 Ackerman-00 <no-reply> - 0.53.0-2
-- BuildRequires fontconfig: the payload links libfontconfig.so.1 and the build runs it
-* Wed Dec 09 2026 Ackerman-00 <no-reply> - 0.53.0-1
+* Wed Dec 16 2026 Ackerman-00 <no-reply> - 0.54.0-1
 - Repackage the upstream prebuilt x86_64 binary

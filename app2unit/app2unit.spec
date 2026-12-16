@@ -1,9 +1,9 @@
-%global commit          c45215520970a698d5ba24d95c5a143f168acf9a
+%global commit          78519f3ab22bee2721e25a11e25f5c3b71be1fd9
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261214232155
+%global gitdate         20261215144203
 
 Name:           app2unit
-Version:        1.5.2^%{gitdate}git%{shortcommit}
+Version:        1.5.3^%{gitdate}git%{shortcommit}
 Release:        1%{?dist}
 Summary:        Launch desktop entries or commands as systemd user units
 
@@ -50,5 +50,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_mandir}/man1/app2unit.1*
 
 %changelog
-* Tue Dec 15 2026 Ackerman-00 <no-reply> - 1.5.2^20261214232155gitc452155-1
-- Nightly sync with upstream master branch (Commit: c452155)
+* Wed Dec 16 2026 Ackerman-00 <no-reply> - 1.5.3^20261215144203git78519f3-1
+- Nightly sync with upstream master branch (Commit: 78519f3)
