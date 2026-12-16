@@ -7,7 +7,7 @@
 %global __requires_exclude ^libWPEWebKit-2[.]0[.]so[.]1
 Name:           nimbra
 Version:        0.1.66
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        A calm, fast email client (native Rust/GPUI)
 License:        MIT
 URL:            https://nimbra.me
@@ -105,6 +105,8 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 desktop-file-validate %{buildroot}%{_datadir}/applications/com.riangle.nimbra.desktop
 test -x %{buildroot}%{_prefix}/lib/nimbra/wpe-webkit-2.0/WPEWebProcess
 test -f %{buildroot}%{_prefix}/lib/nimbra/libWPEWebKit-2.0.so.1
+# the binary must resolve its WPE soname from the payload, not a system rpath
+ldd %{buildroot}%{_bindir}/nimbra | grep -q 'libWPEWebKit-2\.0\.so\.1 => /'
 
 %files
 %license %{_licensedir}/%{name}/LICENSE
@@ -119,6 +121,10 @@ test -f %{buildroot}%{_prefix}/lib/nimbra/libWPEWebKit-2.0.so.1
 %{_datadir}/icons/hicolor/*/apps/com.riangle.nimbra.png
 
 %changelog
+* Wed Dec 16 2026 Ackerman-00 <no-reply> - 0.1.66-3
+- Fail the build when the binary cannot resolve its bundled WPE soname, so
+  a future payload reshuffle cannot ship an installable-but-unloadable RPM
+
 * Wed Dec 16 2026 Ackerman-00 <no-reply> - 0.1.66-2
 - Install the bundled WebKit payload under /usr/lib/nimbra: 0.1.66 links
   libWPEWebKit-2.0.so.1 from its own tree, so the shipped RPM was
