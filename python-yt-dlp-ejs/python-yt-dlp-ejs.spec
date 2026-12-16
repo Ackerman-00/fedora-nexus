@@ -2,7 +2,7 @@
 
 Name:           python-yt-dlp-ejs
 Version:        0.9.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        External JavaScript runtimes for yt-dlp
 
 License:        Unlicense AND MIT AND ISC
@@ -13,6 +13,7 @@ Provides:       python3-yt-dlp-ejs
 
 BuildRequires:  python3-devel
 BuildRequires:  nodejs-npm
+BuildRequires:  /usr/bin/esbuild
 
 Recommends:     yt-dlp
 # The shipped bundle is JavaScript: yt-dlp needs a runtime to execute it.
@@ -45,6 +46,9 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %license %{_licensedir}/%{name}/LICENSE
 
 %changelog
+* Wed Dec 16 2026 Ackerman-00 <no-reply> - 0.9.0-2
+- Declare the bundler the wheel build actually runs: hatch_build.py bundles the JS solvers with esbuild at wheel-build time (its npm ci step installs the locked astring/meriyah deps, the system esbuild binary then bundles them). Matches Fedora's official spec delta. Skipping the install step was probed and fails: esbuild cannot resolve astring/meriyah without node_modules.
+
 * Sun Dec 06 2026 Ackerman-00 <no-reply> - 0.9.0-1
 - Auto-update to upstream PyPI release 0.9.0
 
