@@ -67,8 +67,8 @@ Exit code is the verdict; this report is the receipt.
 | matugen | matugen-4.2.0.crate | 4.2.0 |  | **SOURCE-OK** | crate (cargo package tarball), source by construction \| hash no-checksum-pinned \| source tarball (version = PV by construction) |
 | mixtapes | live m-obeid/Mixtapes | 9db3835dc4c0 | 9db3835dc4c0 | **OK** | live m-obeid/Mixtapes pin 9db3835dc4c0 vs upstream 9db3835dc4c0 |
 | mpvpaper | 1.9.tar.gz | 1.9 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash no-checksum-pinned \| source tarball (version = PV by construction) |
-| nimbra | nimbra_0.1.66_amd64.deb | 0.1.66 | 0.1.66 | **OK** | deb pkg=nimbra (control control.tar.xz) \| pinned 0.1.66 \| internal 0.1.66 |
-| nimbra | LICENSE | 0.1.66 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
+| nimbra | nimbra_0.1.67_amd64.deb | 0.1.67 | 0.1.67 | **OK** | deb pkg=nimbra (control control.tar.xz) \| pinned 0.1.67 \| internal 0.1.67 |
+| nimbra | LICENSE | 0.1.67 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | noctalia-greeter | live noctalia-dev/noctalia-greeter | 6d716f5026b3 | 6d716f5026b3 | **OK** | live noctalia-dev/noctalia-greeter pin 6d716f5026b3 vs upstream 6d716f5026b3 |
 | nwg-look | v1.2.1.tar.gz | 1.2.1 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash no-checksum-pinned \| source tarball (version = PV by construction) |
 | obsidian | obsidian_1.15.1_amd64.deb | 1.15.1 | 1.15.1 | **OK** | deb pkg=obsidian (control control.tar.xz) \| pinned 1.15.1 \| internal 1.15.1 |
@@ -170,7 +170,7 @@ rustypipe-botguard-api 1 \| pinned 0.1.2 \| internal 0.1.2 |
 | logseq | upstream github.com/logseq/logseq | 2.0.4 | 2.0.4 | **OK** | at upstream latest 2.0.4 [releases/latest] |
 | mangowm | upstream github.com/mangowm/mango | 0.19.15 | 0.19.16 | **OK** | at upstream latest 0.19.16 [releases/latest] |
 | mpvpaper | upstream github.com/GhostNaN/mpvpaper | 1.9 | 1.9 | **OK** | at upstream latest 1.9 [releases/latest] |
-| nimbra | upstream github.com/nimbra-mail/desktop | 0.1.66 | v0.1.66 | **OK** | at upstream latest v0.1.66 [releases/latest] |
+| nimbra | upstream github.com/nimbra-mail/desktop | 0.1.67 | v0.1.67 | **OK** | at upstream latest v0.1.67 [releases/latest] |
 | nwg-look | upstream github.com/nwg-piotr/nwg-look | 1.2.1 | v1.2.1 | **OK** | at upstream latest v1.2.1 [releases/latest] |
 | obsidian | upstream github.com/obsidianmd/obsidian-releases | 1.15.1 | v1.15.1 | **OK** | at upstream latest v1.15.1 [releases/latest] |
 | omnirush-desktop | upstream github.com/omnirush-ai/omnirush-gui | 4.2.5 | v4.2.5 | **OK** | at upstream latest v4.2.5 [releases/latest] |
