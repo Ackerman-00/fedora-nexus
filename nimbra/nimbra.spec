@@ -6,13 +6,13 @@
 %global __requires_exclude_from ^%{_prefix}/lib/nimbra/.*$
 %global __requires_exclude ^libWPEWebKit-2[.]0[.]so[.]1
 Name:           nimbra
-Version:        0.1.66
-Release:        3%{?dist}
+Version:        0.1.67
+Release:        1%{?dist}
 Summary:        A calm, fast email client (native Rust/GPUI)
 License:        MIT
 URL:            https://nimbra.me
 Source0:        https://github.com/nimbra-mail/desktop/releases/download/v%{version}/nimbra_%{version}_amd64.deb
-# sha256:  4789eff0272035eb149b29161c2a40e015cc86616ed1b96b25535b10130c4755
+# sha256:  8e4d53c9c6dbc573101b993d350b347767af0328f06358501666d0351a3b860e
 Source1:        https://raw.githubusercontent.com/nimbra-mail/desktop/v%{version}/LICENSE
 BuildRequires:  binutils
 BuildRequires:  desktop-file-utils
@@ -121,17 +121,5 @@ ldd %{buildroot}%{_bindir}/nimbra | grep -q 'libWPEWebKit-2\.0\.so\.1 => /'
 %{_datadir}/icons/hicolor/*/apps/com.riangle.nimbra.png
 
 %changelog
-* Wed Dec 16 2026 Ackerman-00 <no-reply> - 0.1.66-3
-- Fail the build when the binary cannot resolve its bundled WPE soname, so
-  a future payload reshuffle cannot ship an installable-but-unloadable RPM
-
-* Wed Dec 16 2026 Ackerman-00 <no-reply> - 0.1.66-2
-- Install the bundled WebKit payload under /usr/lib/nimbra: 0.1.66 links
-  libWPEWebKit-2.0.so.1 from its own tree, so the shipped RPM was
-  uninstallable and the client could not start
-- Replace the GTK3/WebKitGTK Requires with the payload's real sonames plus
-  glib-networking, bubblewrap and xdg-dbus-proxy; keep the private tree out
-  of global Provides and Requires
-
-* Wed Dec 16 2026 Ackerman-00 <no-reply> - 0.1.66-1
-- Update to upstream release 0.1.66
+* Wed Dec 16 2026 Ackerman-00 <no-reply> - 0.1.67-1
+- Update to upstream release 0.1.67
