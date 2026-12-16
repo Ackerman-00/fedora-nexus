@@ -37,7 +37,7 @@ materialyoucolor|python3-materialyoucolor|python3 -c "import materialyoucolor, m
 matugen|matugen|matugen --version
 mixtapes|mixtapes|test -x /usr/bin/mixtapes
 mpvpaper|mpvpaper|test -x /usr/bin/mpvpaper
-nimbra|nimbra|test -x /usr/bin/nimbra && test -x /usr/bin/nimbra-mcp && nimbra-mcp --version | grep -q '^nimbra-mcp ' && ldd /usr/bin/nimbra | grep -q '/usr/lib/nimbra/libWPEWebKit-2.0.so.1'
+nimbra|nimbra|test -x /usr/bin/nimbra && test -x /usr/bin/nimbra-mcp && nimbra-mcp --version | grep -q '^nimbra-mcp ' && test -e /usr/lib/nimbra/libWPEWebKit-2.0.so.1 && ldd /usr/bin/nimbra | grep -q 'libWPEWebKit-2.0.so.1 =>'
 noctalia-greeter|noctalia-greeter|noctalia-greeter --version
 nwg-look|nwg-look|test -x /usr/bin/nwg-look
 obsidian|obsidian|test -f /opt/Obsidian/resources/app.asar
