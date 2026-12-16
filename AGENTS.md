@@ -524,7 +524,9 @@ prompt; if the two ever disagree, actionlint wins and the prompt is wrong.
   supported releases are exactly the chroots COPR builds; upstream-versions honors
   `%global live_hold_reason` - held pins report as held, never as behind), published-nvr (the newest
   changelog NVR is what COPR built and what every chroot's repodata serves -
-  catches a spec change that never reached users), fedora-releases (which
+  catches a spec change that never reached users), relay-rows (every
+  install-test table row's build id must have published the NVR the row
+  claims, read from results.json), fedora-releases (which
   Fedora is stable, re-read from the mirror). It prints the relay-ready
   `hunt:` lines and every finding. The container
   categories - deps, install-tests, spec-lint, smoke - are still yours.

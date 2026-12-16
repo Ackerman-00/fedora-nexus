@@ -2126,13 +2126,103 @@ def hunt_dep_floors():
             % (scanned, len(findings)), "", findings)
 
 
+def relay_newest_block(text):
+    """The first run_id block: .opencode-relay.md is newest-first."""
+    lines = text.splitlines()
+    seen = 0
+    for i, ln in enumerate(lines):
+        if ln.startswith("run_id:"):
+            seen += 1
+            if seen == 2:
+                return "\n".join(lines[:i])
+    return text
+
+
+def parse_install_rows(text):
+    """(pkg, build, chroot, nvr) for every row of the newest block's install table."""
+    rows = []
+    in_table = False
+    for ln in relay_newest_block(text).splitlines():
+        if ln.startswith("| package | COPR build |"):
+            in_table = True
+            continue
+        if not in_table:
+            continue
+        if not ln.startswith("|"):
+            if rows:
+                break
+            continue
+        cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+        if len(cells) < 5 or set(cells[0]) <= {"-", " "}:
+            continue
+        rows.append((cells[0], cells[1], cells[2], cells[3]))
+    return rows
+
+
+def nvr_candidates(results):
+    out = set()
+    for p in ((results or {}).get("packages") or []):
+        if not isinstance(p, dict) or not p.get("name"):
+            continue
+        base = "%s-%s-%s" % (p["name"], p.get("version") or "", p.get("release") or "")
+        out.add(base)
+        if str(p.get("epoch") or "0") not in ("0", ""):
+            out.add("%s:%s" % (p["epoch"], base))
+    return out
+
+
+def norm_relayed_nvr(cell):
+    cell = re.sub(r"\s*\([^()]*\)\s*$", "", cell.strip())
+    for arch in (".x86_64", ".noarch", ".i686", ".aarch64", ".src"):
+        if cell.endswith(arch):
+            return cell[: -len(arch)]
+    return cell
+
+
+def check_install_rows(rows, fetch):
+    findings = []
+    checked = skipped = unreachable = 0
+    numeric = [r for r in rows if r[1].isdigit()]
+    skipped = len(rows) - len(numeric)
+    for pkg, build, chroot, nvr in numeric:
+        url = ("https://download.copr.fedorainfracloud.org/results/ackerman/nexus/"
+               "%s/%s-%s/results.json" % (chroot, build, pkg))
+        results = fetch(url)
+        if results is None:
+            unreachable += 1
+            findings.append(("results-unreachable", pkg, "build %s" % build, chroot, url))
+            continue
+        checked += 1
+        want = norm_relayed_nvr(nvr)
+        have = nvr_candidates(results)
+        if want not in have:
+            shown = ", ".join(sorted(have)[:3]) or "no packages"
+            findings.append(("citation-mismatch", pkg, "build %s" % build, chroot,
+                             "cell says %s" % want, "results.json has %s" % shown))
+    if numeric and unreachable == len(numeric):
+        raise RuntimeError("results.json unreachable for all %d build-id rows" % len(numeric))
+    return checked, skipped, findings
+
+
+def hunt_relay_rows():
+    """Install-test rows must cite the build that actually produced their NVR."""
+    path = os.path.join(ROOT, ".opencode-relay.md")
+    with open(path, encoding="utf-8") as fh:
+        rows = parse_install_rows(fh.read())
+    checked, skipped, findings = check_install_rows(rows, lambda u: get_json(u, 30, 2))
+    return ("relay-rows", "%d rows, %d build-id rows checked, %d skipped (no build id), %d finding(s)"
+            % (len(rows), checked, skipped, len(findings)),
+            "each build id verified against COPR results.json", findings)
+
+
 HUNTS = (hunt_builds, hunt_network_build, hunt_chroots, hunt_copr_config, hunt_upstream, hunt_cves,
          hunt_official, hunt_dep_floors,
          hunt_licenses, hunt_release_discipline, hunt_version_probe, hunt_sources,
          hunt_pins, hunt_readme, hunt_published_nvr, hunt_probes, hunt_probe_paths, hunt_sandbox,
          hunt_repo_artifacts,
          hunt_macros, hunt_fedora_releases, hunt_chroot_docs, hunt_slice, hunt_files_syntax,
-         hunt_updaters, hunt_base_ver, hunt_emails, hunt_report_freshness, hunt_install_coverage)
+         hunt_updaters, hunt_base_ver, hunt_emails, hunt_report_freshness, hunt_install_coverage,
+         hunt_relay_rows)
 
 
 def main():
