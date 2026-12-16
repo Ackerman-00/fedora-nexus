@@ -1,6 +1,6 @@
 Name:           otr
 Version:        0.2.8
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        The Otr programming language toolchain
 
 License:        MIT
@@ -44,6 +44,13 @@ sed -i 's|curl -sfL --retry 3|curl -sfL --retry 3 -A "Mozilla/5.0 (X11; Linux x8
 # Fedora baseline: upstream ships x86-64-v3 code
 sed -i 's/"x86_64_v3"/"baseline"/' build.otr
 sed -i 's/-march=x86-64-v3/-march=x86-64/' tools/tpde/build.sh tools/llvm/bundle.sh
+# snapshot: debian pool dropped glibc arm64
+grep -q 'glibc/libc6_2.44-3_arm64.deb' tools/libc/bundle.sh
+grep -q 'glibc/libc6-dev_2.44-3_arm64.deb' tools/libc/bundle.sh
+sed -i 's|"$debian/g/glibc/libc6_2.44-3_arm64.deb"|"https://snapshot.debian.org/archive/debian/20261005T090935Z/pool/main/g/glibc/libc6_2.44-3_arm64.deb"|' tools/libc/bundle.sh
+sed -i 's|"$debian/g/glibc/libc6-dev_2.44-3_arm64.deb"|"https://snapshot.debian.org/archive/debian/20261005T090935Z/pool/main/g/glibc/libc6-dev_2.44-3_arm64.deb"|' tools/libc/bundle.sh
+grep -q 'snapshot.debian.org/archive/debian/20261005T090935Z/pool/main/g/glibc/libc6_2.44-3_arm64.deb' tools/libc/bundle.sh
+grep -q 'snapshot.debian.org/archive/debian/20261005T090935Z/pool/main/g/glibc/libc6-dev_2.44-3_arm64.deb' tools/libc/bundle.sh
 
 %build
 sh tools/bootstrap.sh > /tmp/otr-boot-path
@@ -68,6 +75,10 @@ ln -s $(realpath --relative-to=%{buildroot}%{_bindir} %{buildroot}%{_libdir}/otr
 %{_libdir}/otr/
 
 %changelog
+* Wed Dec 16 2026 Ackerman-00 <no-reply> - 0.2.8-2
+- Fetch arm64 glibc debs from the Debian snapshot: the live pool dropped
+  2.44-3 (HTTP 404 in bundle.sh); snapshot copies hash-identical to the pins
+
 * Sun Dec 13 2026 Ackerman-00 <no-reply> - 0.2.8-1
 - Update to 0.2.8: upstream snapshots the arm64 musl-dev fetch (Debian pool
   dropped it), so the pool-repoint sed is deleted as expired; the other
