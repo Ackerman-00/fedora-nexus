@@ -1,11 +1,12 @@
 Name:           mangowm
 Version:        0.19.17
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A modern, lightweight, high-performance Wayland compositor built on dwl
 License:        GPL-3.0-or-later AND MIT AND X11 AND CC0-1.0
 Packager:       Ackerman-00 <no-reply>
 URL:            https://github.com/mangowm/mango
-Source:         %{url}/archive/%{version}.tar.gz
+Source0:        %{url}/archive/%{version}.tar.gz
+# sha256: 43a99c4c7b861e824ac2fe44deffe77548554c1c4609e6f60c990c18f5e9b61c
 
 BuildRequires:  meson
 BuildRequires:  findutils
@@ -25,9 +26,7 @@ BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(libpcre2-8)
 BuildRequires:  pkgconfig(libcjson)
 BuildRequires:  pkgconfig(pangocairo)
-BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(glesv2)
-BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(pixman-1)
 BuildRequires:  pkgconfig(libdrm)
 BuildRequires:  pkgconfig(scenefx-0.5) >= 0.5.0
@@ -97,5 +96,9 @@ esac
 %{_userunitdir}/mango-session.target
 
 %changelog
+* Thu Dec 17 2026 Ackerman-00 <no-reply> - 0.19.17-2
+- Drop unused BuildRequires pkgconfig(x11) and pkgconfig(glib-2.0) (no upstream
+  dependency() for either at 0.19.17); add Source0 sha256 pin
+
 * Thu Dec 17 2026 Ackerman-00 <no-reply> - 0.19.17-1
 - Auto-update to version 0.19.17

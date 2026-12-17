@@ -25,8 +25,19 @@ CURRENT_VERSION=$(grep -E "^Version:" "$SPEC_FILE" | awk '{print $2}')
 if [ "$CURRENT_VERSION" != "$LATEST_VERSION" ]; then
     echo "Update found: $CURRENT_VERSION -> $LATEST_VERSION"
 
+    ARCHIVE_URL="https://github.com/$GITHUB_REPO/archive/$LATEST_VERSION.tar.gz"
+    if ! SHA256=$(bash "$_update_sh_dir/../tools/fetch-sha256.sh" "$ARCHIVE_URL"); then
+        echo "Error: $ARCHIVE_URL has no readable sha256; refusing to bump."
+        exit 1
+    fi
+
     sed -i "s/^Version:.*/Version:        $LATEST_VERSION/" "$SPEC_FILE"
     sed -i "s/^Release:.*/Release:        1%{?dist}/" "$SPEC_FILE"
+    if grep -q '^# sha256:' "$SPEC_FILE"; then
+        sed -i -E "s|^# sha256:.*|# sha256: $SHA256|" "$SPEC_FILE"
+    else
+        sed -i "/^Source0:/a # sha256: $SHA256" "$SPEC_FILE"
+    fi
 
     DATE=$(LC_ALL=C date +"%a %b %d %Y")
     sed -i '/^%changelog/,$d' "$SPEC_FILE"
