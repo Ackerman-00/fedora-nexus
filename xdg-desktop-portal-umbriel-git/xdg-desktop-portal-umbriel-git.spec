@@ -4,7 +4,7 @@
 
 Name:           xdg-desktop-portal-umbriel-git
 Version:        1.1.0^%{gitdate}git%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        XDG Desktop Portal backend for Umbriel
 
 License:        MIT
@@ -24,7 +24,6 @@ BuildRequires:  stb_image_resize2-devel
 BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(cairo-ft)
 BuildRequires:  pkgconfig(egl)
-BuildRequires:  pkgconfig(epoxy)
 BuildRequires:  pkgconfig(fontconfig)
 BuildRequires:  pkgconfig(freetype2)
 BuildRequires:  pkgconfig(gbm)
@@ -32,12 +31,7 @@ BuildRequires:  pkgconfig(glesv2)
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(harfbuzz)
 BuildRequires:  pkgconfig(libdrm)
-BuildRequires:  pkgconfig(libjxl)
-BuildRequires:  pkgconfig(libjxl_threads)
 BuildRequires:  pkgconfig(libpipewire-0.3)
-BuildRequires:  pkgconfig(librsvg-2.0)
-BuildRequires:  pkgconfig(libwebp)
-BuildRequires:  pkgconfig(libwebpdemux)
 BuildRequires:  pkgconfig(nlohmann_json)
 BuildRequires:  pkgconfig(pango) >= 1.50
 BuildRequires:  pkgconfig(pangocairo)
@@ -93,5 +87,10 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %config(noreplace) %{_datadir}/xdg-desktop-portal/umbriel-portals.conf
 
 %changelog
+* Thu Dec 17 2026 Ackerman-00 <no-reply> - 1.1.0^20261214164546git32e9f22-2
+- Drop dead BuildRequires: the opt-in codec pack (libjxl, libjxl_threads,
+  libwebp, libwebpdemux, librsvg-2.0) is never enabled upstream, and epoxy
+  is a fallback reached only when egl/glesv2 are absent
+
 * Tue Dec 15 2026 Ackerman-00 <no-reply> - 1.1.0^20261214164546git32e9f22-1
 - Nightly sync with upstream main branch (Commit: 32e9f22)
