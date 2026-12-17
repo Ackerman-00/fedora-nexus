@@ -9,7 +9,7 @@
 
 Name:           heroic-games-launcher
 Version:        2.22.4
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Open source launcher for GOG, Epic, and Amazon Games (Nexus Optimized)
 
 License:        GPL-3.0-only AND MIT AND BSD-3-Clause
@@ -39,6 +39,9 @@ Requires:       libxcb
 Requires:       libXcomposite
 Requires:       libXdamage
 Requires:       libXrandr
+Requires:       libX11.so.6()(64bit)
+Requires:       libXext.so.6()(64bit)
+Requires:       libXfixes.so.3()(64bit)
 Requires:       libdrm
 Requires:       hicolor-icon-theme
 Requires:       libappindicator-gtk3
@@ -99,6 +102,10 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %attr(4755, root, root) /opt/Heroic/chrome-sandbox
 
 %changelog
+* Thu Dec 17 2026 Ackerman-00 <no-reply> - 2.22.4-6
+- Declare direct NEEDED sonames of /opt/Heroic/heroic that no Requires named:
+  libX11.so.6, libXext.so.6, libXfixes.so.3 (readelf -d proof)
+
 * Sat Nov 14 2026 Ackerman-00 <no-reply> - 2.22.4-5
 - Move the in-app updater strip into %install
 
