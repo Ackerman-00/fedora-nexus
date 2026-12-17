@@ -3,7 +3,7 @@
 
 Name:           wlroots
 Version:        0.20.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A modular Wayland compositor library
 
 %global tag     %(v='%{version}'; echo "${v//'~'/-}")
@@ -38,7 +38,7 @@ BuildRequires:  pkgconfig(pixman-1) >= 0.46.0
 BuildRequires:  pkgconfig(vulkan) >= 1.2.182
 BuildRequires:  pkgconfig(wayland-client) >= 1.24.0
 BuildRequires:  pkgconfig(wayland-protocols) >= 1.47
-BuildRequires:  pkgconfig(wayland-scanner)
+BuildRequires:  pkgconfig(wayland-scanner) >= 1.24.0
 BuildRequires:  pkgconfig(wayland-server) >= 1.24.0
 BuildRequires:  pkgconfig(xcb)
 BuildRequires:  pkgconfig(xcb-composite)
@@ -112,5 +112,8 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_libdir}/pkgconfig/wlroots-%{abi_ver}.pc
 
 %changelog
+* Thu Dec 17 2026 Ackerman-00 <no-reply> - 0.20.3-2
+- Add pkgconfig(wayland-scanner) >= 1.24.0 floor from upstream wayland_kwargs
+
 * Wed Dec 16 2026 Ackerman-00 <no-reply> - 0.20.3-1
 - Update to upstream 0.20.3; layer-shell patch re-verified against the new tree
