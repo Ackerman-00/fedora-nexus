@@ -3,7 +3,7 @@
 
 Name:           wlroots
 Version:        0.20.3
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        A modular Wayland compositor library
 
 %global tag     %(v='%{version}'; echo "${v//'~'/-}")
@@ -16,6 +16,7 @@ Source2:        https://emersion.fr/.well-known/openpgpkey/hu/dj3498u4hyyarh35rk
 Source3:        examples.meson.build
 
 Patch:          Revert-layer-shell-error-on-0-dimension-without-anch.patch
+Patch1:         libinput-switch-default.patch
 
 BuildRequires:  gcc
 BuildRequires:  glslang
@@ -112,6 +113,10 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_libdir}/pkgconfig/wlroots-%{abi_ver}.pc
 
 %changelog
+* Thu Dec 17 2026 Ackerman-00 <no-reply> - 0.20.3-3
+- Patch libinput switch handling for libinput 1.33 (rawhide): default case so
+  LIBINPUT_SWITCH_CAMERA_LENS_COVER does not fail -Werror=switch
+
 * Thu Dec 17 2026 Ackerman-00 <no-reply> - 0.20.3-2
 - Add pkgconfig(wayland-scanner) >= 1.24.0 floor from upstream wayland_kwargs
 
