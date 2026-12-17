@@ -6,7 +6,7 @@
 
 Name:           umbriel-git
 Version:        1.1.0^%{gitdate}git%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Wayland compositor with scrolling and dwindle layouts
 
 License:        MIT
@@ -20,7 +20,6 @@ BuildRequires:  git
 BuildRequires:  meson >= 1.3
 BuildRequires:  ninja-build
 BuildRequires:  systemd-rpm-macros
-BuildRequires:  pkgconfig(libsystemd) >= 243
 BuildRequires:  pkgconfig(wlroots-0.20) >= 0.20.2
 BuildRequires:  pkgconfig(wayland-scanner)
 BuildRequires:  pkgconfig(wayland-server) >= 1.24
@@ -48,7 +47,6 @@ BuildRequires:  pkgconfig(xcb-shape)
 BuildRequires:  pkgconfig(xcb-icccm)
 BuildRequires:  pkgconfig(xcb-ewmh)
 BuildRequires:  pkgconfig(xcb-randr)
-BuildRequires:  pkgconfig(xcb-render)
 BuildRequires:  pkgconfig(libudev)
 
 Requires:       xorg-x11-server-Xwayland%{?_isa}
@@ -128,5 +126,9 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_prefix}/lib/dinit.d/user/umbriel-session
 
 %changelog
+* Thu Dec 17 2026 Ackerman-00 <no-reply> - 1.1.0^20261217140753gitd58c4eb-2
+- Drop dead BuildRequires pkgconfig(libsystemd) (libsystemd is dlopen-only)
+  and pkgconfig(xcb-render) (tests are disabled)
+
 * Thu Dec 17 2026 Ackerman-00 <no-reply> - 1.1.0^20261217140753gitd58c4eb-1
 - Nightly sync with upstream main branch (Commit: d58c4eb)
