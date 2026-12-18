@@ -1,12 +1,12 @@
 Name:           otr
-Version:        0.2.9
+Version:        0.2.11
 Release:        1%{?dist}
 Summary:        The Otr programming language toolchain
 
 License:        MIT
 URL:            https://git.pika-os.com/general-packages/otr
-Source0:        https://git.pika-os.com/api/v1/repos/general-packages/otr/archive/v0.2.9.tar.gz#/otr-v0.2.9.tar.gz
-# sha256: e91b8093e7d7a915d20d07eb0a1db272aa3a6b149fa9dc62bf1087d172dd8d64
+Source0:        https://git.pika-os.com/api/v1/repos/general-packages/otr/archive/v0.2.11.tar.gz#/otr-v0.2.11.tar.gz
+# sha256: 66a7587639ea368ffe2dabfb82de054579641de1cb0a8542ded1295222c723ae
 
 # bundled toolchain libs stay private
 %global __provides_exclude_from ^%{_libdir}/%{name}/.*$
@@ -45,12 +45,8 @@ sed -i 's|curl -sfL --retry 3|curl -sfL --retry 3 -A "Mozilla/5.0 (X11; Linux x8
 sed -i 's/"x86_64_v3"/"baseline"/' build.otr
 sed -i 's/-march=x86-64-v3/-march=x86-64/' tools/tpde/build.sh tools/llvm/bundle.sh
 # snapshot: debian pool dropped glibc arm64
-grep -q 'glibc/libc6_2.44-3_arm64.deb' tools/libc/bundle.sh
-grep -q 'glibc/libc6-dev_2.44-3_arm64.deb' tools/libc/bundle.sh
-sed -i 's|"$debian/g/glibc/libc6_2.44-3_arm64.deb"|"https://snapshot.debian.org/archive/debian/20261005T090935Z/pool/main/g/glibc/libc6_2.44-3_arm64.deb"|' tools/libc/bundle.sh
-sed -i 's|"$debian/g/glibc/libc6-dev_2.44-3_arm64.deb"|"https://snapshot.debian.org/archive/debian/20261005T090935Z/pool/main/g/glibc/libc6-dev_2.44-3_arm64.deb"|' tools/libc/bundle.sh
-grep -q 'snapshot.debian.org/archive/debian/20261005T090935Z/pool/main/g/glibc/libc6_2.44-3_arm64.deb' tools/libc/bundle.sh
-grep -q 'snapshot.debian.org/archive/debian/20261005T090935Z/pool/main/g/glibc/libc6-dev_2.44-3_arm64.deb' tools/libc/bundle.sh
+grep -q 'debian_snapshot/20261004T143516Z/pool/main/g/glibc/libc6_2.44-3_arm64.deb' tools/libc/bundle.sh
+grep -q 'debian_snapshot/20261004T143516Z/pool/main/g/glibc/libc6-dev_2.44-3_arm64.deb' tools/libc/bundle.sh
 
 %build
 sh tools/bootstrap.sh > /tmp/otr-boot-path
@@ -75,5 +71,5 @@ ln -s $(realpath --relative-to=%{buildroot}%{_bindir} %{buildroot}%{_libdir}/otr
 %{_libdir}/otr/
 
 %changelog
-* Fri Dec 18 2026 Ackerman-00 <no-reply> - 0.2.9-1
-- Update to version 0.2.9
+* Fri Dec 18 2026 Ackerman-00 <no-reply> - 0.2.11-1
+- Update to version 0.2.11
