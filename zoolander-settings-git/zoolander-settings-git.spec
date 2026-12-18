@@ -4,9 +4,9 @@
 %global conf     0.13.73
 %global render   0.13.97
 %global wayland  0.13.100
-%global theme    0.13.94
-%global ui       0.13.98
-%global desktop  0.13.97
+%global theme    0.13.105
+%global ui       0.13.105
+%global desktop  0.13.105
 
 %global debug_package %{nil}
 %global _missing_build_ids_terminate_build 0
@@ -14,7 +14,7 @@
 
 Name:           zoolander-settings-git
 Version:        %{zsver}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Graphical settings app for the Zoolander compositor
 
 License:        MIT
@@ -34,11 +34,11 @@ Source4:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-render/ar
 Source5:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-wayland/archive/v%{wayland}.tar.gz#/otter-wayland-v%{wayland}.tar.gz
 # sha256: f592b75b1bf3500501a796d30e76cf5e563c6745a6c69c9efa9b6357b29d21e0
 Source6:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-theme/archive/v%{theme}.tar.gz#/otter-theme-v%{theme}.tar.gz
-# sha256: 5e7219d70c15df9f595dcd165703d36088858111d7b2e7d0cf8edad2b1a975a1
+# sha256: d760797eb68ddcfe7e69d1e4663290ce5ef48c9e3f4bbe9c2620ea8b3075a68b
 Source7:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-ui/archive/v%{ui}.tar.gz#/otter-ui-v%{ui}.tar.gz
-# sha256: b63ec815e81554645abb01470d420d37baf19bd066c5a4e976502f46ac7f2a17
+# sha256: b74af4b95521530e58504912d498abd3f09e3b7c0d8e825fa96b146e84db1b0d
 Source8:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-desktop/archive/v%{desktop}.tar.gz#/otter-desktop-v%{desktop}.tar.gz
-# sha256: fba946c238f1d2d15e3222ec882a694340551ecdf8973f24ae19ec651638d793
+# sha256: da14d921bacb39af345ef7965ab871bd08097f47db610ecaba6899af1389f107
 Source9:        LICENSE
 # sha256: f115a091c7a4554849e153c0afa5c4ecf74de59ae017645263b76c1fe74df1c7
 # otr c-deps cache
@@ -119,8 +119,8 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
-* Fri Dec 18 2026 Ackerman-00 <no-reply> - 0.13.97-1
+* Fri Dec 18 2026 Ackerman-00 <no-reply> - 0.13.97-2
 - Update the Otter sources to their newest tags (settings 0.13.97,
   geo 0.13.45, utils 0.13.97, conf 0.13.73, render 0.13.97,
-  wayland 0.13.100, theme 0.13.94, ui 0.13.98, desktop 0.13.97;
+  wayland 0.13.100, theme 0.13.105, ui 0.13.105, desktop 0.13.105;
   sha256 of every archive verified)
