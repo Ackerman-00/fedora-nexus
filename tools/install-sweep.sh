@@ -38,6 +38,12 @@ spec_nvr() {
   printf '%s %s\n' "$ever" "$erel"
 }
 
+spec_of() {
+  local dir=$1
+  [ -f "$dir/$(basename "$dir").spec" ] && { printf '%s\n' "$dir/$(basename "$dir").spec"; return; }
+  ls "$dir"/*.spec 2>/dev/null | head -1
+}
+
 selftest() {
   local rc=0 got tmp
   parse_row 'a|a-smoke|test -x /usr/bin/a';             got="$pkg|$dnf|$smoke|$tchr"
@@ -75,8 +81,16 @@ Release: 1%{?dist}
 %changelog
 EOS
   [ "$(spec_nvr "$tmp/none.spec")" = " " ] || { echo "SELFTEST_FAIL nvr none: $(spec_nvr "$tmp/none.spec")"; rc=1; }
+  mkdir -p "$tmp/materialyoucolor"
+  cat > "$tmp/materialyoucolor/python3-materialyoucolor.spec" <<'EOS'
+Name: python3-materialyoucolor
+Version: 3.1.0
+Release: 1%{?dist}
+%changelog
+EOS
+  [ "$(spec_of "$tmp/materialyoucolor")" = "$tmp/materialyoucolor/python3-materialyoucolor.spec" ] || { echo "SELFTEST_FAIL spec_of glob: $(spec_of "$tmp/materialyoucolor")"; rc=1; }
   rm -rf "$tmp"
-  [ $rc -eq 0 ] && echo "SELFTEST_OK parse_row spec_nvr"
+  [ $rc -eq 0 ] && echo "SELFTEST_OK parse_row spec_nvr spec_of"
   return $rc
 }
 
@@ -89,7 +103,7 @@ one() {
   [ -n "$tchr" ] && CH="$tchr"
   local out="$OUT/$pkg.log"
   local spec ever erel
-  spec=$(ls "$pkg/$pkg.spec" 2>/dev/null)
+  spec=$(spec_of "$pkg")
   ever=""; erel=""
   if [ -n "$spec" ]; then
     read -r ever erel <<< "$(spec_nvr "$spec")"
@@ -227,7 +241,7 @@ EOS
   printf '%s|%s|%s|%s|%s|%s\n' "$pkg" "$CH" "$nvr" "$smoke_col" "$verdict" "$why" >> "$OUT/rows.txt"
   echo "ROW $pkg $CH ${nvr:-?} $verdict $why"
 }
-export -f one parse_row spec_nvr
+export -f one parse_row spec_nvr spec_of
 export OUT CH
 
 tr '\n' '\0' < "$LIST" | xargs -0 -P "$JOBS" -I{} bash -c 'one "$@"' _ {}
