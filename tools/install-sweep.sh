@@ -19,8 +19,27 @@ parse_row() {
   esac
 }
 
+spec_nvr() {
+  local spec=$1 ever erel nvr base
+  ever=$(awk '/^Version:/{print $2; exit}' "$spec")
+  erel=$(awk '/^Release:/{print $2; exit}' "$spec" | sed 's/%.*//; s/[^0-9].*//')
+  case "$ever" in *%*|"") ever="" ;; esac
+  case "$erel" in *[!0-9]*|"") erel="" ;; esac
+  if [ -z "$ever" ] || [ -z "$erel" ]; then
+    nvr=$(awk '/^%changelog/{f=1;next} f && /^\*/{sub(/^.* - /,""); gsub(/[ \t]+$/,""); print; exit}' "$spec")
+    case "$nvr" in
+      *-*)
+        base=${nvr%-*}; erel=${nvr##*-}; ever=$base
+        case "$erel" in *[!0-9]*|"") ever=""; erel="" ;; esac
+        ;;
+    esac
+    [ -n "$ever" ] || erel=""
+  fi
+  printf '%s %s\n' "$ever" "$erel"
+}
+
 selftest() {
-  local rc=0 got
+  local rc=0 got tmp
   parse_row 'a|a-smoke|test -x /usr/bin/a';             got="$pkg|$dnf|$smoke|$tchr"
   [ "$got" = 'a|a-smoke|test -x /usr/bin/a|' ] || { echo "SELFTEST_FAIL plain: $got"; rc=1; }
   parse_row 'b|b|b --help | grep -q ^B && test -f /x';  got="$pkg|$dnf|$smoke|$tchr"
@@ -29,7 +48,35 @@ selftest() {
   [ "$got" = 'c|c|c --version | grep -q ^C|45' ] || { echo "SELFTEST_FAIL chroot: $got"; rc=1; }
   parse_row 'd|d|d --help | head';                      got="$pkg|$dnf|$smoke|$tchr"
   [ "$got" = 'd|d|d --help | head|' ] || { echo "SELFTEST_FAIL head: $got"; rc=1; }
-  [ $rc -eq 0 ] && echo "SELFTEST_OK parse_row"
+  tmp=$(mktemp -d)
+  cat > "$tmp/lit.spec" <<'EOS'
+Name: lit
+Version: 1.2.3
+Release: 4%{?dist}
+%changelog
+* Fri Dec 18 2026 Ackerman-00 <no-reply> - 1.2.3-4
+- x
+EOS
+  [ "$(spec_nvr "$tmp/lit.spec")" = "1.2.3 4" ] || { echo "SELFTEST_FAIL nvr literal: $(spec_nvr "$tmp/lit.spec")"; rc=1; }
+  cat > "$tmp/macro.spec" <<'EOS'
+Name: macro
+%global zsver 0.13.97
+Version: %{zsver}
+Release: 2%{?dist}
+%changelog
+* Fri Dec 18 2026 Ackerman-00 <no-reply> - 0.13.97-2
+- x
+EOS
+  [ "$(spec_nvr "$tmp/macro.spec")" = "0.13.97 2" ] || { echo "SELFTEST_FAIL nvr macro: $(spec_nvr "$tmp/macro.spec")"; rc=1; }
+  cat > "$tmp/none.spec" <<'EOS'
+Name: none
+Version: %{ver}
+Release: 1%{?dist}
+%changelog
+EOS
+  [ "$(spec_nvr "$tmp/none.spec")" = " " ] || { echo "SELFTEST_FAIL nvr none: $(spec_nvr "$tmp/none.spec")"; rc=1; }
+  rm -rf "$tmp"
+  [ $rc -eq 0 ] && echo "SELFTEST_OK parse_row spec_nvr"
   return $rc
 }
 
@@ -45,10 +92,7 @@ one() {
   spec=$(ls "$pkg/$pkg.spec" 2>/dev/null)
   ever=""; erel=""
   if [ -n "$spec" ]; then
-    ever=$(awk '/^Version:/{print $2; exit}' "$spec")
-    erel=$(awk '/^Release:/{print $2; exit}' "$spec" | sed 's/%.*//; s/[^0-9].*//')
-    case "$ever" in *%*|"") ever="" ;; esac
-    case "$erel" in *[!0-9]*|"") erel="" ;; esac
+    read -r ever erel <<< "$(spec_nvr "$spec")"
   fi
   docker run --rm -i -e PKG="$pkg" -e DNFN="$dnf" -e SMOKE="$smoke" -e EVER="$ever" -e EREL="$erel" \
     "registry.fedoraproject.org/fedora:$CH" bash -s >"$out" 2>&1 <<'EOS'
@@ -161,12 +205,10 @@ EOS
   if [ "$iex" != "0" ] && grep -q '^SHADOWED_PIN_FAILED' "$out"; then
     lag=$(grep -m1 '^PIN_NOT_IN_REPO=' "$out" | cut -d= -f2)
     inst=$(grep -m1 '^SHADOWED_PIN_FAILED' "$out" | sed 's/.*installed=//; s/ spec=.*//')
-    if [ -n "$lag" ] && [ "${inst%-*}" = "$ever" ]; then
-      iex=0
-      why="pin-lag installed=$inst spec=$lag (COPR has not published this NVR yet)"
-    elif [ -n "$lag" ] && [ "${inst%-*}" != "$ever" ]; then
-      iex=0
-      why="published NVR $inst installs clean; spec $ever-$erel not in repo yet (build pending)"
+    if [ -n "$lag" ]; then
+      why="$why spec NVR $lag not in repo yet (build pending); installed=$inst"
+    else
+      why="$why SHADOWED_PIN_FAILED installed=$inst spec=$ever-$erel"
     fi
   fi
   [ "$iex" = "0" ] || { verdict=FAIL; why="$why install rc=$iex"; }
@@ -185,7 +227,7 @@ EOS
   printf '%s|%s|%s|%s|%s|%s\n' "$pkg" "$CH" "$nvr" "$smoke_col" "$verdict" "$why" >> "$OUT/rows.txt"
   echo "ROW $pkg $CH ${nvr:-?} $verdict $why"
 }
-export -f one parse_row
+export -f one parse_row spec_nvr
 export OUT CH
 
 tr '\n' '\0' < "$LIST" | xargs -0 -P "$JOBS" -I{} bash -c 'one "$@"' _ {}
