@@ -1,12 +1,12 @@
 Name:           otr
-Version:        0.2.8
-Release:        2%{?dist}
+Version:        0.2.9
+Release:        1%{?dist}
 Summary:        The Otr programming language toolchain
 
 License:        MIT
 URL:            https://git.pika-os.com/general-packages/otr
-Source0:        https://git.pika-os.com/api/v1/repos/general-packages/otr/archive/v%{version}.tar.gz#/otr-v%{version}.tar.gz
-# sha256: c6ab24d4863885ce1744fb732a9cc2cc2aa46205db8cba0cee7e8d282e2ee731
+Source0:        https://git.pika-os.com/api/v1/repos/general-packages/otr/archive/v0.2.9.tar.gz#/otr-v0.2.9.tar.gz
+# sha256: e91b8093e7d7a915d20d07eb0a1db272aa3a6b149fa9dc62bf1087d172dd8d64
 
 # bundled toolchain libs stay private
 %global __provides_exclude_from ^%{_libdir}/%{name}/.*$
@@ -75,11 +75,5 @@ ln -s $(realpath --relative-to=%{buildroot}%{_bindir} %{buildroot}%{_libdir}/otr
 %{_libdir}/otr/
 
 %changelog
-* Wed Dec 16 2026 Ackerman-00 <no-reply> - 0.2.8-2
-- Fetch arm64 glibc debs from the Debian snapshot: the live pool dropped
-  2.44-3 (HTTP 404 in bundle.sh); snapshot copies hash-identical to the pins
-
-* Sun Dec 13 2026 Ackerman-00 <no-reply> - 0.2.8-1
-- Update to 0.2.8: upstream snapshots the arm64 musl-dev fetch (Debian pool
-  dropped it), so the pool-repoint sed is deleted as expired; the other
-  %prep seds still match at this pin
+* Fri Dec 18 2026 Ackerman-00 <no-reply> - 0.2.9-1
+- Update to version 0.2.9
