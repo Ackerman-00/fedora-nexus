@@ -15,7 +15,7 @@ ZL_SHORT=${ZL_COMMIT:0:7}
 ZL_DATE=$(date -u -d "$ZL_DATE_RAW" +%Y%m%d%H%M%S)
 
 ZOOLAND_COMMIT=$(curl -sL "$API_ZLR/commits/main" | jq -r '.sha')
-ZOOLAND_TAG=$(curl -sL "$API_ZLR/tags" | jq -r '.[0].name')
+ZOOLAND_TAG=$(curl -sL "$API_ZLR/tags" | jq -r '.[].name' | sort -V | tail -1)
 if [ -z "$ZOOLAND_TAG" ] || [ "$ZOOLAND_TAG" == "null" ]; then
     ZOOLAND_TAG="v0.1.49"
 fi
