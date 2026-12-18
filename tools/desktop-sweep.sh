@@ -8,16 +8,20 @@ PKGS=${1:?usage: desktop-sweep.sh "<pkg> <pkg> ..." [chroot]}
 CH=${2:-45}
 docker run --rm -i -e PKGS="$PKGS" "registry.fedoraproject.org/fedora:$CH" bash -s <<'EOS'
 set -u
+rc=0
 dnf -y -q --setopt=gpgcheck=0 install dnf-plugins-core >/dev/null 2>&1
 dnf -y -q --setopt=gpgcheck=0 copr enable ackerman/nexus >/dev/null 2>&1
 for p in $PKGS; do
-  dnf -y -q --setopt=gpgcheck=0 install "$p" >/tmp/i.log 2>&1 || echo "INSTALL_FAIL $p"
+  if ! dnf -y -q --setopt=gpgcheck=0 install "$p" >/tmp/i.log 2>&1; then
+    echo "INSTALL_FAIL $p"
+    rc=1
+  fi
 done
 # icon names the loader can see, symlinks included (a bundled icon is often a symlink)
 : > /tmp/icons
 find /usr/share/icons -type f -o -type l 2>/dev/null | sed -n 's#.*/\([^/]*\)\.\(png\|svg\|xpm\)$#\1#p' >> /tmp/icons
 sort -u /tmp/icons -o /tmp/icons
-rc=0; menu=0; bundle=0; session=0
+menu=0; bundle=0; session=0
 for p in $PKGS; do
   rpm -q "$p" >/dev/null 2>&1 || continue
   for f in $(rpm -ql "$p" 2>/dev/null | grep '\.desktop$'); do
@@ -63,4 +67,5 @@ for p in $PKGS; do
 done
 echo "MENU_ENTRIES=$menu SESSION_ENTRIES=$session BUNDLE_FILES=$bundle ICON_NAMES=$(grep -c . /tmp/icons)"
 echo "AUDIT_EXIT=$rc"
+exit $rc
 EOS
