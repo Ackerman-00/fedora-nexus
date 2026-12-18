@@ -3,7 +3,7 @@
 
 Name:           wlroots
 Version:        0.20.3
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        A modular Wayland compositor library
 
 %global tag     %(v='%{version}'; echo "${v//'~'/-}")
@@ -41,6 +41,7 @@ BuildRequires:  pkgconfig(wayland-client) >= 1.24.0
 BuildRequires:  pkgconfig(wayland-protocols) >= 1.47
 BuildRequires:  pkgconfig(wayland-scanner) >= 1.24.0
 BuildRequires:  pkgconfig(wayland-server) >= 1.24.0
+BuildRequires:  pkgconfig(x11-xcb)
 BuildRequires:  pkgconfig(xcb)
 BuildRequires:  pkgconfig(xcb-composite)
 BuildRequires:  pkgconfig(xcb-dri3)
@@ -113,6 +114,9 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_libdir}/pkgconfig/wlroots-%{abi_ver}.pc
 
 %changelog
+* Fri Dec 18 2026 Ackerman-00 <no-reply> - 0.20.3-4
+- Declare pkgconfig(x11-xcb) BuildRequires explicitly (official spec parity)
+
 * Thu Dec 17 2026 Ackerman-00 <no-reply> - 0.20.3-3
 - Patch libinput switch handling for libinput 1.33 (rawhide): default case so
   LIBINPUT_SWITCH_CAMERA_LENS_COVER does not fail -Werror=switch
