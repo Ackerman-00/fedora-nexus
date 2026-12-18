@@ -1,6 +1,6 @@
 # Teardown Sweep Report
 
-Sweep date: **2026-12-18** | commit: `620a779a` | repo type: **fedora** | packages: **76**.
+Sweep date: **2026-12-18** | commit: `cc7a1cd3` | repo type: **fedora** | packages: **76**.
 Exit code is the verdict; this report is the receipt.
 
 | Package | Distfile | Pinned | Internal | Status | Note |
@@ -42,7 +42,7 @@ Exit code is the verdict; this report is the receipt.
 | helium-browser | LICENSE | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | helium-browser | LICENSE.ungoogled_chromium | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | hellwal | hellwal-1.0.9.tar.gz | 1.0.9 | $(shell | **SOURCE-OK** | tar Makefile=$(shell (hellwal-1.0.9/Makefile) \| hash no-checksum-pinned \| weak internal evidence $(shell (not authoritative) |
-| hermes-agent-desktop | live NousResearch/hermes-agent | a6d60eda2aa6 | 4c9722838bb9 | **OK** | live NousResearch/hermes-agent pin a6d60eda2aa6 is the newest stable tag v0.23.6 selected by update.sh; upstream HEAD 4c9722838bb9 is development |
+| hermes-agent-desktop | live NousResearch/hermes-agent | a6d60eda2aa6 | 81929467f92e | **OK** | live NousResearch/hermes-agent pin a6d60eda2aa6 is the newest stable tag v0.23.6 selected by update.sh; upstream HEAD 81929467f92e is development |
 | heroic-games-launcher | Heroic-2.22.4-linux-x86_64.rpm | 2.22.4 | 2.22.4 | **OK** | rpm header heroic=2.22.4-1 (tags NAME/VERSION/RELEASE) \| pinned 2.22.4 \| internal 2.22.4 |
 | heroic-games-launcher | COPYING | 2.22.4 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | ladybird-unstable | f9ab91ecfb63df50b3676d08b6067dec94ee7d21.tar.gz | 0.0.0 | 0.1.0 | **SOURCE-OK** | tar Cargo.toml=0.1.0 (ladybird-f9ab91ecfb63df50b3676d08b6067dec94ee7d21/AK/Rust/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 0.1.0 (not authoritative) |
@@ -60,7 +60,7 @@ Exit code is the verdict; this report is the receipt.
 | logseq | Logseq-linux-x86_64-2.0.4.zip | 2.0.4 | 2.0.4 | **OK** | zip asar=2.0.4 (resources/app.asar) \| pinned 2.0.4 \| internal 2.0.4 |
 | logseq | logseq.png | 2.0.4 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | logseq | LICENSE.md | 2.0.4 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| luciole-git | live noctalia-dev/luciole | bc3dab1cc857 | bc3dab1cc857 | **OK** | live noctalia-dev/luciole pin bc3dab1cc857 is 0h past the pin and inside the 6h update.sh cadence; upstream HEAD is bc3dab1cc857 |
+| luciole-git | live noctalia-dev/luciole | bc3dab1cc857 | 9c8aa0ae7a76 | **OK** | live noctalia-dev/luciole pin bc3dab1cc857 is 2h past the pin and inside the 6h update.sh cadence; upstream HEAD is 9c8aa0ae7a76 |
 | mangowm | 0.19.17.tar.gz | 0.19.17 | 0.19.17 | **SOURCE-OK** | tar meson.build=0.19.17 (mango-0.19.17/meson.build) \| hash hash-OK \| weak internal evidence 0.19.17 (not authoritative) |
 | material-symbols-fonts | live google/material-design-icons | 10ecc1479061 | 10ecc1479061 | **OK** | live google/material-design-icons pin 10ecc1479061 vs upstream 10ecc1479061 |
 | python3-materialyoucolor | materialyoucolor-3.1.0.tar.gz | 3.1.0 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash no-checksum-pinned \| source tarball (version = PV by construction) |
@@ -82,7 +82,7 @@ Exit code is the verdict; this report is the receipt.
 | openclaw-desktop | openclaw-desktop-rpmlintrc | 2026.12.15 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | openclaw-desktop | LICENSE | 2026.12.15 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | opencode-desktop | opencode-desktop-linux-amd64.deb | 2.6.4 | 2.6.4 | **OK** | deb pkg=opencode (control control.tar.xz) \| pinned 2.6.4 \| internal 2.6.4 |
-| otr | otr-v0.2.9.tar.gz | 0.2.9 | 0.2.9-101pika1 | **SOURCE-OK** | tar changelog=0.2.9-101pika1 (otr/debian/changelog) \| hash hash-OK \| weak internal evidence 0.2.9-101pika1 (not authoritative) |
+| otr | otr-v0.2.11.tar.gz | 0.2.11 | 0.2.11-101pika1 | **SOURCE-OK** | tar changelog=0.2.11-101pika1 (otr/debian/changelog) \| hash hash-OK \| weak internal evidence 0.2.11-101pika1 (not authoritative) |
 | protonplus | ProtonPlus-v0.6.10.tar.gz | 0.6.10 | >= 1.0.0 | **SOURCE-OK** | tar meson.build=>= 1.0.0 (ProtonPlus-0.6.10/meson.build) \| hash no-checksum-pinned \| weak internal evidence >= 1.0.0 (not authoritative) |
 | python-mprisify | mprisify-v1.0.1.tar.gz | 1.0.1 | 1.0.1 | **SOURCE-OK** | tar changelog=1.0.1 (mprisify-v1.0.1/CHANGELOG.md) \| hash no-checksum-pinned \| weak internal evidence 1.0.1 (not authoritative) |
 | python-mprisify | LICENSE | 1.0.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
@@ -108,7 +108,7 @@ rustypipe-botguard-api 1 \| pinned 0.1.2 \| internal 0.1.2 |
 | stoat-desktop | stoat.png | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | chat.stoat.StoatDesktop.metainfo.xml | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | LICENSE | 1.7.0 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| umbriel-git | live noctalia-dev/umbriel | 8ff30cd80a53 | 81ba310ec838 | **OK** | live noctalia-dev/umbriel pin 8ff30cd80a53 is 0h past the pin and inside the 6h update.sh cadence; upstream HEAD is 81ba310ec838 |
+| umbriel-git | live noctalia-dev/umbriel | 8ff30cd80a53 | 0a69746717ed | **OK** | live noctalia-dev/umbriel pin 8ff30cd80a53 is 3h past the pin and inside the 6h update.sh cadence; upstream HEAD is 0a69746717ed |
 | vesktop | vesktop-1.7.2.x86_64.rpm | 1.7.2 | 1.7.2 | **OK** | rpm header vesktop=1.7.2-1 (tags NAME/VERSION/RELEASE) \| pinned 1.7.2 \| internal 1.7.2 |
 | vesktop | LICENSE | 1.7.2 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | vesktop | dev.vencord.Vesktop.metainfo.xml | 1.7.2 |  | **OK** | hash hash-OK \| license/doc/aux asset, not an artifact |
@@ -128,8 +128,8 @@ rustypipe-botguard-api 1 \| pinned 0.1.2 \| internal 0.1.2 |
 | zen-browser | zen-browser | 1.27b |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | zen-browser | LICENSE | 1.27b |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | zig0.17 | zig-x86_64-linux-0.17.1.tar.xz | 0.17.1 | 0.0.0 | **SOURCE-OK** | tar build.zig.zon=0.0.0 (zig-x86_64-linux-0.17.1/lib/init/build.zig.zon) \| hash no-checksum-pinned \| weak internal evidence 0.0.0 (not authoritative) |
-| zoolander-git | zoolander-3825649c054606bde5b33c3a49e2e31b9227ca45.tar.gz | 0.1.69+git20261218124028.3825649 | 0.1.69-101pika1 | **SOURCE-OK** | tar changelog=0.1.69-101pika1 (zoolander/debian/changelog) \| hash hash-OK \| weak internal evidence 0.1.69-101pika1 (not authoritative) |
-| zoolander-git | zooland-10a0ab381ec39fa2fb45fbf9db43f2f34cc7eabe.tar.gz | 0.1.69+git20261218124028.3825649 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
+| zoolander-git | zoolander-f0c36303335028dc6c9ba915f877e96d818de206.tar.gz | 0.1.72+git20261218170411.f0c3630 | 0.1.72-101pika2 | **SOURCE-OK** | tar changelog=0.1.72-101pika2 (zoolander/debian/changelog) \| hash hash-OK \| weak internal evidence 0.1.72-101pika2 (not authoritative) |
+| zoolander-git | zooland-10a0ab381ec39fa2fb45fbf9db43f2f34cc7eabe.tar.gz | 0.1.72+git20261218170411.f0c3630 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
 | zoolander-settings-git | zoolander-settings-v0.13.97.tar.gz | 0.13.97 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
 | zoolander-settings-git | otter-geo-v0.13.45.tar.gz | 0.13.97 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
 | zoolander-settings-git | otter-utils-v0.13.97.tar.gz | 0.13.97 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
@@ -177,7 +177,7 @@ rustypipe-botguard-api 1 \| pinned 0.1.2 \| internal 0.1.2 |
 | opencad-studio | upstream github.com/HakanSeven12/OpenCADStudio | 2026.51 | v2026.51 | **OK** | at upstream latest v2026.51 [releases/latest] |
 | openchamber | upstream github.com/openchamber/openchamber | 2.10.2 | v2.10.2 | **OK** | at upstream latest v2.10.2 [releases/latest] |
 | openclaw-desktop | upstream github.com/openclaw/openclaw | 2026.12.15 | v2026.12.15 | **OK** | at upstream latest v2026.12.15 [releases/latest] |
-| otr | upstream git.pika-os.com/general-packages/otr | 0.2.9 | v0.2.9 | **OK** | at upstream latest v0.2.9 [forge-tags] |
+| otr | upstream git.pika-os.com/general-packages/otr | 0.2.11 | v0.2.11 | **OK** | at upstream latest v0.2.11 [forge-tags] |
 | protonplus | upstream github.com/vysp3r/ProtonPlus | 0.6.10 | v0.6.10 | **OK** | at upstream latest v0.6.10 [releases/latest] |
 | python-mprisify | upstream gitlab.com/zehkira/mprisify | 1.0.1 | v1.0.1 | **OK** | at upstream latest v1.0.1 [forge-tags] |
 | rustypipe-botguard | upstream codeberg.org/ThetaDev/rustypipe-botguard | 0.1.2 | v0.1.2 | **OK** | at upstream latest v0.1.2 [forge-tags] |
@@ -192,7 +192,7 @@ rustypipe-botguard-api 1 \| pinned 0.1.2 \| internal 0.1.2 |
 | wlroots | upstream gitlab.freedesktop.org/wlroots/wlroots | 0.20.3 | 0.20.3 | **OK** | at upstream latest 0.20.3 [forge-tags] |
 | xcur2png | upstream github.com/eworm-de/xcur2png | 0.7.1 | 0.7.1 | **OK** | at upstream latest 0.7.1 [releases/latest] |
 | zen-browser | upstream github.com/zen-browser/desktop | 1.27b | 1.27b | **OK** | at upstream latest 1.27b [releases/latest] |
-| zoolander-git | upstream git.pika-os.com/otter-shell/zoolander | 0.1.69+git20261218124028.3825649 | v0.1.69 | **OK** | at upstream latest v0.1.69 [forge-tags] |
+| zoolander-git | upstream git.pika-os.com/otter-shell/zoolander | 0.1.72+git20261218170411.f0c3630 | v0.1.72 | **OK** | at upstream latest v0.1.72 [forge-tags] |
 | zoolander-settings-git | upstream git.pika-os.com/otter-shell/zoolander-settings | 0.13.97 | v0.13.97 | **OK** | at upstream latest v0.13.97 [forge-tags] |
 | cline-desktop | aur | 0.0.52 | 0.0.43 | **OK** | pinned 0.0.52 >= repology 0.0.43 (aur); tracker behind |
 | python3-materialyoucolor | pypi:materialyoucolor | 3.1.0 | 3.1.0 | **OK** | upstream 3.1.0 == pinned 3.1.0 [freshness via pypi:materialyoucolor; repology has no entry] |
