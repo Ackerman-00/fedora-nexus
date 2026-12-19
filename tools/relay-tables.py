@@ -176,8 +176,9 @@ def emit(pkgs, upstream, tokens, today, changed, install=None):
     else:
         out.append("| package | chroot | COPR build | installed NVR | verdict |")
         out.append("| --- | --- | --- | --- | --- |")
+    test_chroots = {pkg: f[1] for pkg, f in (install or {}).items()}
     for pkg in sorted(tokens):
-        if not PASS_RE.search(tokens[pkg]):
+        if pkg in test_chroots or not PASS_RE.search(tokens[pkg]):
             continue
         chroot = re.search(r"chroot:(\d+)", tokens[pkg])
         ver, rel = spec_version(pkg)
@@ -248,6 +249,9 @@ def selftest():
     install = {"alpha": ["alpha", "44", "alpha-1.0-2.fc44.x86_64", "alpha --version", "PASS", ""]}
     text3 = emit(pkgs, upstream, tokens, today, changed=[], install=install)
     check("install row carries the installed NVR", "alpha-1.0-2.fc44.x86_64" in text3)
+    inst_section = text3.split("Install-test table")[1].split("Upstream freshness evidence")[0]
+    check("install row is not emitted twice from the token",
+          len(re.findall(r"^\| alpha \|", inst_section, re.M)) == 1)
 
     for name in failures:
         print(f"SELFTEST FAIL: {name}")
