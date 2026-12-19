@@ -1,6 +1,6 @@
 # Teardown Sweep Report
 
-Sweep date: **2026-12-18** | commit: `4f9370bd` | repo type: **fedora** | packages: **76**.
+Sweep date: **2026-12-19** | commit: `e5d95ac3` | repo type: **fedora** | packages: **76**.
 Exit code is the verdict; this report is the receipt.
 
 | Package | Distfile | Pinned | Internal | Status | Note |
@@ -42,10 +42,10 @@ Exit code is the verdict; this report is the receipt.
 | helium-browser | LICENSE | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | helium-browser | LICENSE.ungoogled_chromium | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | hellwal | hellwal-1.0.9.tar.gz | 1.0.9 | $(shell | **SOURCE-OK** | tar Makefile=$(shell (hellwal-1.0.9/Makefile) \| hash no-checksum-pinned \| weak internal evidence $(shell (not authoritative) |
-| hermes-agent-desktop | live NousResearch/hermes-agent | a6d60eda2aa6 | 4acf6bdc9de9 | **OK** | live NousResearch/hermes-agent pin a6d60eda2aa6 is the newest stable tag v0.23.6 selected by update.sh; upstream HEAD 4acf6bdc9de9 is development |
+| hermes-agent-desktop | live NousResearch/hermes-agent | a6d60eda2aa6 | f2f8fe9e4094 | **OK** | live NousResearch/hermes-agent pin a6d60eda2aa6 is the newest stable tag v0.23.6 selected by update.sh; upstream HEAD f2f8fe9e4094 is development |
 | heroic-games-launcher | Heroic-2.22.4-linux-x86_64.rpm | 2.22.4 | 2.22.4 | **OK** | rpm header heroic=2.22.4-1 (tags NAME/VERSION/RELEASE) \| pinned 2.22.4 \| internal 2.22.4 |
 | heroic-games-launcher | COPYING | 2.22.4 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| ladybird-unstable | f9ab91ecfb63df50b3676d08b6067dec94ee7d21.tar.gz | 0.0.0 | 0.1.0 | **SOURCE-OK** | tar Cargo.toml=0.1.0 (ladybird-f9ab91ecfb63df50b3676d08b6067dec94ee7d21/AK/Rust/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 0.1.0 (not authoritative) |
+| ladybird-unstable | 08ea70897d6a34505614cd706278a633058d6dd7.tar.gz | 0.0.0 | 0.1.0 | **SOURCE-OK** | tar Cargo.toml=0.1.0 (ladybird-08ea70897d6a34505614cd706278a633058d6dd7/AK/Rust/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 0.1.0 (not authoritative) |
 | ladybird-unstable | harfbuzz-overlay-portfile.cmake | 0.0.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | ladybird-unstable | harfbuzz-overlay-vcpkg.json | 0.0.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | ladybird-unstable | harfbuzz-overlay-fix-win32-build.patch | 0.0.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
@@ -60,8 +60,8 @@ Exit code is the verdict; this report is the receipt.
 | logseq | Logseq-linux-x86_64-2.0.4.zip | 2.0.4 | 2.0.4 | **OK** | zip asar=2.0.4 (resources/app.asar) \| pinned 2.0.4 \| internal 2.0.4 |
 | logseq | logseq.png | 2.0.4 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | logseq | LICENSE.md | 2.0.4 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| luciole-git | live noctalia-dev/luciole | bc3dab1cc857 | 9c8aa0ae7a76 | **OK** | live noctalia-dev/luciole pin bc3dab1cc857 is 2h past the pin and inside the 6h update.sh cadence; upstream HEAD is 9c8aa0ae7a76 |
-| mangowm | 0.19.17.tar.gz | 0.19.17 | 0.19.17 | **SOURCE-OK** | tar meson.build=0.19.17 (mango-0.19.17/meson.build) \| hash hash-OK \| weak internal evidence 0.19.17 (not authoritative) |
+| luciole-git | live noctalia-dev/luciole | 9c8aa0ae7a76 | 9c8aa0ae7a76 | **OK** | live noctalia-dev/luciole pin 9c8aa0ae7a76 is 0h past the pin and inside the 6h update.sh cadence; upstream HEAD is 9c8aa0ae7a76 |
+| mangowm | 0.19.18.tar.gz | 0.19.18 | 0.19.18 | **SOURCE-OK** | tar meson.build=0.19.18 (mango-0.19.18/meson.build) \| hash hash-OK \| weak internal evidence 0.19.18 (not authoritative) |
 | material-symbols-fonts | live google/material-design-icons | 10ecc1479061 | 10ecc1479061 | **OK** | live google/material-design-icons pin 10ecc1479061 vs upstream 10ecc1479061 |
 | python3-materialyoucolor | materialyoucolor-3.1.0.tar.gz | 3.1.0 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash no-checksum-pinned \| source tarball (version = PV by construction) |
 | matugen | matugen-4.2.0.crate | 4.2.0 |  | **SOURCE-OK** | crate (cargo package tarball), source by construction \| hash no-checksum-pinned \| source tarball (version = PV by construction) |
@@ -72,12 +72,12 @@ Exit code is the verdict; this report is the receipt.
 | noctalia-greeter | live noctalia-dev/noctalia-greeter | 6d716f5026b3 | 6d716f5026b3 | **OK** | live noctalia-dev/noctalia-greeter pin 6d716f5026b3 vs upstream 6d716f5026b3 |
 | nwg-look | v1.2.1.tar.gz | 1.2.1 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash no-checksum-pinned \| source tarball (version = PV by construction) |
 | obsidian | obsidian_1.15.1_amd64.deb | 1.15.1 | 1.15.1 | **OK** | deb pkg=obsidian (control control.tar.xz) \| pinned 1.15.1 \| internal 1.15.1 |
-| omnirush-desktop | omnirush-linux-amd64-4.2.6.deb | 4.2.6 | 4.2.6 | **OK** | deb pkg=omnirush.ai (control control.tar.xz) \| pinned 4.2.6 \| internal 4.2.6 |
-| omnirush-desktop | omnirush-desktop-rpmlintrc | 4.2.6 |  | **OK** | bundled aux/doc asset in repo, no download needed |
+| omnirush-desktop | omnirush-linux-amd64-4.2.7.deb | 4.2.7 | 4.2.7 | **OK** | deb pkg=omnirush.ai (control control.tar.xz) \| pinned 4.2.7 \| internal 4.2.7 |
+| omnirush-desktop | omnirush-desktop-rpmlintrc | 4.2.7 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | opencad-studio | OpenCADStudio-v2026.51-linux-x86_64.AppImage | 2026.51 | 2026.51 | **OK** | AppImage strings 2026.51 (AppRun) \| pinned 2026.51 \| internal 2026.51 |
 | opencad-studio | LICENSE | 2026.51 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| openchamber | OpenChamber-2.10.2-linux-x86_64.rpm | 2.10.2 | 2.10.2 | **OK** | rpm header OpenChamber=2.10.2-1 (tags NAME/VERSION/RELEASE) \| pinned 2.10.2 \| internal 2.10.2 |
-| openchamber | LICENSE | 2.10.2 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
+| openchamber | OpenChamber-2.11.0-linux-x86_64.rpm | 2.11.0 | 2.11.0 | **OK** | rpm header OpenChamber=2.11.0-1 (tags NAME/VERSION/RELEASE) \| pinned 2.11.0 \| internal 2.11.0 |
+| openchamber | LICENSE | 2.11.0 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | openclaw-desktop | OpenClaw-2026.12.15-amd64.deb | 2026.12.15 | 2026.12.15 | **OK** | deb pkg=open-claw (control control.tar.gz) \| pinned 2026.12.15 \| internal 2026.12.15 |
 | openclaw-desktop | openclaw-desktop-rpmlintrc | 2026.12.15 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | openclaw-desktop | LICENSE | 2026.12.15 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
@@ -98,8 +98,8 @@ Exit code is the verdict; this report is the receipt.
 rustypipe-botguard-api 1 \| pinned 0.1.2 \| internal 0.1.2 |
 | rustypipe-botguard | LICENSE | 0.1.2 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | scenefx | 0.5.tar.gz | 0.5 | >=1.3 | **SOURCE-OK** | tar meson.build=>=1.3 (scenefx-0.5/meson.build) \| hash no-checksum-pinned \| weak internal evidence >=1.3 (not authoritative) |
-| sonora | sonora-v0.54.0-x86_64-unknown-linux-gnu | 0.54.0 | 0.54.0 | **OK** | elf strings \| pinned 0.54.0 \| internal 0.54.0 |
-| sonora | v0.54.0.tar.gz | 0.54.0 | @PKGVER@ | **SOURCE-OK** | tar PKGBUILD=@PKGVER@ (sonora-0.54.0/packaging/aur/sonora-bin/PKGBUILD) \| hash hash-OK \| weak internal evidence @PKGVER@ (not authoritative) |
+| sonora | sonora-v0.55.0-x86_64-unknown-linux-gnu | 0.55.0 | 0.55.0 | **OK** | elf strings \| pinned 0.55.0 \| internal 0.55.0 |
+| sonora | v0.55.0.tar.gz | 0.55.0 | @PKGVER@ | **SOURCE-OK** | tar PKGBUILD=@PKGVER@ (sonora-0.55.0/packaging/aur/sonora-bin/PKGBUILD) \| hash hash-OK \| weak internal evidence @PKGVER@ (not authoritative) |
 | splayer-next | splayer-next-1.2.1-x86_64.rpm | 1.2.1 | 1.2.1 | **OK** | rpm header splayer-next=1.2.1-1 (tags NAME/VERSION/RELEASE) \| pinned 1.2.1 \| internal 1.2.1 |
 | splayer-next | LICENSE | 1.2.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | starship | v1.28.0.tar.gz | 1.28.0 | 1.28.0 | **SOURCE-OK** | tar Cargo.toml=1.28.0 (starship-1.28.0/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 1.28.0 (not authoritative) |
@@ -108,7 +108,7 @@ rustypipe-botguard-api 1 \| pinned 0.1.2 \| internal 0.1.2 |
 | stoat-desktop | stoat.png | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | chat.stoat.StoatDesktop.metainfo.xml | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | LICENSE | 1.7.0 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| umbriel-git | live noctalia-dev/umbriel | 8ff30cd80a53 | 0a69746717ed | **OK** | live noctalia-dev/umbriel pin 8ff30cd80a53 is 3h past the pin and inside the 6h update.sh cadence; upstream HEAD is 0a69746717ed |
+| umbriel-git | live noctalia-dev/umbriel | 0a69746717ed | 34c6ef0820ad | **STALE** | live noctalia-dev/umbriel pin 0a69746717ed vs upstream 34c6ef0820ad |
 | vesktop | vesktop-1.7.2.x86_64.rpm | 1.7.2 | 1.7.2 | **OK** | rpm header vesktop=1.7.2-1 (tags NAME/VERSION/RELEASE) \| pinned 1.7.2 \| internal 1.7.2 |
 | vesktop | LICENSE | 1.7.2 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | vesktop | dev.vencord.Vesktop.metainfo.xml | 1.7.2 |  | **OK** | hash hash-OK \| license/doc/aux asset, not an artifact |
@@ -130,23 +130,23 @@ rustypipe-botguard-api 1 \| pinned 0.1.2 \| internal 0.1.2 |
 | zig0.17 | zig-x86_64-linux-0.17.1.tar.xz | 0.17.1 | 0.0.0 | **SOURCE-OK** | tar build.zig.zon=0.0.0 (zig-x86_64-linux-0.17.1/lib/init/build.zig.zon) \| hash no-checksum-pinned \| weak internal evidence 0.0.0 (not authoritative) |
 | zoolander-git | zoolander-f0c36303335028dc6c9ba915f877e96d818de206.tar.gz | 0.1.72+git20261218170411.f0c3630 | 0.1.72-101pika2 | **SOURCE-OK** | tar changelog=0.1.72-101pika2 (zoolander/debian/changelog) \| hash hash-OK \| weak internal evidence 0.1.72-101pika2 (not authoritative) |
 | zoolander-git | zooland-10a0ab381ec39fa2fb45fbf9db43f2f34cc7eabe.tar.gz | 0.1.72+git20261218170411.f0c3630 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
-| zoolander-settings-git | zoolander-settings-v0.13.97.tar.gz | 0.13.97 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
-| zoolander-settings-git | otter-geo-v0.13.45.tar.gz | 0.13.97 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
-| zoolander-settings-git | otter-utils-v0.13.97.tar.gz | 0.13.97 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
-| zoolander-settings-git | otter-conf-v0.13.73.tar.gz | 0.13.97 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
-| zoolander-settings-git | otter-render-v0.13.97.tar.gz | 0.13.97 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
-| zoolander-settings-git | otter-wayland-v0.13.100.tar.gz | 0.13.97 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
-| zoolander-settings-git | otter-theme-v0.13.105.tar.gz | 0.13.97 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
-| zoolander-settings-git | otter-ui-v0.13.105.tar.gz | 0.13.97 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
-| zoolander-settings-git | otter-desktop-v0.13.105.tar.gz | 0.13.97 | >= 0.54 | **SOURCE-OK** | tar meson.build=>= 0.54 (otter-desktop/vendor/basu/meson.build) \| hash hash-OK \| weak internal evidence >= 0.54 (not authoritative) |
-| zoolander-settings-git | LICENSE | 0.13.97 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| zoolander-settings-git | freetype-2.14.3.tar.xz | 0.13.97 | 2.14.3] | **SOURCE-OK** | tar configure.ac=2.14.3] (freetype-2.14.3/builds/unix/configure.ac) \| hash hash-OK \| weak internal evidence 2.14.3] (not authoritative) |
-| zoolander-settings-git | harfbuzz-14.1.0.tar.gz | 0.13.97 | 0.1.0 | **SOURCE-OK** | tar Cargo.toml=0.1.0 (harfbuzz-14.1.0/src/wasm/rust/harfbuzz-wasm/Cargo.toml) \| hash hash-OK \| weak internal evidence 0.1.0 (not authoritative) |
-| zoolander-settings-git | libpng-1.6.57.tar.gz | 0.13.97 | '@PNGLIB_VERSION@'\ | **SOURCE-OK** | tar Makefile.am='@PNGLIB_VERSION@'\ (libpng-1.6.57/Makefile.am) \| hash hash-OK \| weak internal evidence '@PNGLIB_VERSION@'\ (not authoritative) |
-| zoolander-settings-git | zlib-1.3.2.tar.gz | 0.13.97 | 1.3.2 | **SOURCE-OK** | tar CMakeLists.txt=1.3.2 (zlib-1.3.2/CMakeLists.txt) \| hash hash-OK \| weak internal evidence 1.3.2 (not authoritative) |
-| zoolander-settings-git | zlib-ng-2.2.4.tar.gz | 0.13.97 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
-| zoolander-settings-git | BidiTest.txt | 0.13.97 |  | **OK** | hash hash-OK \| license/doc/aux asset, not an artifact |
-| zoolander-settings-git | BidiCharacterTest.txt | 0.13.97 |  | **OK** | hash hash-OK \| license/doc/aux asset, not an artifact |
+| zoolander-settings-git | zoolander-settings-v0.13.113.tar.gz | 0.13.113 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
+| zoolander-settings-git | otter-geo-v0.13.45.tar.gz | 0.13.113 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
+| zoolander-settings-git | otter-utils-v0.13.97.tar.gz | 0.13.113 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
+| zoolander-settings-git | otter-conf-v0.13.73.tar.gz | 0.13.113 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
+| zoolander-settings-git | otter-render-v0.13.97.tar.gz | 0.13.113 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
+| zoolander-settings-git | otter-wayland-v0.13.113.tar.gz | 0.13.113 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
+| zoolander-settings-git | otter-theme-v0.13.115.tar.gz | 0.13.113 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
+| zoolander-settings-git | otter-ui-v0.13.113.tar.gz | 0.13.113 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
+| zoolander-settings-git | otter-desktop-v0.13.105.tar.gz | 0.13.113 | >= 0.54 | **SOURCE-OK** | tar meson.build=>= 0.54 (otter-desktop/vendor/basu/meson.build) \| hash hash-OK \| weak internal evidence >= 0.54 (not authoritative) |
+| zoolander-settings-git | LICENSE | 0.13.113 |  | **OK** | bundled aux/doc asset in repo, no download needed |
+| zoolander-settings-git | freetype-2.14.3.tar.xz | 0.13.113 | 2.14.3] | **SOURCE-OK** | tar configure.ac=2.14.3] (freetype-2.14.3/builds/unix/configure.ac) \| hash hash-OK \| weak internal evidence 2.14.3] (not authoritative) |
+| zoolander-settings-git | harfbuzz-14.1.0.tar.gz | 0.13.113 | 0.1.0 | **SOURCE-OK** | tar Cargo.toml=0.1.0 (harfbuzz-14.1.0/src/wasm/rust/harfbuzz-wasm/Cargo.toml) \| hash hash-OK \| weak internal evidence 0.1.0 (not authoritative) |
+| zoolander-settings-git | libpng-1.6.57.tar.gz | 0.13.113 | '@PNGLIB_VERSION@'\ | **SOURCE-OK** | tar Makefile.am='@PNGLIB_VERSION@'\ (libpng-1.6.57/Makefile.am) \| hash hash-OK \| weak internal evidence '@PNGLIB_VERSION@'\ (not authoritative) |
+| zoolander-settings-git | zlib-1.3.2.tar.gz | 0.13.113 | 1.3.2 | **SOURCE-OK** | tar CMakeLists.txt=1.3.2 (zlib-1.3.2/CMakeLists.txt) \| hash hash-OK \| weak internal evidence 1.3.2 (not authoritative) |
+| zoolander-settings-git | zlib-ng-2.2.4.tar.gz | 0.13.113 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
+| zoolander-settings-git | BidiTest.txt | 0.13.113 |  | **OK** | hash hash-OK \| license/doc/aux asset, not an artifact |
+| zoolander-settings-git | BidiCharacterTest.txt | 0.13.113 |  | **OK** | hash hash-OK \| license/doc/aux asset, not an artifact |
 | appmenu-glib-translator | upstream github.com/rilian-la-te/vala-panel-appmenu | 26.11.1^20261217104637git6f06de7 | 0.6.1 | **OK** | at upstream latest 0.6.1 [releases/latest] |
 | awww | upstream codeberg.org/LGFae/awww | 0.12.1 | v0.12.1 | **OK** | at upstream latest v0.12.1 [forge-tags] |
 | aylurs-gtk-shell | upstream github.com/Aylur/ags | 3.1.2 | v3.1.2 | **OK** | at upstream latest v3.1.2 [releases/latest] |
@@ -168,21 +168,21 @@ rustypipe-botguard-api 1 \| pinned 0.1.2 \| internal 0.1.2 |
 | libcava | upstream github.com/LukashonakV/cava | 1.0.0 | 1.0.0 | **OK** | at upstream latest 1.0.0 [releases/latest] |
 | localsend | upstream github.com/localsend/localsend | 1.19.1 | v1.19.1 | **OK** | at upstream latest v1.19.1 [releases/latest] |
 | logseq | upstream github.com/logseq/logseq | 2.0.4 | 2.0.4 | **OK** | at upstream latest 2.0.4 [releases/latest] |
-| mangowm | upstream github.com/mangowm/mango | 0.19.17 | 0.19.17 | **OK** | at upstream latest 0.19.17 [releases/latest] |
+| mangowm | upstream github.com/mangowm/mango | 0.19.18 | 0.19.18 | **OK** | at upstream latest 0.19.18 [releases/latest] |
 | mpvpaper | upstream github.com/GhostNaN/mpvpaper | 1.9 | 1.9 | **OK** | at upstream latest 1.9 [releases/latest] |
-| nimbra | upstream github.com/nimbra-mail/desktop | 0.1.72 | v0.1.72 | **OK** | at upstream latest v0.1.72 [releases/latest] |
+| nimbra | upstream github.com/nimbra-mail/desktop | 0.1.72 | v0.1.73 | **OK** | at upstream latest v0.1.73 [releases/latest] |
 | nwg-look | upstream github.com/nwg-piotr/nwg-look | 1.2.1 | v1.2.1 | **OK** | at upstream latest v1.2.1 [releases/latest] |
 | obsidian | upstream github.com/obsidianmd/obsidian-releases | 1.15.1 | v1.15.1 | **OK** | at upstream latest v1.15.1 [releases/latest] |
-| omnirush-desktop | upstream github.com/omnirush-ai/omnirush-gui | 4.2.6 | v4.2.6 | **OK** | at upstream latest v4.2.6 [releases/latest] |
+| omnirush-desktop | upstream github.com/omnirush-ai/omnirush-gui | 4.2.7 | v4.2.7 | **OK** | at upstream latest v4.2.7 [releases/latest] |
 | opencad-studio | upstream github.com/HakanSeven12/OpenCADStudio | 2026.51 | v2026.51 | **OK** | at upstream latest v2026.51 [releases/latest] |
-| openchamber | upstream github.com/openchamber/openchamber | 2.10.2 | v2.11.0 | **OK** | at upstream latest v2.11.0 [releases/latest] |
+| openchamber | upstream github.com/openchamber/openchamber | 2.11.0 | v2.11.0 | **OK** | at upstream latest v2.11.0 [releases/latest] |
 | openclaw-desktop | upstream github.com/openclaw/openclaw | 2026.12.15 | v2026.12.15 | **OK** | at upstream latest v2026.12.15 [releases/latest] |
 | otr | upstream git.pika-os.com/general-packages/otr | 0.2.11 | v0.2.11 | **OK** | at upstream latest v0.2.11 [forge-tags] |
 | protonplus | upstream github.com/vysp3r/ProtonPlus | 0.6.10 | v0.6.10 | **OK** | at upstream latest v0.6.10 [releases/latest] |
 | python-mprisify | upstream gitlab.com/zehkira/mprisify | 1.0.1 | v1.0.1 | **OK** | at upstream latest v1.0.1 [forge-tags] |
 | rustypipe-botguard | upstream codeberg.org/ThetaDev/rustypipe-botguard | 0.1.2 | v0.1.2 | **OK** | at upstream latest v0.1.2 [forge-tags] |
 | scenefx | upstream github.com/wlrfx/scenefx | 0.5 | 0.5 | **OK** | at upstream latest 0.5 [releases/latest] |
-| sonora | upstream github.com/sonorahq/sonora | 0.54.0 | v0.54.0 | **OK** | at upstream latest v0.54.0 [releases/latest] |
+| sonora | upstream github.com/sonorahq/sonora | 0.55.0 | v0.55.0 | **OK** | at upstream latest v0.55.0 [releases/latest] |
 | splayer-next | upstream github.com/SPlayer-Dev/SPlayer-Next | 1.2.1 | v1.2.1 | **OK** | at upstream latest v1.2.1 [releases/latest] |
 | starship | upstream github.com/starship/starship | 1.28.0 | v1.28.0 | **OK** | at upstream latest v1.28.0 [releases/latest] |
 | stoat-desktop | upstream github.com/stoatchat/for-desktop | 1.7.0 | v1.7.0 | **OK** | at upstream latest v1.7.0 [releases/latest] |
@@ -193,7 +193,7 @@ rustypipe-botguard-api 1 \| pinned 0.1.2 \| internal 0.1.2 |
 | xcur2png | upstream github.com/eworm-de/xcur2png | 0.7.1 | 0.7.1 | **OK** | at upstream latest 0.7.1 [releases/latest] |
 | zen-browser | upstream github.com/zen-browser/desktop | 1.27b | 1.27b | **OK** | at upstream latest 1.27b [releases/latest] |
 | zoolander-git | upstream git.pika-os.com/otter-shell/zoolander | 0.1.72+git20261218170411.f0c3630 | v0.1.72 | **OK** | at upstream latest v0.1.72 [forge-tags] |
-| zoolander-settings-git | upstream git.pika-os.com/otter-shell/zoolander-settings | 0.13.97 | v0.13.97 | **OK** | at upstream latest v0.13.97 [forge-tags] |
+| zoolander-settings-git | upstream git.pika-os.com/otter-shell/zoolander-settings | 0.13.113 | v0.13.113 | **OK** | at upstream latest v0.13.113 [forge-tags] |
 | cline-desktop | aur | 0.0.52 | 0.0.43 | **OK** | pinned 0.0.52 >= repology 0.0.43 (aur); tracker behind |
 | python3-materialyoucolor | pypi:materialyoucolor | 3.1.0 | 3.1.0 | **OK** | upstream 3.1.0 == pinned 3.1.0 [freshness via pypi:materialyoucolor; repology has no entry] |
 | opencode-desktop | redirect:opencode.ai | 2.6.4 | 2.6.4 | **OK** | upstream 2.6.4 == pinned 2.6.4 [freshness via redirect:opencode.ai; repology has no entry] |
@@ -203,6 +203,6 @@ rustypipe-botguard-api 1 \| pinned 0.1.2 \| internal 0.1.2 |
 | python-ytmusicapi | pypi:ytmusicapi | 1.12.4 | 1.12.4 | **OK** | upstream 1.12.4 == pinned 1.12.4 [freshness via pypi:ytmusicapi; repology has no entry] |
 | rootapp | live-artifact-md5 | 1.0.0 | 1.0.0 | **OK** | upstream 1.0.0 == pinned 1.0.0 [freshness via live-artifact-md5; repology has no entry] |
 | zig0.17 | ziglang.org/download/index.json | 0.17.1 | 0.17.1 | **OK** | upstream 0.17.1 == pinned 0.17.1 [freshness via ziglang.org/download/index.json; repology has no entry] |
-| LIBYEAR | freshness | 0.23 yr | 4 pkgs | **METRIC** | threshold=20 libyears |
+| LIBYEAR | freshness | 0.25 yr | 4 pkgs | **METRIC** | threshold=20 libyears |
 
-**Verdict: PASS** (0 failure(s))
+**Verdict: FAIL** (1 failure(s))
