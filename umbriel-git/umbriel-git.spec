@@ -1,6 +1,6 @@
-%global commit          34c6ef0820ada24ad8127f545ea5168ee01b6edc
+%global commit          920f4fb27fb49f900dc3b89e8bef3b35304f47b0
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261219051846
+%global gitdate         20261219152007
 
 %global _lto_cflags %{nil}
 
@@ -32,6 +32,7 @@ BuildRequires:  pkgconfig(libeis-1.0) >= 1.3
 BuildRequires:  pkgconfig(pixman-1) >= 0.43.0
 BuildRequires:  pkgconfig(libdisplay-info) >= 0.3.0
 BuildRequires:  pkgconfig(libdrm) >= 2.4.129
+BuildRequires:  pkgconfig(libpng)
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(pangocairo)
@@ -126,5 +127,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_prefix}/lib/dinit.d/user/umbriel-session
 
 %changelog
-* Sat Dec 19 2026 Ackerman-00 <no-reply> - 1.1.0^20261219051846git34c6ef0-1
-- Nightly sync with upstream main branch (Commit: 34c6ef0)
+* Sat Dec 19 2026 Ackerman-00 <no-reply> - 1.1.0^20261219152007git920f4fb-1
+- Nightly sync with upstream main branch (Commit: 920f4fb)

@@ -1,7 +1,7 @@
 %global crate concord
 
 Name:           concord
-Version:        2.7.4
+Version:        2.8.0
 Release:        1%{?dist}
 Summary:        Feature-rich TUI client for Discord
 License:        GPL-3.0-only
@@ -11,8 +11,9 @@ Source0:        https://github.com/chojs23/concord/archive/refs/tags/v%{version}
 ExclusiveArch:  x86_64
 
 BuildRequires:  cargo
-BuildRequires:  rust
+BuildRequires:  rust >= 1.99
 BuildRequires:  rust-srpm-macros
+BuildRequires:  ca-certificates
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 # btls-sys: git apply on vendored BoringSSL
@@ -59,5 +60,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_bindir}/concord
 
 %changelog
-* Sun Dec 06 2026 Ackerman-00 <no-reply> - 2.7.4-1
-- Auto-update to upstream stable release v2.7.4
+* Sat Dec 19 2026 Ackerman-00 <no-reply> - 2.8.0-1
+- Auto-update to upstream stable release v2.8.0
