@@ -44,6 +44,20 @@ def buildrequires(pkg):
     return 0
 
 
+def hold_reason_from_text(text):
+    for line in text.splitlines():
+        m = re.match(r"^%global\s+live_hold_reason\s+(.+)$", line)
+        if m:
+            return m.group(1).strip()
+    return ""
+
+
+def spec_hold_reason(pkg):
+    for spec in sorted((ROOT / pkg).glob("*.spec")):
+        return hold_reason_from_text(spec.read_text(errors="replace"))
+    return ""
+
+
 def spec_version(pkg):
     for spec in sorted((ROOT / pkg).glob("*.spec")):
         text = spec.read_text(errors="replace")
@@ -127,8 +141,8 @@ def emit(pkgs, upstream, tokens, today, changed, install=None):
         up = upstream_value(upstream.get(pkg, ""))
         if pkg in changed:
             status = "UPDATED"
-        elif pkg in tokens:
-            status = "up-to-date"
+        elif spec_hold_reason(pkg):
+            status = "held (live_hold_reason)"
         else:
             status = "up-to-date"
         out.append(f"| {pkg} | {ver} | {up} | {status} |")
@@ -222,6 +236,9 @@ def selftest():
     check("macro version without changelog stays honest", v == "1.7.0^%{gitdate}git%{shortcommit}" and r == "2%{?dist}")
     v, r = resolve_version("2.7.1", "1%{?dist}", macro_spec)
     check("plain version untouched", v == "2.7.1" and r == "1%{?dist}")
+    check("held status keeps the hold reason",
+          hold_reason_from_text("%global live_hold_reason upstream dropped the lang dir\n") == "upstream dropped the lang dir")
+    check("unheld spec has no hold status", hold_reason_from_text("Name: x\n") == "")
 
     deps_section = text.split("Dependency audit table")[1].split("Install-test table")[0]
     beta_row = re.search(r"^\| beta \|.*$", deps_section, re.M).group(0)
