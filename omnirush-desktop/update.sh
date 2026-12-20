@@ -69,7 +69,14 @@ if [ "$CURRENT_VERSION" = "$LATEST_VERSION" ]; then
     exit 0
 fi
 
-if [ -z "$ASSET_URL" ]; then echo "Error: no omnirush-linux-amd64 .deb in release assets."; exit 1; fi
+if [ -z "$ASSET_URL" ]; then
+    ASSET_COUNT=$(printf '%s' "$LATEST" | python3 -c "import json,sys; print(len(json.load(sys.stdin).get('assets',[])))")
+    if [ "$ASSET_COUNT" = "0" ]; then
+        echo "Release $LATEST_TAG has no published assets yet; next run will pick it up."
+        exit 0
+    fi
+    echo "Error: no omnirush-linux-amd64 .deb in release assets (found $ASSET_COUNT assets)."; exit 1
+fi
 
 echo "Update found: $CURRENT_VERSION -> $LATEST_VERSION"
 
