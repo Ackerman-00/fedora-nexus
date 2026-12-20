@@ -15,7 +15,7 @@ Summary:        Open source launcher for GOG, Epic, and Amazon Games (Nexus Opti
 License:        GPL-3.0-only AND MIT AND BSD-3-Clause
 URL:            https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher
 
-# sha256: c346ce64b5f29a53367c8fd701d061b9a3a83a7b5d53135a31a81147a36951e4
+# sha256: 18627a88654a727f298c0342fc803cc783e27f467a097fc2b0db7ba1391dd16b
 Source0:        %{url}/releases/download/v%{version}/Heroic-%{version}-linux-x86_64.rpm
 Source1:        %{url}/raw/v%{version}/COPYING
 

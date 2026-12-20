@@ -664,29 +664,36 @@ def expand(text, vars_):
 def parse_spec_sources(content, vars_):
     """Extract (url, distname, sha256_or_None) for each SourceN: line.
 
-    A `# sha256:` comment belongs to the Source line ABOVE it - that is the
-    Fedora convention. Matching by position instead mis-attributed the pin in
-    specs that pin only their second source, and the sweep then reported a
-    sha256 mismatch on a file that was never pinned (2026-10-20:
-    python-yt-dlp-get-pot-rustypipe, whose pin is on the LICENSE Source1).
+    A `# sha256:` comment belongs to the Source line ABOVE it (pin-below), or
+    to the next Source line when it sits before any Source (pin-above) - both
+    placements exist in the repo (heroic-games-launcher, ghostty, logseq,
+    starship, zig0.17). A pin between two Sources stays with the previous one.
     """
     srcs = []
+    pending = None
+    prev_was_source = False
     for line in content.splitlines():
         m = re.match(r"^Source\d*:\s*(.+?)\s*$", line)
         if m:
             raw = m.group(1).strip()
             raw = re.split(r"\s+#\s", raw, 1)[0].strip()
-            if not raw:
-                continue
-            url = expand(eval_shell_exprs(raw, vars_), vars_)
-            name = url.rsplit("/", 1)[-1]
-            if not name:
-                name = raw
-            srcs.append([url, name, None])
+            if raw:
+                url = expand(eval_shell_exprs(raw, vars_), vars_)
+                name = url.rsplit("/", 1)[-1] or raw
+                srcs.append([url, name, pending])
+                pending = None
+            prev_was_source = True
             continue
         p = re.match(r"^\s*#\s*sha256:\s*([0-9a-fA-F]{64})\s*$", line)
-        if p and srcs and srcs[-1][2] is None:
-            srcs[-1][2] = p.group(1).strip().lower()
+        if p:
+            sha = p.group(1).strip().lower()
+            if prev_was_source and srcs and srcs[-1][2] is None:
+                srcs[-1][2] = sha
+            elif pending is None:
+                pending = sha
+            continue
+        if line.strip():
+            prev_was_source = False
     return [tuple(s) for s in srcs]
 
 

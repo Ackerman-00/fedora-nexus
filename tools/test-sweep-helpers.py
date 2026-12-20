@@ -199,12 +199,13 @@ def test_strings_version():
 
 
 def test_pin_attribution():
-    """A `# sha256:` line belongs to the Source line ABOVE it.
+    """A `# sha256:` pin attaches to its Source line in either placement.
 
-    Placement is the contract: a pin written ABOVE its Source is invisible to
-    the sweep (splayer-next shipped a stale 1.1.0 pin that way) or attributed
-    to the previous file (noctalia-greeter's license pins). Both specs were
-    moved to pin-below-source, so this test keeps the rule honest.
+    Pin-below (after its Source) is the repo convention; pin-above (before the
+    first Source, or before a Source with no Source directly above it) is
+    still used by heroic-games-launcher, ghostty, logseq, starship, zig0.17
+    and materialyoucolor - those pins used to be silently skipped, hiding
+    heroic-games-launcher's stale v2.22.4 pin.
     """
     A = "a" * 64
     B = "b" * 64
@@ -216,12 +217,23 @@ Source0:        https://example.com/x-%%{version}.tar.gz
 Source1:        https://example.com/LICENSE
 # sha256: %s
 """ % (A, B)
-    above = """
+    between = """
 Name: x
 Source0:        https://example.com/x.tar.gz
 # sha256: %s
 Source1:        https://example.com/LICENSE
 """ % C
+    above0 = """
+Name: x
+# sha256: %s
+Source0:        https://example.com/x.tar.gz
+""" % A
+    separated = """
+Version: 1
+# sha256: %s
+Release: 1
+Source0:        https://example.com/x.tar.gz
+""" % A
     failures = 0
     got = ts.parse_spec_sources(below, {"version": "1"})
     want = [("https://example.com/x-1.tar.gz", "x-1.tar.gz", A),
@@ -229,11 +241,20 @@ Source1:        https://example.com/LICENSE
     ok = got == want
     failures += 0 if ok else 1
     print(f"{'PASS' if ok else 'FAIL'}: pin below its Source attaches -> {got}")
-    got = ts.parse_spec_sources(above, {"version": "1"})
+    got = ts.parse_spec_sources(between, {"version": "1"})
     ok = [g[2] for g in got] == [C, None]
     failures += 0 if ok else 1
-    print(f"{'PASS' if ok else 'FAIL'}: pin above a Source attaches to the "
-          f"previous Source (documented limit) -> {got}")
+    print(f"{'PASS' if ok else 'FAIL'}: pin between two Sources stays with "
+          f"the previous Source -> {got}")
+    got = ts.parse_spec_sources(above0, {"version": "1"})
+    ok = [g[2] for g in got] == [A]
+    failures += 0 if ok else 1
+    print(f"{'PASS' if ok else 'FAIL'}: pin above Source0 attaches -> {got}")
+    got = ts.parse_spec_sources(separated, {"version": "1"})
+    ok = [g[2] for g in got] == [A]
+    failures += 0 if ok else 1
+    print(f"{'PASS' if ok else 'FAIL'}: pin before headers still reaches "
+          f"Source0 -> {got}")
     return failures
 
 
