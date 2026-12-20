@@ -2,7 +2,7 @@
 
 Name:           extension-manager
 Version:        0.7.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        A native tool for browsing, installing, and managing GNOME Shell Extensions
 
 License:        GPL-3.0-or-later
@@ -18,6 +18,8 @@ BuildRequires:  glib2-devel
 BuildRequires:  gobject-introspection-devel
 BuildRequires:  desktop-file-utils
 BuildRequires:  libappstream-glib
+# appstreamcli: upstream meson test, auto-detected
+BuildRequires:  appstream
 BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(libadwaita-1) >= 1.8
 BuildRequires:  pkgconfig(libsoup-3.0)
@@ -70,6 +72,9 @@ desktop-file-validate %{buildroot}/%{_datadir}/applications/%{uuid}.desktop
 %{_datadir}/icons/hicolor/*/*/*.svg
 
 %changelog
+* Sun Dec 20 2026 Ackerman-00 <no-reply> - 0.7.0-4
+- BuildRequire appstream so upstream's appstreamcli metainfo check runs in %check
+
 * Sat Nov 07 2026 Ackerman-00 <no-reply> - 0.7.0-3
 - Package new GNOME search-provider ini and D-Bus service files (0.7.0 install set)
 
