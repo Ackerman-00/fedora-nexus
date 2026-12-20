@@ -1,16 +1,16 @@
-%global commit          32e9f220648a35e8571540cbb7e9a54debde71c6
+%global commit          7a6ff1cb916bba0e6ef6cba78b21b13e43986a27
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261214164546
+%global gitdate         20261220034920
 
 Name:           xdg-desktop-portal-umbriel-git
 Version:        1.1.0^%{gitdate}git%{shortcommit}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        XDG Desktop Portal backend for Umbriel
 
 License:        MIT
 URL:            https://github.com/noctalia-dev/xdg-desktop-portal-umbriel
 Source0:        %{url}/archive/%{commit}/xdg-desktop-portal-umbriel-%{shortcommit}.tar.gz
-# sha256: bbe1a2705b8f56f4ef24e0e66f160f2ecf9f4571b8c87de659ef9a6fc0aeeba3
+# sha256: 7fae6d1a831f7b5f93faa8ae62df8f91058bc14bee83134dc7b5cab27d25a50d
 
 ExclusiveArch:  x86_64 aarch64
 
@@ -87,10 +87,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %config(noreplace) %{_datadir}/xdg-desktop-portal/umbriel-portals.conf
 
 %changelog
-* Thu Dec 17 2026 Ackerman-00 <no-reply> - 1.1.0^20261214164546git32e9f22-2
-- Drop dead BuildRequires: the opt-in codec pack (libjxl, libjxl_threads,
-  libwebp, libwebpdemux, librsvg-2.0) is never enabled upstream, and epoxy
-  is a fallback reached only when egl/glesv2 are absent
-
-* Tue Dec 15 2026 Ackerman-00 <no-reply> - 1.1.0^20261214164546git32e9f22-1
-- Nightly sync with upstream main branch (Commit: 32e9f22)
+* Sun Dec 20 2026 Ackerman-00 <no-reply> - 1.1.0^20261220034920git7a6ff1c-1
+- Nightly sync with upstream main branch (Commit: 7a6ff1c)
