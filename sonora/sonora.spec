@@ -3,16 +3,16 @@
 %global debug_package %{nil}
 
 Name:           sonora
-Version:        0.55.0
+Version:        0.55.1
 Release:        1%{?dist}
 Summary:        Native music streaming client
 
 License:        GPL-3.0-or-later AND OFL-1.1 AND ISC AND MIT AND Apache-2.0 AND CC-BY-4.0
 URL:            https://github.com/sonorahq/sonora
 Source0:        %{url}/releases/download/v%{version}/sonora-v%{version}-x86_64-unknown-linux-gnu
-# sha256: 17ea5d08969b5eaae1161883f349bddf57da7d27fb2949123b138cce9a8dfe7d
+# sha256: 53fd972e7f115c1efa539280baeb1b340fe977da6919cd7a269e1096cc9f4210
 Source1:        %{url}/archive/refs/tags/v%{version}.tar.gz
-# sha256: 81b7bba542a39361bebde58546ba02f6f1b95d2052db5b53fc12c783d50ef2a5
+# sha256: e5a7143af00fbf3cc3e818ad84a375757279b89b02d5e2c98a810f4f5c26587f
 
 ExclusiveArch:  x86_64
 
@@ -115,5 +115,5 @@ esac
 %{_metainfodir}/%{appid}.metainfo.xml
 
 %changelog
-* Sat Dec 19 2026 Ackerman-00 <no-reply> - 0.55.0-1
+* Sun Dec 20 2026 Ackerman-00 <no-reply> - 0.55.1-1
 - Repackage the upstream prebuilt x86_64 binary

@@ -4,14 +4,14 @@
 %global __requires_exclude_from ^(/opt/OpenCode/|/usr/share/opencode/).*$
 
 Name:           opencode-desktop
-Version:        2.6.5
+Version:        2.6.6
 Release:        1%{?dist}
 Summary:        AI coding agent desktop app
 
 License:        MIT
 URL:            https://opencode.ai
 Source0:        https://opencode.ai/files/bin/%{version}/opencode-desktop-linux-amd64.deb
-# sha256: 560b1c5be8e11e9564a8a824bd5def0e96f0cec218bbd4b1e8203055ade458a0
+# sha256: be39967703c866ae75b9fe7cb30be967316b3bba93a506536f5f57f13e3fc98a
 
 ExclusiveArch:  x86_64
 
@@ -106,5 +106,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_datadir}/icons/hicolor/*/apps/opencode-desktop.png
 
 %changelog
-* Sun Dec 20 2026 Ackerman-00 <no-reply> - 2.6.5-1
-- Auto-update to upstream release 2.6.5
+* Sun Dec 20 2026 Ackerman-00 <no-reply> - 2.6.6-1
+- Auto-update to upstream release 2.6.6
