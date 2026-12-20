@@ -8,7 +8,7 @@
 Name:               zen-browser
 Epoch:              2
 Version:        1.27.1b
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:            Zen Browser - A privacy-focused Firefox fork
 
 License:            MPL-2.0
@@ -29,6 +29,7 @@ Recommends:         xdg-desktop-portal
 Recommends:         xdg-desktop-portal-gtk
 
 Requires(post):     gtk-update-icon-cache
+Requires(postun):   gtk-update-icon-cache
 Requires:           hicolor-icon-theme
 Conflicts:          zen-browser-avx2
 Provides:           zen-browser-avx2 = %{epoch}:%{version}-%{release}
@@ -90,5 +91,7 @@ gtk-update-icon-cache -f -t %{_datadir}/icons/hicolor || :
 /opt/%{application_name}
 
 %changelog
+* Sun Dec 20 2026 Ackerman-00 <no-reply> - 2:1.27.1b-2
+- Declare Requires(postun) gtk-update-icon-cache for %postun scriptlet
 * Sat Dec 19 2026 Ackerman-00 <no-reply> - 2:1.27.1b-1
 - Auto-update to upstream release 1.27.1b

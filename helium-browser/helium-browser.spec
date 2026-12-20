@@ -6,7 +6,7 @@
 
 Name:               helium-browser
 Version:        0.23.4.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:            Private, fast, and honest web browser
 
 License:            GPL-3.0-only AND BSD-3-Clause
@@ -25,7 +25,9 @@ Requires:           hicolor-icon-theme
 Requires:           xdg-utils
 Requires(post):     desktop-file-utils
 Requires(post):     gtk-update-icon-cache
+Requires(postun):   desktop-file-utils
 Requires(postun):   gtk-update-icon-cache
+Requires(posttrans): gtk-update-icon-cache
 
 Recommends:         liberation-fonts
 Recommends:         vulkan-loader
@@ -96,6 +98,8 @@ esac
 %{_datadir}/icons/hicolor/256x256/apps/helium.png
 
 %changelog
+* Sun Dec 20 2026 Ackerman-00 <no-reply> - 0.23.4.1-2
+- Declare Requires(postun) desktop-file-utils and Requires(posttrans) gtk-update-icon-cache for scriptlets
 * Fri Dec 18 2026 Ackerman-00 <no-reply> - 0.23.4.1-1
 - Update to upstream release 0.23.4.1 (Chromium 159.0.8154.112, read from the
   shipped binary with --version; tarball sha256 verified)
