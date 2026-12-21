@@ -1,12 +1,12 @@
 Name:           otr
-Version:        0.2.11
+Version:        0.2.12
 Release:        1%{?dist}
 Summary:        The Otr programming language toolchain
 
 License:        MIT
 URL:            https://git.pika-os.com/general-packages/otr
-Source0:        https://git.pika-os.com/api/v1/repos/general-packages/otr/archive/v0.2.11.tar.gz#/otr-v0.2.11.tar.gz
-# sha256: 66a7587639ea368ffe2dabfb82de054579641de1cb0a8542ded1295222c723ae
+Source0:        https://git.pika-os.com/api/v1/repos/general-packages/otr/archive/v0.2.12.tar.gz#/otr-v0.2.12.tar.gz
+# sha256: d4bffe14bde575b28d6f2e468718070ceb4d06bf70fb7a4e05dd022dcc18e50f
 
 # bundled toolchain libs stay private
 %global __provides_exclude_from ^%{_libdir}/%{name}/.*$
@@ -71,5 +71,5 @@ ln -s $(realpath --relative-to=%{buildroot}%{_bindir} %{buildroot}%{_libdir}/otr
 %{_libdir}/otr/
 
 %changelog
-* Fri Dec 18 2026 Ackerman-00 <no-reply> - 0.2.11-1
-- Update to version 0.2.11
+* Mon Dec 21 2026 Ackerman-00 <no-reply> - 0.2.12-1
+- Update to version 0.2.12
