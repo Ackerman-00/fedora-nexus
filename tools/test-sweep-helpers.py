@@ -400,6 +400,49 @@ def test_electron_feed():
     return failures
 
 
+def test_scriptlet_requires():
+    """Scriptlet tool calls need matching Requires(<kind>) unless guarded."""
+    failures = 0
+    bad = """
+%post
+/usr/bin/gtk-update-icon-cache -q %{_datadir}/icons/hicolor || :
+"""
+    got = ts.scriptlet_missing_requires(bad)
+    ok = got == [("post", "gtk-update-icon-cache", "gtk-update-icon-cache")]
+    failures += 0 if ok else 1
+    print(f"{'PASS' if ok else 'FAIL'}: unguarded scriptlet call flagged {got}")
+    fixed = bad + "Requires(post): gtk-update-icon-cache\n"
+    got = ts.scriptlet_missing_requires(fixed)
+    ok = got == []
+    failures += 0 if ok else 1
+    print(f"{'PASS' if ok else 'FAIL'}: matching Requires(post) accepted {got}")
+    wrong_kind = bad + "Requires(postun): gtk-update-icon-cache\n"
+    got = ts.scriptlet_missing_requires(wrong_kind)
+    ok = got == [("post", "gtk-update-icon-cache", "gtk-update-icon-cache")]
+    failures += 0 if ok else 1
+    print(f"{'PASS' if ok else 'FAIL'}: Requires(postun) does not cover %post {got}")
+    guarded = """
+%post
+if command -v update-mime-database >/dev/null 2>&1; then
+  update-mime-database %{_datadir}/mime >/dev/null 2>&1 || true
+fi
+"""
+    got = ts.scriptlet_missing_requires(guarded)
+    ok = got == []
+    failures += 0 if ok else 1
+    print(f"{'PASS' if ok else 'FAIL'}: guarded scriptlet call accepted {got}")
+    systemd = """
+%post
+systemctl enable greetd.service >/dev/null 2>&1 || :
+Requires(post): systemd
+"""
+    got = ts.scriptlet_missing_requires(systemd)
+    ok = got == []
+    failures += 0 if ok else 1
+    print(f"{'PASS' if ok else 'FAIL'}: systemd scriptlet dep accepted {got}")
+    return failures
+
+
 def main():
     failures = 0
     for pinned, upstream, want, why in CASES:
@@ -419,6 +462,7 @@ def main():
     failures += test_updater_tag_policy()
     failures += test_electron_feed()
     failures += test_forge_tag_version()
+    failures += test_scriptlet_requires()
     print(f"\n{'ALL PASS' if not failures else str(failures) + ' FAILURE(S)'}"
           f" ({len(CASES)} cases)")
     return 1 if failures else 0

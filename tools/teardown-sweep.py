@@ -3569,6 +3569,42 @@ def rpmspec_in_container(spec, root):
         return str(e)
 
 
+SCRIPTLET_TOOL_PKGS = {
+    "gtk-update-icon-cache": "gtk-update-icon-cache",
+    "update-desktop-database": "desktop-file-utils",
+    "update-mime-database": "shared-mime-info",
+    "glib-compile-schemas": "glib2",
+    "systemctl": "systemd",
+    "fc-cache": "fontconfig",
+}
+
+
+def scriptlet_missing_requires(txt):
+    """Return (scriptlet, tool, pkg) for unguarded scriptlet tool calls with no matching Requires."""
+    reqs = {}
+    for kind, val in re.findall(r"^Requires\(([^)]+)\)\s*:\s*(.+)$", txt, re.M):
+        reqs.setdefault(kind.strip(), []).append(val)
+    plain = " ".join(re.findall(r"^Requires\s*:\s*(.+)$", txt, re.M))
+    missing = []
+    for kind in ("pre", "post", "preun", "postun", "posttrans", "pretrans"):
+        for m in re.finditer(r"^%" + kind + r"(?:\s+-p\s+\S+)?\s*\n(.*?)(?=^%[a-z]|\Z)",
+                             txt, re.M | re.S):
+            lines = [l for l in m.group(1).splitlines() if not l.lstrip().startswith("#")]
+            kind_reqs = " ".join(reqs.get(kind, [])) + " " + plain
+            for tool, pkg in SCRIPTLET_TOOL_PKGS.items():
+                pat = r"(?<![\w.-])" + re.escape(tool) + r"(?![\w.-])"
+                if not any(re.search(pat, l) for l in lines):
+                    continue
+                guarded = r"(?:command -v|which)\s+/?[^\s]*" + re.escape(tool) + \
+                    r"|\[\s*-x\s+/[^\s]*" + re.escape(tool)
+                if any(re.search(guarded, l) for l in lines):
+                    continue
+                if re.search(r"(?<![\w.-])" + re.escape(pkg) + r"(?![\w.-])", kind_reqs):
+                    continue
+                missing.append((kind, tool, pkg))
+    return missing
+
+
 def check_rpm_dependencies(root, repo_type):
     """2026 automated RPM dependency verification — modern toolchain.
 
@@ -3707,6 +3743,9 @@ def check_rpm_dependencies(root, repo_type):
                 and not re.search(r"^\s*(?:rm|rm -f)\b[^\n]*chrome-sandbox", txt, re.M)
                 and not re.search(r"^%exclude\b[^\n]*chrome-sandbox", txt, re.M)):
             br_missing.append("RPM-sandbox: chrome-sandbox installed without %attr(4755, root, root)")
+        for kind, tool, pkg in scriptlet_missing_requires(txt):
+            br_missing.append("RPM-scriptlet: %%%s calls %s without Requires(%s): %s"
+                              % (kind, tool, kind, pkg))
         if not has_rpmspec:
             status = "deps-unverified (rpmspec not installed on runner)"
         elif not rpmspec_ok:
