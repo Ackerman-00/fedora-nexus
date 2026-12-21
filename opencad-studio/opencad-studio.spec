@@ -5,15 +5,15 @@
 %global __requires_exclude_from ^/opt/opencad-studio/.*$
 
 Name:           opencad-studio
-Version:        2026.51
-Release:        2%{?dist}
+Version:        2026.52
+Release:        1%{?dist}
 Summary:        Open-source 2D/3D CAD with native DWG/DXF support
 
 License:        GPL-3.0-only
 URL:            https://www.opencadstudio.com
 ExclusiveArch:  x86_64
-Source0:        https://github.com/HakanSeven12/OpenCADStudio/releases/download/v2026.51/OpenCADStudio-v2026.51-linux-x86_64.AppImage
-# sha256: c726cb9587d388fc4f2cbaf5fe4072a17811d7ad29727130fc350126450f45c2
+Source0:        https://github.com/HakanSeven12/OpenCADStudio/releases/download/v2026.52/OpenCADStudio-v2026.52-linux-x86_64.AppImage
+# sha256: 54dceabcd952c91dbebb3bd24a0df56ae23c7594422af32238f12c8d8f1db275
 Source1:        https://raw.githubusercontent.com/HakanSeven12/OpenCADStudio/v%{version}/LICENSE
 
 BuildRequires:  binutils
@@ -99,8 +99,5 @@ gtk-update-icon-cache -f -t %{_datadir}/icons/hicolor || :
 gtk-update-icon-cache -f -t %{_datadir}/icons/hicolor || :
 
 %changelog
-* Mon Dec 21 2026 Ackerman-00 <no-reply> - 2026.51-2
-- Declare Requires(post)/Requires(postun) gtk-update-icon-cache for scriptlets
-
-* Mon Dec 14 2026 Ackerman-00 <no-reply> - 2026.51-1
-- Auto-update to upstream release v2026.51
+* Mon Dec 21 2026 Ackerman-00 <no-reply> - 2026.52-1
+- Auto-update to upstream release v2026.52

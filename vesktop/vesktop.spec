@@ -4,17 +4,17 @@
 %global __provides_exclude_from ^/opt/Vesktop/.*$
 
 Name:           vesktop
-Version:        1.7.2
+Version:        1.7.3
 Release:        1%{?dist}
 Summary:        Custom Discord desktop client with Vencord preinstalled (Nexus Optimized)
 
 License:        GPL-3.0-or-later
 URL:            https://github.com/Vencord/Vesktop
 Source0:        %{url}/releases/download/v%{version}/%{name}-%{version}.x86_64.rpm
-# sha256: 55bcbe2268a955b9b2f856a235d79a1b65dfa276926e1b9e6641225bef573199
+# sha256: 161b203716d72f3640d2372b7242a0c0714eb79c3cb0b541bf6e64bac845821a
 Source1:        %{url}/raw/v%{version}/LICENSE
 Source2:        %{url}/releases/download/v%{version}/dev.vencord.Vesktop.metainfo.xml
-# sha256: 8f0fcc09ff5b6ca8163b57ef2f06ce7045627575618865d253bb5ebacfc40c36
+# sha256: 8223eaeb0587dbd2291605c4f8e55ab9d8e6ac70e82f46cd0aad399e31c19996
 
 ExclusiveArch:  x86_64
 
@@ -90,6 +90,9 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %attr(4755, root, root) /opt/Vesktop/chrome-sandbox
 
 %changelog
+* Mon Dec 21 2026 Nexus Auto-Updater <no-reply> - 1.7.3-1
+- Update to version 1.7.3
+
 * Sat Nov 28 2026 opencode-agent[bot] <41898282+opencode-agent[bot]@users.noreply.github.com> - 1.7.2-1
 - Update to version 1.7.2
 - Pin the Source0 checksum
