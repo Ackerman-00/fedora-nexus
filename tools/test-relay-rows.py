@@ -99,6 +99,26 @@ def main():
         raised = False
     check("all rows unreachable raises, not passes", raised, True)
 
+    # a row whose directory name differs from the COPR package name resolves
+    # through the spec Name mapping, not the bare directory name.
+    RESULTS["fedora-44-x86_64/11382149-python3-materialyoucolor"] = {"packages": [
+        {"name": "python3-materialyoucolor", "epoch": None, "version": "3.1.0",
+         "release": "1.fc44", "arch": "x86_64"}]}
+    mycolor = hunt.parse_install_rows(
+        "run_id: 111\n" + HEADER
+        + "| materialyoucolor | 11382149 | fedora-44-x86_64"
+          " | python3-materialyoucolor-3.1.0-1.fc44.x86_64 | PASS |\n")
+    checked, skipped, findings = hunt.check_install_rows(
+        mycolor, fake_fetch, {"materialyoucolor": "python3-materialyoucolor"})
+    check("spec-Name mapping resolves results.json", findings, [])
+    try:
+        hunt.check_install_rows(mycolor, fake_fetch)
+    except RuntimeError:
+        unmapped_raises = True
+    else:
+        unmapped_raises = False
+    check("unmapped dir name cannot pass as unreachable", unmapped_raises, True)
+
     # install_table must emit COPR's full chroot directory name, or relay-rows
     # builds .../<chroot>/<build>-<pkg>/results.json URLs that 404.
     spec2 = importlib.util.spec_from_file_location(

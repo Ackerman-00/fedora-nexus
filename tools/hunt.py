@@ -2179,14 +2179,17 @@ def norm_relayed_nvr(cell):
     return cell
 
 
-def check_install_rows(rows, fetch):
+def check_install_rows(rows, fetch, copr_names=None):
     findings = []
     checked = skipped = unreachable = 0
     numeric = [r for r in rows if r[1].isdigit()]
     skipped = len(rows) - len(numeric)
     for pkg, build, chroot, nvr in numeric:
+        # COPR's results path uses the COPR package name (spec Name), not the
+        # directory name; materialyoucolor ships python3-materialyoucolor.
+        cpkg = (copr_names or {}).get(pkg, pkg)
         url = ("https://download.copr.fedorainfracloud.org/results/ackerman/nexus/"
-               "%s/%s-%s/results.json" % (chroot, build, pkg))
+               "%s/%s-%s/results.json" % (chroot, build, cpkg))
         results = fetch(url)
         if results is None:
             unreachable += 1
@@ -2209,7 +2212,12 @@ def hunt_relay_rows():
     path = os.path.join(ROOT, ".opencode-relay.md")
     with open(path, encoding="utf-8") as fh:
         rows = parse_install_rows(fh.read())
-    checked, skipped, findings = check_install_rows(rows, lambda u: get_json(u, 30, 2))
+    copr_names = {}
+    for sp in specs():
+        d = os.path.basename(os.path.dirname(sp))
+        copr_names[d] = (spec_field(sp, "Name") or d).strip()
+    checked, skipped, findings = check_install_rows(
+        rows, lambda u: get_json(u, 30, 2), copr_names)
     return ("relay-rows", "%d rows, %d build-id rows checked, %d skipped (no build id), %d finding(s)"
             % (len(rows), checked, skipped, len(findings)),
             "each build id verified against COPR results.json", findings)
