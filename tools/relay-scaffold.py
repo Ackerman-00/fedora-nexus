@@ -98,6 +98,16 @@ def dep_table(verified, fixed, notes):
     return "\n".join(rows)
 
 
+def copr_chroot(cell):
+    """Map install-sweep's short chroot to COPR's chroot directory name."""
+    c = cell.strip()
+    if c.isdigit():
+        return "fedora-%s-x86_64" % c
+    if c == "rawhide":
+        return "fedora-rawhide-x86_64"
+    return c
+
+
 def install_table(rows_paths):
     """Install-test rows from every install-sweep rows.txt, with the COPR build id.
 
@@ -120,7 +130,7 @@ def install_table(rows_paths):
             # a smoke command may carry a pipe; the last two fields are fixed
             head, verdict = line.rstrip("\n").rsplit("|", 2)[:2]
             pkg, chroot, nvr, _smoke = head.split("|", 3)
-            seen[(pkg, chroot)] = (nvr, verdict)
+            seen[(pkg, copr_chroot(chroot))] = (nvr, verdict)
     for (pkg, chroot) in sorted(seen):
         nvr, verdict = seen[(pkg, chroot)]
         bid = builds.get(pkg) or builds.get(names.get(pkg, ""), "-")

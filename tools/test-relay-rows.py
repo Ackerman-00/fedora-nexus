@@ -99,6 +99,36 @@ def main():
         raised = False
     check("all rows unreachable raises, not passes", raised, True)
 
+    # install_table must emit COPR's full chroot directory name, or relay-rows
+    # builds .../<chroot>/<build>-<pkg>/results.json URLs that 404.
+    spec2 = importlib.util.spec_from_file_location(
+        "relay_scaffold", os.path.join(here, "relay-scaffold.py"))
+    rs = importlib.util.module_from_spec(spec2)
+    sys.modules["relay_scaffold"] = rs
+    spec2.loader.exec_module(rs)
+    check("numeric chroot maps", rs.copr_chroot("44"), "fedora-44-x86_64")
+    check("rawhide maps", rs.copr_chroot("rawhide"), "fedora-rawhide-x86_64")
+    check("full chroot unchanged", rs.copr_chroot("fedora-45-x86_64"), "fedora-45-x86_64")
+    old_builds, old_specs = rs.H.newest_builds, rs.H.specs
+    try:
+        rs.H.newest_builds = lambda: {"nimbra": (None, None, None, 11506483)}
+        rs.H.specs = lambda: []
+        import tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as tf:
+            tf.write("nimbra|44|nimbra-0.1.66-3.fc44.x86_64|true|PASS|\n")
+            tmp = tf.name
+        try:
+            table = rs.install_table([tmp])
+        finally:
+            os.unlink(tmp)
+    finally:
+        rs.H.newest_builds, rs.H.specs = old_builds, old_specs
+    check("install table row has full chroot",
+          "| nimbra | 11506483 | fedora-44-x86_64 | nimbra-0.1.66-3.fc44.x86_64 | PASS |" in table,
+          True)
+    check("install table row has no short chroot",
+          "| 44 |" in table, False)
+
     if FAILS:
         for f in FAILS:
             print("FAIL: %s" % f)
