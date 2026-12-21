@@ -2,7 +2,7 @@
 
 Name:           hatter-icon-theme
 Version:        4.3
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Icon theme from Mibea/Hatter
 License:        GPL-3.0-or-later
 URL:            https://github.com/Mibea/Hatter
@@ -43,6 +43,7 @@ for t in %{buildroot}%{_datadir}/icons/*/; do
     gtk-update-icon-cache -q "$t" 2>/dev/null || true
 done
 
+find %{buildroot} -name icon-theme.cache -delete
 find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/package-type' \) -delete 2>/dev/null || true
 
 %files
@@ -59,6 +60,9 @@ for t in %{_datadir}/icons/Hatter*/; do
 done
 
 %changelog
+* Mon Dec 21 2026 Ackerman-00 <no-reply> - 4.3-3
+- Drop prebuilt icon-theme.cache so the %post-generated cache is not owned
+
 * Mon Dec 21 2026 Ackerman-00 <no-reply> - 4.3-2
 - Declare Requires(post)/Requires(postun) gtk-update-icon-cache for scriptlets
 
