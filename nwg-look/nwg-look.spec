@@ -5,7 +5,7 @@ Version:        1.2.1
 %gometa
 
 Name:           nwg-look
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        GTK3 settings editor for Wayland compositors
 
 License:        MIT
@@ -28,6 +28,8 @@ Requires:       hicolor-icon-theme
 Requires(post):     desktop-file-utils
 Requires(post):     gtk-update-icon-cache
 Requires(postun):   gtk-update-icon-cache
+Requires(postun):   desktop-file-utils
+Requires(posttrans): gtk-update-icon-cache
 
 %description
 nwg-look is a GTK3 settings editor for Wayland compositors.
@@ -76,6 +78,9 @@ esac
 %{_datadir}/icons/hicolor/scalable/apps/nwg-look.svg
 
 %changelog
+* Mon Dec 21 2026 Ackerman-00 <no-reply> - 1.2.1-8
+- Declare Requires(postun) desktop-file-utils and Requires(posttrans) gtk-update-icon-cache
+
 * Mon Nov 16 2026 Ackerman-00 <no-reply> - 1.2.1-7
 - Own the hicolor icon the way the desktop-app guideline requires:
   Requires hicolor-icon-theme and update the icon cache and desktop

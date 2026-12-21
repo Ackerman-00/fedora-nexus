@@ -6,7 +6,7 @@
 
 Name:           opencad-studio
 Version:        2026.51
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Open-source 2D/3D CAD with native DWG/DXF support
 
 License:        GPL-3.0-only
@@ -39,6 +39,8 @@ Requires:       mesa-dri-drivers
 Requires:       vulkan-loader
 Requires:       xkeyboard-config
 Requires:       hicolor-icon-theme
+Requires(post): gtk-update-icon-cache
+Requires(postun): gtk-update-icon-cache
 Recommends:     mesa-vulkan-drivers
 Recommends:     xdg-desktop-portal
 Recommends:     xdg-utils
@@ -97,5 +99,8 @@ gtk-update-icon-cache -f -t %{_datadir}/icons/hicolor || :
 gtk-update-icon-cache -f -t %{_datadir}/icons/hicolor || :
 
 %changelog
+* Mon Dec 21 2026 Ackerman-00 <no-reply> - 2026.51-2
+- Declare Requires(post)/Requires(postun) gtk-update-icon-cache for scriptlets
+
 * Mon Dec 14 2026 Ackerman-00 <no-reply> - 2026.51-1
 - Auto-update to upstream release v2026.51

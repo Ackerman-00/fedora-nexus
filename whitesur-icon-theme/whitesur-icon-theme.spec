@@ -2,7 +2,7 @@
 
 Name:           whitesur-icon-theme
 Version:        2026.09.10
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        WhiteSur macOS-like icon theme
 License:        GPL-3.0-or-later
 URL:            https://github.com/vinceliuice/WhiteSur-icon-theme
@@ -13,6 +13,7 @@ BuildRequires:  bash
 BuildRequires:  coreutils
 BuildRequires:  sed
 BuildRequires:  gtk-update-icon-cache
+Requires(post): gtk-update-icon-cache
 
 %description
 WhiteSur macOS-like icon theme (2026-09-10 release), packaged from upstream git.
@@ -38,6 +39,9 @@ gtk-update-icon-cache -q %{_datadir}/icons/WhiteSur 2>/dev/null || :
 for t in %{_datadir}/icons/WhiteSur*; do gtk-update-icon-cache -q "$t" 2>/dev/null || :; done
 
 %changelog
+* Mon Dec 21 2026 Ackerman-00 <no-reply> - 2026.09.10-3
+- Declare Requires(post) gtk-update-icon-cache for %post scriptlet
+
 * Sat Nov 14 2026 Ackerman-00 <no-reply> - 2026.09.10-2
 - Move the in-app updater strip into %install
 

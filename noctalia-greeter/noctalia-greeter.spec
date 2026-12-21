@@ -4,7 +4,7 @@
 
 Name:           noctalia-greeter
 Version:        1.7.3^%{gitdate}git%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Login greeter for greetd with the Noctalia Shell look and feel
 
 License:        MIT AND Apache-2.0
@@ -60,6 +60,7 @@ Requires:       greetd
 # upstream PACKAGING.md: xsessions entries need startx at runtime
 Recommends:     xorg-x11-xinit
 Requires:       wlroots >= 0.20.2
+Requires(post): systemd
 
 %description
 A minimal login greeter for greetd that matches the look and feel of Noctalia
@@ -156,5 +157,8 @@ if [ "$1" -eq 0 ] && [ -L /etc/systemd/system/display-manager.service ]; then
 fi
 
 %changelog
+* Mon Dec 21 2026 Ackerman-00 <no-reply> - 1.7.3^20261220152214git35e9114-2
+- Declare Requires(post) systemd for systemctl calls in %post
+
 * Sun Dec 20 2026 Ackerman-00 <no-reply> - 1.7.3^20261220152214git35e9114-1
 - Nightly sync with upstream main branch (Commit: 35e9114)

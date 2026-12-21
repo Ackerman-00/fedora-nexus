@@ -6,7 +6,7 @@
 
 Name:           astal-libs
 Version:        0^%{gitdate}git%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Astal libraries
 
 License:        LGPL-2.1-only
@@ -56,6 +56,8 @@ Development files for %{name}.
 %{summary}.
 
 Requires:       libcava%{?_isa} = 1.0.0
+Requires(post): glib2
+Requires(postun): glib2
 
 %prep
 %autosetup -n astal-%{commit} -p1
@@ -210,5 +212,8 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 %{_libdir}/pkgconfig/quarrel-0.1.pc
 
 %changelog
+* Mon Dec 21 2026 Ackerman-00 <no-reply> - 0^20261128122733gitc1d0713-2
+- Declare Requires(post)/Requires(postun) glib2 for glib-compile-schemas scriptlets
+
 * Sat Nov 28 2026 Ackerman-00 <no-reply> - 0^20261128122733gitc1d0713-1
 - Nightly sync with upstream main branch (Commit: c1d0713)

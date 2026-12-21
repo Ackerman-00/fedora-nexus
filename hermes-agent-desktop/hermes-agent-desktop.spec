@@ -11,7 +11,7 @@ Name:           hermes-agent-desktop
 # epoch 1: stable-tag re-pin
 Epoch:          1
 Version:        0.23.6^%{gitdate}git%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Native desktop shell for Hermes Agent (git snapshot)
 License:        MIT
 URL:            https://github.com/NousResearch/hermes-agent
@@ -60,6 +60,7 @@ Recommends:     ffmpeg
 Recommends:     ffmpeg-libs
 Requires(post): gtk-update-icon-cache
 Requires(postun): gtk-update-icon-cache
+Requires(posttrans): gtk-update-icon-cache
 
 %description
 Hermes Agent desktop: chat sessions, background agent work, file browsing and
@@ -143,6 +144,9 @@ esac
 %{_datadir}/icons/hicolor/512x512/apps/hermes-agent-desktop.png
 
 %changelog
+* Mon Dec 21 2026 Ackerman-00 <no-reply> - 1:0.23.6^20261202042031gita6d60ed-2
+- Declare Requires(posttrans) gtk-update-icon-cache for %posttrans scriptlet
+
 * Sat Dec 05 2026 Ackerman-00 <no-reply> - 1:0.23.6^20261202042031gita6d60ed-1
 - Pin to stable tag v0.23.6: main-snapshot UI needed a backend RPC stable lacks
 
