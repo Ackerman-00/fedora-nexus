@@ -8,7 +8,7 @@
 
 Name:           ladybird-unstable
 Version:        0.0.0
-Release:        80.20261221git96f5462%{?dist}
+Release:        81.20261221git96f5462%{?dist}
 Summary:        Truly independent web browser (git master; unstable)
 License:        BSD-2-Clause
 URL:            https://ladybird.org
@@ -45,6 +45,8 @@ Requires:       libwayland-client.so.0()(64bit)
 Requires:       libxcb-icccm.so.4()(64bit)
 Requires:       libxcb.so.1()(64bit)
 Requires:       hicolor-icon-theme
+Requires(post): gtk-update-icon-cache
+Requires(postun): gtk-update-icon-cache
 Recommends:     qt6-qtwayland
 Recommends:     mesa-vulkan-drivers
 
@@ -185,6 +187,9 @@ gtk-update-icon-cache -q %{_datadir}/icons/hicolor 2>/dev/null || :
 gtk-update-icon-cache -q %{_datadir}/icons/hicolor 2>/dev/null || :
 
 %changelog
+* Mon Dec 21 2026 Ackerman-00 <no-reply> - 0.0.0-81.20261221git96f5462
+- Declare Requires(post)/Requires(postun) gtk-update-icon-cache for icon cache scriptlets
+
 * Mon Dec 21 2026 Ackerman-00 <no-reply> - 0.0.0-80.20261221git96f5462
 - Refresh snapshot 903a652 -> 96f5462 (upstream commit dated 2026-12-21T03:41:14Z)
 
