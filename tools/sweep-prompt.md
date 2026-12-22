@@ -1066,8 +1066,8 @@ you touch, plus a rotating sample of at least 5 others.
      2026-12-03; discover it fresh every run)
   b. REAL INSTALL TEST IN A CLEAN FEDORA CONTAINER. You need a
      working container runtime on the runner. Docker is
-     preinstalled on the ubuntu-24.04 runner (never assume
-     ubuntu-latest) - VERIFY it first: `docker version` (and `docker run --rm hello-world`
+     preinstalled on the rolling ubuntu-latest runner (do not pin an
+     image label) - VERIFY it first: `docker version` (and `docker run --rm hello-world`
      once to confirm the daemon works; on GitHub runners no sudo
      is needed). If docker is missing, broken, or the daemon is
      down, INSTALL it yourself:
@@ -2127,8 +2127,9 @@ red and be named.
 
 ORCHESTRATION - PARALLEL SUBAGENT DELEGATION (MANDATORY).
 This run sweeps the whole fleet (count via `ls */*.spec | wc -l`, NEVER
-hardcode it - the number changes) across the 4 COPR chroots on a
-360-minute budget, so DELEGATE instead of grinding: prefer many
+hardcode it - the number changes) across every enabled COPR chroot
+(discover the live count; do not hardcode it) on a 360-minute budget,
+so DELEGATE instead of grinding: prefer many
 narrow concurrent subagents over one wide serial loop. Batch
 independent work into a SINGLE message carrying multiple concurrent
 Task spawns - never spawn one, wait for it, then spawn the next.
