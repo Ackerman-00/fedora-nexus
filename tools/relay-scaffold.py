@@ -108,14 +108,73 @@ def copr_chroot(cell):
     return c
 
 
+def build_nvr(name, url):
+    """The SRPM NVR carried by a COPR source_package.url, or None."""
+    base = os.path.basename((url or "").split("?")[0])
+    if not base.endswith(".src.rpm"):
+        return None
+    base = base[:-len(".src.rpm")]
+    prefix = (name or "") + "-"
+    return base[len(prefix):] if base.startswith(prefix) else base
+
+
+def nvr_key(name, nvr):
+    """Normalize an installed NVR and an SRPM NVR to the same comparison key."""
+    s = (nvr or "").strip()
+    s = re.sub(r"^\d+:", "", s)
+    s = re.sub(r"\.(?:src|x86_64|noarch|i686|aarch64)\.rpm$", "", s)
+    s = re.sub(r"\.(?:x86_64|noarch|i686|aarch64)$", "", s)
+    s = re.sub(r"\.fc\d+$", "", s)
+    prefix = (name or "") + "-"
+    if name and s.startswith(prefix):
+        s = s[len(prefix):]
+    return s
+
+
+def succeeded_build_ids(builds):
+    """(COPR package, normalized SRPM NVR) -> newest succeeded build id."""
+    out = {}
+    for b in builds:
+        if b.get("state") != "succeeded":
+            continue
+        sp = b.get("source_package") or {}
+        name = sp.get("name")
+        nvr = build_nvr(name, sp.get("url"))
+        if not name or not nvr:
+            continue
+        key = (name, nvr_key(name, nvr))
+        out[key] = max(out.get(key, 0), b.get("id", 0))
+    return out
+
+
+def all_builds():
+    rows, off = [], 0
+    while True:
+        d = H.get_json("%s/build/list?ownername=ackerman&projectname=nexus"
+                       "&limit=200&offset=%d" % (H.COPR, off))
+        items = d.get("items", [])
+        rows.extend(items)
+        if len(items) < 200:
+            break
+        off += 200
+        if off > 3000:
+            break
+    return rows
+
+
 def install_table(rows_paths):
     """Install-test rows from every install-sweep rows.txt, with the COPR build id.
 
     rows.txt is the sweep's own log: pkg|chroot|nvr|smoke|verdict|why. The build
-    id comes from COPR so a row can be traced to the build users download. One
-    sweep per chroot means the caller passes several files.
+    id is the succeeded COPR build that produced the installed NVR, never a
+    newer failed/running build for a different NVR. One sweep per chroot means
+    the caller passes several files.
     """
     builds = {name: v[3] for name, v in H.newest_builds().items()}
+    try:
+        by_nvr = succeeded_build_ids(all_builds())
+    except Exception:
+        by_nvr = {}
     names = {}
     for sp in H.specs():
         names[os.path.basename(os.path.dirname(sp))] = (H.spec_field(sp, "Name") or "").strip()
@@ -133,8 +192,13 @@ def install_table(rows_paths):
             seen[(pkg, copr_chroot(chroot))] = (nvr, verdict)
     for (pkg, chroot) in sorted(seen):
         nvr, verdict = seen[(pkg, chroot)]
-        bid = builds.get(pkg) or builds.get(names.get(pkg, ""), "-")
-        out.append("| %s | %s | %s | %s | %s |" % (pkg, bid, chroot, nvr or "-", verdict))
+        name = names.get(pkg) or pkg
+        bid = (by_nvr.get((pkg, nvr_key(pkg, nvr)))
+               or by_nvr.get((name, nvr_key(name, nvr))))
+        if not bid and not by_nvr:
+            bid = builds.get(pkg) or builds.get(name)
+        out.append("| %s | %s | %s | %s | %s |"
+                   % (pkg, bid or "-", chroot, nvr or "-", verdict))
     return "\n".join(out)
 
 

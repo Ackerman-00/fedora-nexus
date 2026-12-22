@@ -129,24 +129,59 @@ def main():
     check("numeric chroot maps", rs.copr_chroot("44"), "fedora-44-x86_64")
     check("rawhide maps", rs.copr_chroot("rawhide"), "fedora-rawhide-x86_64")
     check("full chroot unchanged", rs.copr_chroot("fedora-45-x86_64"), "fedora-45-x86_64")
-    old_builds, old_specs = rs.H.newest_builds, rs.H.specs
+    check("nvr key strips epoch arch dist and package",
+          rs.nvr_key("zen-browser", "2:zen-browser-1.26b-1.fc44.x86_64"), "1.26b-1")
+    check("nvr key strips src.rpm wrapper",
+          rs.nvr_key("nimbra", "nimbra-0.1.66-3.src.rpm"), "0.1.66-3")
+    check("build nvr strips package prefix",
+          rs.build_nvr("nimbra", "https://x/srpm-builds/1/nimbra-0.1.66-3.src.rpm"),
+          "0.1.66-3")
+    check("running builds are not succeeded citations",
+          rs.succeeded_build_ids([{"id": 1, "state": "running",
+                                   "source_package": {"name": "a",
+                                                      "url": "https://x/a-1-1.src.rpm"}}]),
+          {})
+    old_builds, old_specs, old_all = rs.H.newest_builds, rs.H.specs, rs.all_builds
     try:
-        rs.H.newest_builds = lambda: {"nimbra": (None, None, None, 11506483)}
+        # newest build is running release 4; installed release 3 must cite the
+        # succeeded release-3 build, not the in-flight one.
+        rs.H.newest_builds = lambda: {"nimbra": (None, None, "running", 11599999)}
         rs.H.specs = lambda: []
+        rs.all_builds = lambda: [
+            {"id": 11599999, "state": "running",
+             "source_package": {"name": "nimbra",
+                                "url": "https://x/srpm-builds/11599999/nimbra-0.1.66-4.src.rpm"}},
+            {"id": 11506483, "state": "succeeded",
+             "source_package": {"name": "nimbra",
+                                "url": "https://x/srpm-builds/11506483/nimbra-0.1.66-3.src.rpm"}},
+            {"id": 11506440, "state": "succeeded",
+             "source_package": {"name": "zen-browser",
+                                "url": "https://x/srpm-builds/11506440/zen-browser-1.26b-1.src.rpm"}},
+        ]
         import tempfile
         with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as tf:
-            tf.write("nimbra|44|nimbra-0.1.66-3.fc44.x86_64|true|PASS|\n")
+            tf.write("nimbra|44|nimbra-0.1.66-3.fc44.x86_64|true|PASS|\n"
+                     "zen-browser|44|2:zen-browser-1.26b-1.fc44.x86_64|true|PASS|\n"
+                     "ghostty|44|ghostty-9.9.9-1.fc44.x86_64|true|PASS|\n")
             tmp = tf.name
         try:
             table = rs.install_table([tmp])
         finally:
             os.unlink(tmp)
     finally:
-        rs.H.newest_builds, rs.H.specs = old_builds, old_specs
-    check("install table row has full chroot",
+        rs.H.newest_builds, rs.H.specs, rs.all_builds = old_builds, old_specs, old_all
+    check("install table cites succeeded build for the installed NVR",
           "| nimbra | 11506483 | fedora-44-x86_64 | nimbra-0.1.66-3.fc44.x86_64 | PASS |" in table,
           True)
-    check("install table row has no short chroot",
+    check("install table does not cite an in-flight build",
+          "11599999" in table, False)
+    check("install table matches epoch+dist installed NVR",
+          "| zen-browser | 11506440 | fedora-44-x86_64 | 2:zen-browser-1.26b-1.fc44.x86_64 | PASS |" in table,
+          True)
+    check("unmatched installed NVR gets no build id",
+          "| ghostty | - | fedora-44-x86_64 | ghostty-9.9.9-1.fc44.x86_64 | PASS |" in table,
+          True)
+    check("install table row has full chroot",
           "| 44 |" in table, False)
 
     if FAILS:
