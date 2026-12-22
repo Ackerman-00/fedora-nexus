@@ -1,5 +1,5 @@
 Name:           gpu-screen-recorder
-Version:        6.2.3
+Version:        6.2.4
 Release:        1%{?dist}
 Summary:        A shadowplay-like screen recorder for Linux. The fastest screen recorder for Linux
 
@@ -7,7 +7,7 @@ License:        GPL-3.0-or-later
 URL:            https://git.dec05eba.com/gpu-screen-recorder/about
 
 Source0:        https://dec05eba.com/snapshot/gpu-screen-recorder.git.%{version}.tar.gz
-# sha256: f5e022d919066d573da09a522c4cd42ba4f8b577602617d80347fc4769644392
+# sha256: 7074961abcfaea2bd2b21ddfd495525182b27c2d824eb93207b642a4f5b0fd2b
 
 ExclusiveArch:  x86_64
 
@@ -69,7 +69,7 @@ on both X11 and Wayland.
 
 find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/package-type' \) -delete 2>/dev/null || true
 %check
-%meson_test || true
+%meson_test
 
 %files
 %license LICENSE external_licenses/LICENSE-*
@@ -86,5 +86,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 /usr/lib/modprobe.d/gsr-nvidia.conf
 
 %changelog
-* Fri Dec 11 2026 Ackerman-00 <no-reply> - 6.2.3-1
-- Update to version 6.2.3
+* Tue Dec 22 2026 Ackerman-00 <no-reply> - 6.2.4-1
+- Update to version 6.2.4
