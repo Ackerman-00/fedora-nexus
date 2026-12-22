@@ -131,11 +131,11 @@ def nvr_key(name, nvr):
     return s
 
 
-def succeeded_build_ids(builds):
-    """(COPR package, normalized SRPM NVR) -> newest succeeded build id."""
+def nvr_build_ids(builds, states):
+    """(COPR package, normalized SRPM NVR) -> newest build id in states."""
     out = {}
     for b in builds:
-        if b.get("state") != "succeeded":
+        if b.get("state") not in states:
             continue
         sp = b.get("source_package") or {}
         name = sp.get("name")
@@ -145,6 +145,11 @@ def succeeded_build_ids(builds):
         key = (name, nvr_key(name, nvr))
         out[key] = max(out.get(key, 0), b.get("id", 0))
     return out
+
+
+def succeeded_build_ids(builds):
+    """(COPR package, normalized SRPM NVR) -> newest succeeded build id."""
+    return nvr_build_ids(builds, ("succeeded",))
 
 
 def all_builds():
@@ -172,9 +177,11 @@ def install_table(rows_paths):
     """
     builds = {name: v[3] for name, v in H.newest_builds().items()}
     try:
-        by_nvr = succeeded_build_ids(all_builds())
+        builds_all = all_builds()
+        by_nvr = succeeded_build_ids(builds_all)
+        running = nvr_build_ids(builds_all, ("running",))
     except Exception:
-        by_nvr = {}
+        by_nvr, running = {}, {}
     names = {}
     for sp in H.specs():
         names[os.path.basename(os.path.dirname(sp))] = (H.spec_field(sp, "Name") or "").strip()
@@ -193,9 +200,12 @@ def install_table(rows_paths):
     for (pkg, chroot) in sorted(seen):
         nvr, verdict = seen[(pkg, chroot)]
         name = names.get(pkg) or pkg
-        bid = (by_nvr.get((pkg, nvr_key(pkg, nvr)))
-               or by_nvr.get((name, nvr_key(name, nvr))))
-        if not bid and not by_nvr:
+        key_pkg, key_name = nvr_key(pkg, nvr), nvr_key(name, nvr)
+        bid = (by_nvr.get((pkg, key_pkg))
+               or by_nvr.get((name, key_name))
+               or running.get((pkg, key_pkg))
+               or running.get((name, key_name)))
+        if not bid and not by_nvr and not running:
             bid = builds.get(pkg) or builds.get(name)
         out.append("| %s | %s | %s | %s | %s |"
                    % (pkg, bid or "-", chroot, nvr or "-", verdict))

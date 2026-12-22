@@ -142,22 +142,24 @@ def main():
                                                       "url": "https://x/a-1-1.src.rpm"}}]),
           {})
     old_builds, old_specs, old_all = rs.H.newest_builds, rs.H.specs, rs.all_builds
+    running_build = {
+        "id": 11599999, "state": "running",
+        "source_package": {"name": "nimbra",
+                           "url": "https://x/srpm-builds/11599999/nimbra-0.1.66-4.src.rpm"}}
+    ok_build = {
+        "id": 11506483, "state": "succeeded",
+        "source_package": {"name": "nimbra",
+                           "url": "https://x/srpm-builds/11506483/nimbra-0.1.66-3.src.rpm"}}
+    zen_build = {
+        "id": 11506440, "state": "succeeded",
+        "source_package": {"name": "zen-browser",
+                           "url": "https://x/srpm-builds/11506440/zen-browser-1.26b-1.src.rpm"}}
     try:
         # newest build is running release 4; installed release 3 must cite the
         # succeeded release-3 build, not the in-flight one.
         rs.H.newest_builds = lambda: {"nimbra": (None, None, "running", 11599999)}
         rs.H.specs = lambda: []
-        rs.all_builds = lambda: [
-            {"id": 11599999, "state": "running",
-             "source_package": {"name": "nimbra",
-                                "url": "https://x/srpm-builds/11599999/nimbra-0.1.66-4.src.rpm"}},
-            {"id": 11506483, "state": "succeeded",
-             "source_package": {"name": "nimbra",
-                                "url": "https://x/srpm-builds/11506483/nimbra-0.1.66-3.src.rpm"}},
-            {"id": 11506440, "state": "succeeded",
-             "source_package": {"name": "zen-browser",
-                                "url": "https://x/srpm-builds/11506440/zen-browser-1.26b-1.src.rpm"}},
-        ]
+        rs.all_builds = lambda: [running_build, ok_build, zen_build]
         import tempfile
         with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as tf:
             tf.write("nimbra|44|nimbra-0.1.66-3.fc44.x86_64|true|PASS|\n"
@@ -168,6 +170,16 @@ def main():
             table = rs.install_table([tmp])
         finally:
             os.unlink(tmp)
+        # installed release 4 has only a running build, whose chroot task
+        # already published the NVR: cite that build.
+        rs.all_builds = lambda: [running_build]
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as tf:
+            tf.write("nimbra|44|nimbra-0.1.66-4.fc44.x86_64|true|PASS|\n")
+            tmp2 = tf.name
+        try:
+            table2 = rs.install_table([tmp2])
+        finally:
+            os.unlink(tmp2)
     finally:
         rs.H.newest_builds, rs.H.specs, rs.all_builds = old_builds, old_specs, old_all
     check("install table cites succeeded build for the installed NVR",
@@ -180,6 +192,9 @@ def main():
           True)
     check("unmatched installed NVR gets no build id",
           "| ghostty | - | fedora-44-x86_64 | ghostty-9.9.9-1.fc44.x86_64 | PASS |" in table,
+          True)
+    check("running build cited only for its own NVR",
+          "| nimbra | 11599999 | fedora-44-x86_64 | nimbra-0.1.66-4.fc44.x86_64 | PASS |" in table2,
           True)
     check("install table row has full chroot",
           "| 44 |" in table, False)
