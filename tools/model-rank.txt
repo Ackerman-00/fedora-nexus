@@ -1,6 +1,7 @@
 # free-model cascade ranking - strongest first, in tiers
 # authority: opencode curated list > live catalog > published independent scores > vendor claims
 # order is set by the per-run web check in tools/sweep-prompt.md, not by hand
+# 2026-12-23 re-check (run 51372591405): live catalog 146 ids, 11 zero-price ids, same selectable roster; benchleader.com coding read 2026-12-23 DeepSeek V4.1 Flash 1214 72.1 vs Muse Ember 1.1 70.1 (compare updated 2026-12-21); opencode.ai/data 7-day usage DeepSeek leads; no new free id, order stands.
 
 # tier 1 - independently scored leaders
 # expiry watch: muse-ember-1.1-free free access was announced to end 2026-12-15 23:59 PT; still \$0 in live catalog re-reads 2026-12-13, 2026-12-16 and 2026-12-17 (132 ids, 10 -free ids incl. mimo-v2.6-flash-free, deepseek-v4.1-flash-free, hy4-flash-free, flint-v1.1-free) - re-tier if price changes; web check 2026-12-17: AA Terminal-Bench leaders (Kimi K3.1 Pro 68.2, GLM-5.3 40.9) are not in the free catalog, muse-ember stays leader per owner directive
