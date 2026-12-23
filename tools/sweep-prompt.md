@@ -2149,8 +2149,8 @@ THE FAN-OUTS THAT ACTUALLY PAY:
     returning `pkg | pinned | upstream | source` rows
   - dependency audit: one per package dir, BuildRequires/Requires
     reconciled against upstream
-  - install/teardown sweep: one per container batch (f43 / f44 / f45
-    / rawhide)
+  - install/teardown sweep: one per container batch (f44 / f45 /
+    rawhide; check the COPR project chroots each run - F43 is EOL)
   - CVE triage (OSV): one per package cluster
 BOUND THE FAN-OUT: free-tier gateways drop sockets under load
 (AI_APICallError), so cap concurrent spawns (about 4-6) and split
