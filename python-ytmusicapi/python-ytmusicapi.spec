@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           python-ytmusicapi
-Version:        1.12.4
+Version:        1.12.5
 Release:        1%{?dist}
 Summary:        Unofficial API for YouTube Music
 
@@ -39,6 +39,9 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_bindir}/ytmusicapi
 
 %changelog
+* Wed Dec 23 2026 Ackerman-00 <no-reply> - 1.12.5-1
+- Auto-update to upstream PyPI release 1.12.5
+
 * Tue Nov 17 2026 Ackerman-00 <no-reply> - 1.12.4-1
 - Auto-update to upstream PyPI release 1.12.4
 
