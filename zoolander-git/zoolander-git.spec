@@ -1,11 +1,12 @@
 %global zooland_commit   d84fc86b0db1e81b4bcf070d8802884014d62450
+%global otter_utils_commit 474a371f85b006b75d90286e381a018f852ceaf9
 %global shortcommit     0d40dec
 %global gitdate         20261224191309
 %global base_version    0.1.84
 
 Name:           zoolander-git
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Zoolander Wayland compositor, built from the git snapshot
 
 License:        MIT
@@ -14,6 +15,8 @@ Source0:        https://git.pika-os.com/api/v1/repos/otter-shell/zoolander/archi
 # sha256: 8a08890221084fccf99dcea9225a6d59f17ae55b32c117571189583f0d44bbb8
 Source1:        https://git.pika-os.com/api/v1/repos/otter-shell/zooland/archive/d84fc86b0db1e81b4bcf070d8802884014d62450.tar.gz#/zooland-d84fc86b0db1e81b4bcf070d8802884014d62450.tar.gz
 # sha256: 8dad68dc07ab604aee95d398352357e3454d42977b8f95b87b3ef2b84a3ff572
+Source2:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-utils/archive/474a371f85b006b75d90286e381a018f852ceaf9.tar.gz#/otter-utils-474a371f85b006b75d90286e381a018f852ceaf9.tar.gz
+# sha256: 03acc0cfafc87c8692be528e491de10be87c30c18656a216bc7a6b82d9ef7739
 
 # built by the otr toolchain over mold: no build-id note to link
 %global debug_package %{nil}
@@ -67,10 +70,12 @@ Built from the git snapshot for the Nexus repository.
 %prep
 tar -xzf %{SOURCE0}
 tar -xzf %{SOURCE1}
+tar -xzf %{SOURCE2}
 
 %build
 cd zoolander
 sh vendor/fetch-luajit.sh
+otr run -M otter_utils=../otter-utils/otr locales/generate.otr
 
 mkdir -p otr-out
 cd otr-out
@@ -111,8 +116,11 @@ install -m 0755 /tmp/zs.new %{buildroot}%{_bindir}/zoolander-session
 install -d %{buildroot}%{_datadir}/wayland-sessions
 sed -e 's|^Exec=/usr/local/bin/.*|Exec=/usr/bin/zoolander-session|' -e 's|^TryExec=/usr/local/bin/.*|TryExec=/usr/bin/zoolander-session|' ../zoolander.desktop > %{buildroot}%{_datadir}/wayland-sessions/zoolander.desktop
 install -D -m 0644 ../zoolander-portals.conf %{buildroot}%{_datadir}/xdg-desktop-portal/zoolander-portals.conf
+otr run ../../otter-utils/otr/i18n_tool.otr -- desktop ../locales %{buildroot}%{_datadir}/wayland-sessions/zoolander.desktop
 install -d %{buildroot}%{_datadir}/zoolander/config
 install -m 0644 ../config/starter/*.lua %{buildroot}%{_datadir}/zoolander/config/
+install -d %{buildroot}%{_datadir}/zoolander/sounds
+install -m 0644 ../share/zoolander/sounds/*.wav %{buildroot}%{_datadir}/zoolander/sounds/
 # Working terminal keybind, raw XKB keysym for Return
 sed -i -e 's|zl.exec_command("otter-term")|zl.exec_command("kitty")|' \
        -e 's|zl.KEY_RETURN|0xff0d|' \
@@ -143,5 +151,7 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
+* Thu Dec 24 2026 Ackerman-00 <no-reply> - 0.1.84+git20261224191309.0d40dec-2
+- Add otter-utils source, generate locale strings, localize the desktop entry and install sound clips
 * Thu Dec 24 2026 Ackerman-00 <no-reply> - 0.1.84+git20261224191309.0d40dec-1
 - Nightly sync with upstream main branch (Commit: 0d40dec)
