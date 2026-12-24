@@ -1,20 +1,20 @@
-%global zooland_commit   d84fc86b0db1e81b4bcf070d8802884014d62450
+%global zooland_commit   b47fe38caac36bb75e5a245bdcbcd3fbab434f81
 %global otter_utils_commit 474a371f85b006b75d90286e381a018f852ceaf9
-%global shortcommit     0d40dec
-%global gitdate         20261224191309
-%global base_version    0.1.84
+%global shortcommit     87ce21d
+%global gitdate         20261224224053
+%global base_version    0.1.85
 
 Name:           zoolander-git
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        Zoolander Wayland compositor, built from the git snapshot
 
 License:        MIT
 URL:            https://git.pika-os.com/otter-shell/zoolander
-Source0:        https://git.pika-os.com/api/v1/repos/otter-shell/zoolander/archive/0d40dec80fd6ec9f20332097d0d5746cf0073cf2.tar.gz#/zoolander-0d40dec80fd6ec9f20332097d0d5746cf0073cf2.tar.gz
-# sha256: 8a08890221084fccf99dcea9225a6d59f17ae55b32c117571189583f0d44bbb8
-Source1:        https://git.pika-os.com/api/v1/repos/otter-shell/zooland/archive/d84fc86b0db1e81b4bcf070d8802884014d62450.tar.gz#/zooland-d84fc86b0db1e81b4bcf070d8802884014d62450.tar.gz
-# sha256: 8dad68dc07ab604aee95d398352357e3454d42977b8f95b87b3ef2b84a3ff572
+Source0:        https://git.pika-os.com/api/v1/repos/otter-shell/zoolander/archive/87ce21d4eff67f42e6dee15ea5f0f349dd92e4f4.tar.gz#/zoolander-87ce21d4eff67f42e6dee15ea5f0f349dd92e4f4.tar.gz
+# sha256: 3deec3afb91ce9c9c3747826df6f2a0d99dd5a5ba4115d11250a505684026bc9
+Source1:        https://git.pika-os.com/api/v1/repos/otter-shell/zooland/archive/b47fe38caac36bb75e5a245bdcbcd3fbab434f81.tar.gz#/zooland-b47fe38caac36bb75e5a245bdcbcd3fbab434f81.tar.gz
+# sha256: 961c8df125aa9a65f01cfa8ba9211ff1cccef9685ededd0f2edb3aa11ba1b235
 Source2:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-utils/archive/474a371f85b006b75d90286e381a018f852ceaf9.tar.gz#/otter-utils-474a371f85b006b75d90286e381a018f852ceaf9.tar.gz
 # sha256: 03acc0cfafc87c8692be528e491de10be87c30c18656a216bc7a6b82d9ef7739
 
@@ -151,7 +151,5 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
-* Thu Dec 24 2026 Ackerman-00 <no-reply> - 0.1.84+git20261224191309.0d40dec-2
-- Add otter-utils source, generate locale strings, localize the desktop entry and install sound clips
-* Thu Dec 24 2026 Ackerman-00 <no-reply> - 0.1.84+git20261224191309.0d40dec-1
-- Nightly sync with upstream main branch (Commit: 0d40dec)
+* Thu Dec 24 2026 Ackerman-00 <no-reply> - 0.1.85+git20261224224053.87ce21d-1
+- Nightly sync with upstream main branch (Commit: 87ce21d)
