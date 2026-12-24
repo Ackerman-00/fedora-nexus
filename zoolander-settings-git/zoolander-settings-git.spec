@@ -3,10 +3,10 @@
 %global utils    0.13.129
 %global conf     0.13.129
 %global render   0.13.138
-%global wayland  0.13.138
+%global wayland  0.13.155
 %global theme    0.13.138
 %global ui       0.13.135
-%global desktop  0.13.153
+%global desktop  0.13.157
 
 %global debug_package %{nil}
 %global _missing_build_ids_terminate_build 0
@@ -14,7 +14,7 @@
 
 Name:           zoolander-settings-git
 Version:        %{zsver}
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Graphical settings app for the Zoolander compositor
 
 License:        MIT
@@ -32,13 +32,13 @@ Source3:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-conf/arch
 Source4:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-render/archive/v%{render}.tar.gz#/otter-render-v%{render}.tar.gz
 # sha256: 1877cdf00bdde3e447224b55c4524d78cf9ff083bf87f2bd423ab80f8f5d7dad
 Source5:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-wayland/archive/v%{wayland}.tar.gz#/otter-wayland-v%{wayland}.tar.gz
-# sha256: 69f1a84f78fa1d453c333ecc118fd540b5c7a62af642d729a133439e737078d7
+# sha256: be9c3a9a874472b1bce690996b11261c2950050aace0c5579475711c7f1899c1
 Source6:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-theme/archive/v%{theme}.tar.gz#/otter-theme-v%{theme}.tar.gz
 # sha256: 8d6cbd88575956478a65ae8508c7f68bb4a3643303bac005d79406c8a335d50b
 Source7:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-ui/archive/v%{ui}.tar.gz#/otter-ui-v%{ui}.tar.gz
 # sha256: f20d11e7592eae4681a926b98427c60c01d7ea19a07a7a41913a21e1b13ed3c5
 Source8:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-desktop/archive/v%{desktop}.tar.gz#/otter-desktop-v%{desktop}.tar.gz
-# sha256: fc4a302b67a73bc846530f6ff32fa890c6ef20b9ce2eb166601fc37bca5c760f
+# sha256: de65178978326b9c15d4e8bc9aea901400871090ba8b25faf03e24761c166f30
 Source9:        LICENSE
 # sha256: f115a091c7a4554849e153c0afa5c4ecf74de59ae017645263b76c1fe74df1c7
 # otr c-deps cache
@@ -119,8 +119,8 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
-* Wed Dec 23 2026 Ackerman-00 <no-reply> - 0.13.129-3
+* Thu Dec 24 2026 Ackerman-00 <no-reply> - 0.13.129-4
 - Update the Otter sources to their newest tags (settings 0.13.129,
   geo 0.13.129, utils 0.13.129, conf 0.13.129, render 0.13.138,
-  wayland 0.13.138, theme 0.13.138, ui 0.13.135, desktop 0.13.153;
+  wayland 0.13.155, theme 0.13.138, ui 0.13.135, desktop 0.13.157;
   sha256 of every archive verified)

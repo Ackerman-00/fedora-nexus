@@ -7,14 +7,14 @@
 
 Name:               zen-browser
 Epoch:              2
-Version:        1.27.1b
-Release:        2%{?dist}
+Version:        1.28b
+Release:        1%{?dist}
 Summary:            Zen Browser - A privacy-focused Firefox fork
 
 License:            MPL-2.0
 URL:                https://github.com/zen-browser/desktop
-Source0:            https://github.com/zen-browser/desktop/releases/download/1.27.1b/zen.linux-x86_64.tar.xz
-# sha256: 5191e6107b8bd476addcc1e0997a35f4eb9092a106761578c32f75b9f58a25a9
+Source0:            https://github.com/zen-browser/desktop/releases/download/1.28b/zen.linux-x86_64.tar.xz
+# sha256: 40c8bf8ca5027dec36fdaaacf455b773d1957685e8b5c620f2f5c3e15c596da4
 Source1:            %{full_name}.desktop
 Source2:            policies.json
 Source3:            %{full_name}
@@ -91,7 +91,5 @@ gtk-update-icon-cache -f -t %{_datadir}/icons/hicolor || :
 /opt/%{application_name}
 
 %changelog
-* Sun Dec 20 2026 Ackerman-00 <no-reply> - 2:1.27.1b-2
-- Declare Requires(postun) gtk-update-icon-cache for %postun scriptlet
-* Sat Dec 19 2026 Ackerman-00 <no-reply> - 2:1.27.1b-1
-- Auto-update to upstream release 1.27.1b
+* Thu Dec 24 2026 Ackerman-00 <no-reply> - 2:1.28b-1
+- Auto-update to upstream release 1.28b
