@@ -1,101 +1,94 @@
 {
-  "$schema": "https://opencode.ai/config.json",
-  "model": "opencode/muse-ember-1.1-free",
-  "websearch": {
-    "provider": "random"
-  },
-  "permissions": [
-    {
-      "action": "*",
-      "resource": "*",
-      "effect": "allow"
-    }
-  ],
-  "agents": {
-    "general": {
-      "mode": "subagent",
-      "model": "opencode/muse-ember-1.1-free"
-    },
-    "explore": {
-      "mode": "subagent",
-      "model": "opencode/muse-ember-1.1-free"
-    }
-  },
-  "providers": {
-    "opencode": {
-      "models": {
-        "deepseek-v4.1-flash-free": {
-          "name": "DeepSeek V4.1 Flash Free",
-          "modelID": "deepseek-v4.1-flash-free"
-        },
-        "mimo-v2.6-flash-free": {
-          "name": "MiMo-V2.6-Flash Free",
-          "modelID": "mimo-v2.6-flash-free",
-          "limit": {
-            "context": 200000,
-            "output": 32000
-          }
-        },
-        "nemotron-3.5-super-vl-free": {
-          "name": "Nemotron 3.5 Super VL Free",
-          "modelID": "nemotron-3.5-super-vl-free"
-        },
-        "nemotron-3.5-lightning-free": {
-          "name": "Nemotron 3.5 Lightning Free",
-          "modelID": "nemotron-3.5-lightning-free",
-          "limit": {
-            "context": 262144,
-            "output": 262144
-          }
-        },
-        "iceman-free": {
-          "name": "Iceman Free",
-          "modelID": "iceman-free",
-          "limit": {
-            "context": 262144,
-            "output": 131072
-          }
-        },
-        "big-pickle": {
-          "name": "Big Pickle",
-          "modelID": "big-pickle",
-          "limit": {
-            "context": 200000,
-            "output": 32000
-          }
-        },
-        "hy4-flash-free": {
-          "name": "Hy4 Flash Free",
-          "modelID": "hy4-flash-free",
-          "limit": {
-            "context": 1048576,
-            "output": 65536
-          }
-        },
-        "subq-savant-1.4-free": {
-          "name": "SubQ Savant 1.4 Free",
-          "modelID": "subq-savant-1.4-free",
-          "limit": {
-            "context": 4194304
-          }
-        },
-        "flint-v1.1-free": {
-          "name": "Flint 1.1 Free",
-          "modelID": "flint-v1.1-free",
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          }
-        },
-        "muse-ember-1.1-free": {
-          "name": "Muse Ember 1.1 Free",
-          "modelID": "muse-ember-1.1-free",
-          "limit": {
-            "context": 1048576,
-            "output": 32768
-          }
-        }
-      }
-    }
+ "$schema": "https://opencode.ai/config.json",
+ "model": "opencode/muse-ember-1.1-free",
+ "websearch": {
+  "provider": "random"
+ },
+ "permissions": [
+  {
+   "action": "*",
+   "resource": "*",
+   "effect": "allow"
   }
+ ],
+ "agents": {
+  "general": {
+   "mode": "subagent",
+   "model": "opencode/muse-ember-1.1-free"
+  },
+  "explore": {
+   "mode": "subagent",
+   "model": "opencode/muse-ember-1.1-free"
+  }
+ },
+ "providers": {
+  "opencode": {
+   "models": {
+    "deepseek-v4.1-flash-free": {
+     "name": "DeepSeek V4.1 Flash Free",
+     "modelID": "deepseek-v4.1-flash-free"
+    },
+    "mimo-v2.6-flash-free": {
+     "name": "MiMo-V2.6-Flash Free",
+     "modelID": "mimo-v2.6-flash-free",
+     "limit": {
+      "context": 200000,
+      "output": 32000
+     }
+    },
+    "nemotron-3.5-super-vl-free": {
+     "name": "Nemotron 3.5 Super VL Free",
+     "modelID": "nemotron-3.5-super-vl-free"
+    },
+    "nemotron-3.5-lightning-free": {
+     "name": "Nemotron 3.5 Lightning Free",
+     "modelID": "nemotron-3.5-lightning-free",
+     "limit": {
+      "context": 262144,
+      "output": 262144
+     }
+    },
+    "iceman-free": {
+     "name": "Iceman Free",
+     "modelID": "iceman-free",
+     "limit": {
+      "context": 262144,
+      "output": 131072
+     }
+    },
+    "big-pickle": {
+     "name": "Big Pickle",
+     "modelID": "big-pickle",
+     "limit": {
+      "context": 200000,
+      "output": 32000
+     }
+    },
+    "hy4-flash-free": {
+     "name": "Hy4 Flash Free",
+     "modelID": "hy4-flash-free",
+     "limit": {
+      "context": 1048576,
+      "output": 65536
+     }
+    },
+    "flint-v1.1-free": {
+     "name": "Flint 1.1 Free",
+     "modelID": "flint-v1.1-free",
+     "limit": {
+      "context": 262144,
+      "output": 32768
+     }
+    },
+    "muse-ember-1.1-free": {
+     "name": "Muse Ember 1.1 Free",
+     "modelID": "muse-ember-1.1-free",
+     "limit": {
+      "context": 1048576,
+      "output": 32768
+     }
+    }
+   }
+  }
+ }
 }

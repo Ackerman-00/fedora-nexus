@@ -35,8 +35,6 @@ nemotron-3.5-super-vl-free
 nemotron-3.5-lightning-free
 # no independent score; stealth model - source: OpenCode Zen catalog
 iceman-free
-# 2026-12-05: 4M-token reasoning chat model, tools + PDF input, no independent coding score - source: https://opencode.ai/inference/v1/models 2026-12-05
-subq-savant-1.4-free
 
 # vetoed by owner (2026-10-22): glm-5.3-flash-free, jev-1.13-free (probabilistic classifier, not a coding model)
 # retired from the live catalog: crouton-alpha-free (2026-11-10), Pulse Alpha Free (2026-11-06), inkling-2-small-free (gone after 2026-11-04, absent from the 2026-11-20 catalog read), longcat-2.5-free (absent from the 2026-11-23 catalog read, 105 ids, 10 free chat models), seaglass-alpha-free (absent from the 2026-12-13 catalog read, 118 ids, 11 free incl. big-pickle; tools/model-cascade.sh flags RETIRED)
@@ -76,3 +74,4 @@ subq-savant-1.4-free
 # leader re-read 2026-12-16 (run 49712139367): https://opencode.ai/inference/v1/models serves 129 ids, muse-ember-1.1-free and deepseek-v4.1-flash-free both still listed; llmperks AA coding index 2026-12-15 puts Muse Ember 1.1 at 40.8 ahead of DeepSeek V4.1 Flash among free-selectable ids, gpuwerk Dec 2026 AA table puts DeepSeek V4.1 Flash 1017 (Max) Terminal-Bench 4.1 32.3. muse-ember-1.1-free free access ends 2026-12-15 23:59 PT per the expiry note above; cascade still serves it first today, so the order stands for this run and the next run MUST re-check its price.
 # leader re-read 2026-12-17 (run 49985956507): https://opencode.ai/inference/v1/models serves 132 ids; muse-ember-1.1-free still prices $0 input after its announced 2026-12-15 23:59 PT expiry, so tier 1 stands per the 2026-12-11 owner directive; free roster otherwise unchanged (deepseek-v4.1-flash-free second). Next run MUST re-check price again before leading with it.
 # leader re-read 2026-12-17 (run 50151046080): catalog 132 ids, muse-ember-1.1-free still $0 input, llmperks AA 2026-12-16 puts Muse Ember 1.1 at 40.8 ahead of DeepSeek V4.1 Flash among free ids; order stands.
+# leader re-read 2026-12-24 (run 51522041866): https://opencode.ai/inference/v1/models serves 145 ids, 10 free (9 selectable + owner-vetoed jev-1.13-free); subq-savant-1.4-free retired from the catalog and dropped from tier 3. benchleader.com coding read 2026-12-24: DeepSeek V4.1 Flash 1214 remains the highest-ranked open-weight coder (#17, best LLM for coding as of 22 Dec 2026), Muse Ember 1.1 sits #41; no new free id to tier. Leader unchanged: deepseek-v4.1-flash-free.
