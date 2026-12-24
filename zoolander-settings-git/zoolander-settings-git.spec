@@ -1,12 +1,12 @@
-%global zsver    0.13.129
+%global zsver    0.13.160
 %global geo      0.13.129
-%global utils    0.13.129
+%global utils    0.13.158
 %global conf     0.13.129
 %global render   0.13.138
 %global wayland  0.13.155
 %global theme    0.13.138
-%global ui       0.13.135
-%global desktop  0.13.157
+%global ui       0.13.158
+%global desktop  0.13.158
 
 %global debug_package %{nil}
 %global _missing_build_ids_terminate_build 0
@@ -14,7 +14,7 @@
 
 Name:           zoolander-settings-git
 Version:        %{zsver}
-Release:        4%{?dist}
+Release:        1%{?dist}
 Summary:        Graphical settings app for the Zoolander compositor
 
 License:        MIT
@@ -22,11 +22,11 @@ URL:            https://docs.otter-shell.org/zoolander/configuring/settings-app.
 Provides:       zoolander-settings = %{version}-%{release}
 Conflicts:      zoolander-settings
 Source0:        https://git.pika-os.com/api/v1/repos/otter-shell/zoolander-settings/archive/v%{zsver}.tar.gz#/zoolander-settings-v%{zsver}.tar.gz
-# sha256: d364271d58dcfd8b7bc34f0d105545193bc2ce872c3f05e4a0ff5fcd21bb006b
+# sha256: 679b5044316a0e9a970d4d9dcb8e14011de6935a71dbbbb196230b81254834ae
 Source1:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-geo/archive/v%{geo}.tar.gz#/otter-geo-v%{geo}.tar.gz
 # sha256: e5855a508a3e5af97a0a09f93760ec45c8f4da13d188672f0e402ffed0335c14
 Source2:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-utils/archive/v%{utils}.tar.gz#/otter-utils-v%{utils}.tar.gz
-# sha256: 14617e1fe2394dc629968a7782bbf6f6e55f95132f950ddde0d7da575c10608f
+# sha256: 03acc0cfafc87c8692be528e491de10be87c30c18656a216bc7a6b82d9ef7739
 Source3:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-conf/archive/v%{conf}.tar.gz#/otter-conf-v%{conf}.tar.gz
 # sha256: 8bfc3ee0dc1a5f5fd959ef53d37bf16ee7662360fb6368be6cae6da0f6e07f88
 Source4:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-render/archive/v%{render}.tar.gz#/otter-render-v%{render}.tar.gz
@@ -36,9 +36,9 @@ Source5:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-wayland/a
 Source6:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-theme/archive/v%{theme}.tar.gz#/otter-theme-v%{theme}.tar.gz
 # sha256: 8d6cbd88575956478a65ae8508c7f68bb4a3643303bac005d79406c8a335d50b
 Source7:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-ui/archive/v%{ui}.tar.gz#/otter-ui-v%{ui}.tar.gz
-# sha256: f20d11e7592eae4681a926b98427c60c01d7ea19a07a7a41913a21e1b13ed3c5
+# sha256: ddeabbc19f1f95220d9ddce8f1893ec17c497ad70ef9cad887ccdf9b863c7079
 Source8:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-desktop/archive/v%{desktop}.tar.gz#/otter-desktop-v%{desktop}.tar.gz
-# sha256: de65178978326b9c15d4e8bc9aea901400871090ba8b25faf03e24761c166f30
+# sha256: b0c53864735c1e18bb40c02247555675951ab9a0889e0a4090ef4624f6b97697
 Source9:        LICENSE
 # sha256: f115a091c7a4554849e153c0afa5c4ecf74de59ae017645263b76c1fe74df1c7
 # otr c-deps cache
@@ -119,8 +119,8 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
-* Thu Dec 24 2026 Ackerman-00 <no-reply> - 0.13.129-4
-- Update the Otter sources to their newest tags (settings 0.13.129,
-  geo 0.13.129, utils 0.13.129, conf 0.13.129, render 0.13.138,
-  wayland 0.13.155, theme 0.13.138, ui 0.13.135, desktop 0.13.157;
+* Thu Dec 24 2026 Ackerman-00 <no-reply> - 0.13.160-1
+- Update the Otter sources to their newest tags (settings 0.13.160,
+  geo 0.13.129, utils 0.13.158, conf 0.13.129, render 0.13.138,
+  wayland 0.13.155, theme 0.13.138, ui 0.13.158, desktop 0.13.158;
   sha256 of every archive verified)
