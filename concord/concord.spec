@@ -1,7 +1,7 @@
 %global crate concord
 
 Name:           concord
-Version:        2.8.0
+Version:        2.8.1
 Release:        1%{?dist}
 Summary:        Feature-rich TUI client for Discord
 License:        GPL-3.0-only
@@ -60,5 +60,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_bindir}/concord
 
 %changelog
-* Sat Dec 19 2026 Ackerman-00 <no-reply> - 2.8.0-1
-- Auto-update to upstream stable release v2.8.0
+* Thu Dec 24 2026 Ackerman-00 <no-reply> - 2.8.1-1
+- Auto-update to upstream stable release v2.8.1
