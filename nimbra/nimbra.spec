@@ -7,7 +7,7 @@
 %global __requires_exclude ^libWPEWebKit-2[.]0[.]so[.]1
 Name:           nimbra
 Version:        0.1.86
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A calm, fast email client (native Rust/GPUI)
 License:        MIT
 URL:            https://nimbra.me
@@ -113,8 +113,8 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 desktop-file-validate %{buildroot}%{_datadir}/applications/com.riangle.nimbra.desktop
 test -x %{buildroot}%{_prefix}/lib/nimbra/wpe-webkit-2.0/WPEWebProcess
 test -f %{buildroot}%{_prefix}/lib/nimbra/libWPEWebKit-2.0.so.1
-# the binary must resolve its WPE soname from the payload, not a system rpath
-ldd %{buildroot}%{_bindir}/nimbra | grep -q 'libWPEWebKit-2\.0\.so\.1 => /'
+# WPEWebProcess must resolve libWPEWebKit from the payload, not a system rpath
+ldd %{buildroot}%{_prefix}/lib/nimbra/wpe-webkit-2.0/WPEWebProcess | grep -q 'libWPEWebKit-2\.0\.so\.1 => /'
 
 %files
 %license %{_licensedir}/%{name}/LICENSE
@@ -129,5 +129,7 @@ ldd %{buildroot}%{_bindir}/nimbra | grep -q 'libWPEWebKit-2\.0\.so\.1 => /'
 %{_datadir}/icons/hicolor/*/apps/com.riangle.nimbra.png
 
 %changelog
+* Fri Dec 25 2026 Ackerman-00 <no-reply> - 0.1.86-2
+- Check WPEWebProcess payload library resolution in %check
 * Fri Dec 25 2026 Ackerman-00 <no-reply> - 0.1.86-1
 - Update to upstream release 0.1.86
