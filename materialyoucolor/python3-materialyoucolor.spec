@@ -1,12 +1,13 @@
 Name:           python3-materialyoucolor
-Version:        3.1.0
+Version:        3.1.2
 Release:        1%{?dist}
 Summary:        Material You color generation algorithms (pure Python + C++ quantizer)
 
 License:        MIT
 URL:            https://pypi.org/project/materialyoucolor/
-# sha256: da40c508080460a26a591ad814692c8f862e2971c9216a1feadae73d8ca258c4
-Source0:        https://files.pythonhosted.org/packages/59/8e/9f4cba4a77c7ffb50c6af8b618fcf1a7a300e3b3c7500d9b74025ebdee48/materialyoucolor-3.1.0.tar.gz
+# sha256: a064ffa02b651094d00d021015c67510977e0cb8e4cc171ee85ea33245b76c4f
+# sha256: a064ffa02b651094d00d021015c67510977e0cb8e4cc171ee85ea33245b76c4f
+Source0:        https://files.pythonhosted.org/packages/e4/36/b7597f5b5dfc5c78ca12f745b357f15fb98e9da95128767def1eb91f4941/materialyoucolor-3.1.2.tar.gz
 
 BuildRequires:  python3-devel
 BuildRequires:  pyproject-rpm-macros
@@ -43,5 +44,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %license LICENSE
 
 %changelog
-* Mon Nov 23 2026 Ackerman-00 <no-reply> - 3.1.0-1
-- Auto-update to upstream PyPI release 3.1.0
+* Fri Dec 25 2026 Ackerman-00 <no-reply> - 3.1.2-1
+- Auto-update to upstream PyPI release 3.1.2

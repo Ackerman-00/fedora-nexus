@@ -3,10 +3,10 @@
 %global utils    0.13.158
 %global conf     0.13.129
 %global render   0.13.138
-%global wayland  0.13.155
+%global wayland  0.13.165
 %global theme    0.13.138
-%global ui       0.13.158
-%global desktop  0.13.158
+%global ui       0.13.164
+%global desktop  0.13.166
 
 %global debug_package %{nil}
 %global _missing_build_ids_terminate_build 0
@@ -14,7 +14,7 @@
 
 Name:           zoolander-settings-git
 Version:        %{zsver}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Graphical settings app for the Zoolander compositor
 
 License:        MIT
@@ -32,13 +32,13 @@ Source3:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-conf/arch
 Source4:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-render/archive/v%{render}.tar.gz#/otter-render-v%{render}.tar.gz
 # sha256: 1877cdf00bdde3e447224b55c4524d78cf9ff083bf87f2bd423ab80f8f5d7dad
 Source5:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-wayland/archive/v%{wayland}.tar.gz#/otter-wayland-v%{wayland}.tar.gz
-# sha256: be9c3a9a874472b1bce690996b11261c2950050aace0c5579475711c7f1899c1
+# sha256: ceefceccff8d80622ff2365658e40ac7e97d3c01a550b2a6d18920c86d64f5ed
 Source6:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-theme/archive/v%{theme}.tar.gz#/otter-theme-v%{theme}.tar.gz
 # sha256: 8d6cbd88575956478a65ae8508c7f68bb4a3643303bac005d79406c8a335d50b
 Source7:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-ui/archive/v%{ui}.tar.gz#/otter-ui-v%{ui}.tar.gz
-# sha256: ddeabbc19f1f95220d9ddce8f1893ec17c497ad70ef9cad887ccdf9b863c7079
+# sha256: ce8c6df8dd3c144d8ca4cc99aa0dcb48ed2e4d7c9c9ace9dd3da8e5c5ae93389
 Source8:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-desktop/archive/v%{desktop}.tar.gz#/otter-desktop-v%{desktop}.tar.gz
-# sha256: b0c53864735c1e18bb40c02247555675951ab9a0889e0a4090ef4624f6b97697
+# sha256: f5e515ba6d29c03d0e4b42c36c0a3a19d4e65e2956cbc602634c535312a0870b
 Source9:        LICENSE
 # sha256: f115a091c7a4554849e153c0afa5c4ecf74de59ae017645263b76c1fe74df1c7
 # otr c-deps cache
@@ -119,8 +119,8 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
-* Thu Dec 24 2026 Ackerman-00 <no-reply> - 0.13.160-1
+* Fri Dec 25 2026 Ackerman-00 <no-reply> - 0.13.160-2
 - Update the Otter sources to their newest tags (settings 0.13.160,
   geo 0.13.129, utils 0.13.158, conf 0.13.129, render 0.13.138,
-  wayland 0.13.155, theme 0.13.138, ui 0.13.158, desktop 0.13.158;
+  wayland 0.13.165, theme 0.13.138, ui 0.13.164, desktop 0.13.166;
   sha256 of every archive verified)

@@ -1,13 +1,13 @@
 %global debug_package %{nil}
 
 Name:           hatter-icon-theme
-Version:        4.3
-Release:        3%{?dist}
+Version:        4.4
+Release:        1%{?dist}
 Summary:        Icon theme from Mibea/Hatter
 License:        GPL-3.0-or-later
 URL:            https://github.com/Mibea/Hatter
-Source0:        https://github.com/Mibea/Hatter/archive/refs/tags/V4.3.tar.gz
-# sha256: e990efd55eef7d53723bb6c2661744bccd24d5df46ce75c2d7e74e71c139870f
+Source0:        https://github.com/Mibea/Hatter/archive/refs/tags/V4.4.tar.gz
+# sha256: fa4dc873e12cd27812b61ccacb49709c0361e7f4781234f705a08207414122c1
 
 BuildRequires:  bash
 BuildRequires:  rsync
@@ -22,11 +22,11 @@ Requires(postun): gtk-update-icon-cache
 BuildArch:      noarch
 
 %description
-Hatter icon theme (V4.3 release), built from the upstream Hatter sources.
+Hatter icon theme (V4.4 release), built from the upstream Hatter sources.
 Ships the base theme, nine colour variants and nine Yaru colour variants.
 
 %prep
-%setup -q -n Hatter-4.3
+%setup -q -n Hatter-4.4
 find . -depth -name '* *' -exec bash -c 'for f; do mv -- "$f" "${f// /-}"; done' _ {} +
 
 %build
@@ -60,11 +60,5 @@ for t in %{_datadir}/icons/Hatter*/; do
 done
 
 %changelog
-* Mon Dec 21 2026 Ackerman-00 <no-reply> - 4.3-3
-- Drop prebuilt icon-theme.cache so the %post-generated cache is not owned
-
-* Mon Dec 21 2026 Ackerman-00 <no-reply> - 4.3-2
-- Declare Requires(post)/Requires(postun) gtk-update-icon-cache for scriptlets
-
-* Wed Dec 09 2026 Ackerman-00 <no-reply> - 4.3-1
-- Update to V4.3
+* Fri Dec 25 2026 Ackerman-00 <no-reply> - 4.4-1
+- Update to V4.4
