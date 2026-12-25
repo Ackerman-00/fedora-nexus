@@ -8,7 +8,7 @@
 
 Name:           ladybird-unstable
 Version:        0.0.0
-Release:        85.20261225git8217890%{?dist}
+Release:        86.20261225git8217890%{?dist}
 Summary:        Truly independent web browser (git master; unstable)
 License:        BSD-2-Clause
 URL:            https://ladybird.org
@@ -100,8 +100,7 @@ Ladybird browser built from the git master branch (unstable).
 
 %prep
 %autosetup -n ladybird-%{commit}
-# cargo >= 1.100 nests build-script output as <crate>/<hash>/run/root-output; upstream glob still matches the old <crate>-<hash>/root-output
-sed -i 's|${CRATE_NAME}-\*/root-output")|${CRATE_NAME}-*/root-output" "${CARGO_BUILD_SCRIPT_DIR}/${CRATE_NAME}/*/run/root-output")|' Meta/CMake/sync_rust_ffi_header.cmake
+# cargo >= 1.100 nests build-script output as <crate>/<hash>/run/root-output
 grep -q 'run/root-output' Meta/CMake/sync_rust_ffi_header.cmake
 %if 0%{?fedora} < 45
 tar -xzf %{SOURCE7} && mv icu-release-78.3 icu
@@ -118,7 +117,8 @@ cp -p %{SOURCE5} Meta/CMake/vcpkg/overlay-ports/harfbuzz/usage
 export VCPKG_FORCE_SYSTEM_BINARIES=1
 python3 Meta/ladybird.py vcpkg --preset Release
 # x86-64-v2: upstream defaults to -march=native, which bakes the builder's AVX-512 into published code
-cmake --preset Release -S . -B Build/release -DBUILD_TESTING=OFF -DENABLE_INSTALL_FREEDESKTOP_FILES=OFF -DCMAKE_INSTALL_PREFIX=/opt/ladybird -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=OFF -DLADYBIRD_BASELINE_CPU_TARGET=ON
+# CargoReplay (upstream 89a3c77 default) records no uplifts for cargo 1.100 nested out-dir; build with cargo
+cmake --preset Release -S . -B Build/release -DBUILD_TESTING=OFF -DENABLE_INSTALL_FREEDESKTOP_FILES=OFF -DCMAKE_INSTALL_PREFIX=/opt/ladybird -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=OFF -DLADYBIRD_BASELINE_CPU_TARGET=ON -DLADYBIRD_CARGO_REPLAY=OFF
 grep -q -- '-march=x86-64-v2' Build/release/build.ninja || {
   echo 'ERROR: x86-64-v2 baseline missing from the build' >&2
   exit 1
@@ -187,6 +187,9 @@ gtk-update-icon-cache -q %{_datadir}/icons/hicolor 2>/dev/null || :
 gtk-update-icon-cache -q %{_datadir}/icons/hicolor 2>/dev/null || :
 
 %changelog
+* Fri Dec 25 2026 Ackerman-00 <no-reply> - 0.0.0-86.20261225git8217890
+- Disable CargoReplay (-DLADYBIRD_CARGO_REPLAY=OFF): upstream 89a3c77 enabled replay by default at 8217890 and cargo 1.100.1 writes rustc output under build/<crate>/<hash>/out, so the recording had no uplifts and build 11592727 failed with "nothing in the recording makes .../liballocator_ffi.a"; build with cargo as before
+
 * Fri Dec 25 2026 Ackerman-00 <no-reply> - 0.0.0-85.20261225git8217890
 - Refresh snapshot c1fa0e7 -> 8217890 (upstream commit dated 2026-12-25T03:26:14Z)
 
