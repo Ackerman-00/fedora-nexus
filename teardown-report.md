@@ -1,6 +1,6 @@
 # Teardown Sweep Report
 
-Sweep date: **2026-12-24** | commit: `5baa1c29` | repo type: **fedora** | packages: **76**.
+Sweep date: **2026-12-25** | commit: `7ea2400c` | repo type: **fedora** | packages: **76**.
 Exit code is the verdict; this report is the receipt.
 
 | Package | Distfile | Pinned | Internal | Status | Note |
@@ -31,8 +31,8 @@ Exit code is the verdict; this report is the receipt.
 | fluxer | rpm | 2026.1221.210856 | 2026.1221.210856 | **OK** | rpm header fluxer=2026.1221.210856-1 (tags NAME/VERSION/RELEASE) \| pinned 2026.1221.210856 \| internal 2026.1221.210856 |
 | freebuff | freebuff-linux-x64.tar.gz | 0.2.39 | 0.2.39 | **OK** | tar runtime probe freebuff --version: 0.2.39 \| pinned 0.2.39 \| internal 0.2.39 |
 | freebuff | LICENSE | 0.2.39 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| freebuff-desktop | Freebuff-0.0.212-linux-amd64.deb | 0.0.212 | 0.0.212 | **OK** | deb pkg=freebuff (control control.tar.gz) \| pinned 0.0.212 \| internal 0.0.212 |
-| freebuff-desktop | freebuff-desktop-rpmlintrc | 0.0.212 |  | **OK** | bundled aux/doc asset in repo, no download needed |
+| freebuff-desktop | Freebuff-0.0.213-linux-amd64.deb | 0.0.213 | 0.0.213 | **OK** | deb pkg=freebuff (control control.tar.gz) \| pinned 0.0.213 \| internal 0.0.213 |
+| freebuff-desktop | freebuff-desktop-rpmlintrc | 0.0.213 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | ghostty | ghostty_1.4.0-0.ppa2_amd64_trixie.deb | 1.4.0 | 1.4.0-0~ppa2 | **OK** | deb pkg=ghostty (control control.tar.xz) \| pinned 1.4.0 \| internal 1.4.0-0~ppa2 |
 | ghostty | LICENSE | 1.4.0 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | gpu-screen-recorder | gpu-screen-recorder.git.6.2.4.tar.gz | 6.2.4 | 6.2.4 | **SOURCE-OK** | tar meson.build=6.2.4 (meson.build) \| hash hash-OK \| weak internal evidence 6.2.4 (not authoritative) |
@@ -42,10 +42,10 @@ Exit code is the verdict; this report is the receipt.
 | helium-browser | LICENSE | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | helium-browser | LICENSE.ungoogled_chromium | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | hellwal | hellwal-1.0.9.tar.gz | 1.0.9 | $(shell | **SOURCE-OK** | tar Makefile=$(shell (hellwal-1.0.9/Makefile) \| hash no-checksum-pinned \| weak internal evidence $(shell (not authoritative) |
-| hermes-agent-desktop | live NousResearch/hermes-agent | a6d60eda2aa6 | 66406086c0b4 | **OK** | live NousResearch/hermes-agent pin a6d60eda2aa6 is the newest stable tag v0.23.6 selected by update.sh; upstream HEAD 66406086c0b4 is development |
+| hermes-agent-desktop | live NousResearch/hermes-agent | a6d60eda2aa6 | 5436459f7695 | **OK** | live NousResearch/hermes-agent pin a6d60eda2aa6 is the newest stable tag v0.23.6 selected by update.sh; upstream HEAD 5436459f7695 is development |
 | heroic-games-launcher | Heroic-2.22.4-linux-x86_64.rpm | 2.22.4 | 2.22.4 | **OK** | rpm header heroic=2.22.4-1 (tags NAME/VERSION/RELEASE) \| pinned 2.22.4 \| internal 2.22.4 |
 | heroic-games-launcher | COPYING | 2.22.4 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| ladybird-unstable | c1fa0e7b6ac971fb81049817924a6e57d3b78563.tar.gz | 0.0.0 | 0.1.0 | **SOURCE-OK** | tar Cargo.toml=0.1.0 (ladybird-c1fa0e7b6ac971fb81049817924a6e57d3b78563/AK/Rust/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 0.1.0 (not authoritative) |
+| ladybird-unstable | 8217890823f2d6207e13473bde097850f622ea9f.tar.gz | 0.0.0 | 0.1.0 | **SOURCE-OK** | tar Cargo.toml=0.1.0 (ladybird-8217890823f2d6207e13473bde097850f622ea9f/AK/Rust/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 0.1.0 (not authoritative) |
 | ladybird-unstable | harfbuzz-overlay-portfile.cmake | 0.0.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | ladybird-unstable | harfbuzz-overlay-vcpkg.json | 0.0.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | ladybird-unstable | harfbuzz-overlay-fix-win32-build.patch | 0.0.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
@@ -108,7 +108,7 @@ rustypipe-botguard-api 1 \| pinned 0.1.2 \| internal 0.1.2 |
 | stoat-desktop | stoat.png | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | chat.stoat.StoatDesktop.metainfo.xml | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | LICENSE | 1.7.0 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| umbriel-git | live noctalia-dev/umbriel | 3ad800ce8ed6 | 3ad800ce8ed6 | **OK** | live noctalia-dev/umbriel pin 3ad800ce8ed6 is 0h past the pin and inside the 6h update.sh cadence; upstream HEAD is 3ad800ce8ed6 |
+| umbriel-git | live noctalia-dev/umbriel | 7715b5890b61 | 7715b5890b61 | **OK** | live noctalia-dev/umbriel pin 7715b5890b61 is 0h past the pin and inside the 6h update.sh cadence; upstream HEAD is 7715b5890b61 |
 | vesktop | vesktop-1.7.3.x86_64.rpm | 1.7.3 | 1.7.3 | **OK** | rpm header vesktop=1.7.3-1 (tags NAME/VERSION/RELEASE) \| pinned 1.7.3 \| internal 1.7.3 |
 | vesktop | LICENSE | 1.7.3 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | vesktop | dev.vencord.Vesktop.metainfo.xml | 1.7.3 |  | **OK** | hash hash-OK \| license/doc/aux asset, not an artifact |
@@ -128,9 +128,9 @@ rustypipe-botguard-api 1 \| pinned 0.1.2 \| internal 0.1.2 |
 | zen-browser | zen-browser | 1.28b |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | zen-browser | LICENSE | 1.28b |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | zig0.17 | zig-x86_64-linux-0.17.1.tar.xz | 0.17.1 | 0.0.0 | **SOURCE-OK** | tar build.zig.zon=0.0.0 (zig-x86_64-linux-0.17.1/lib/init/build.zig.zon) \| hash hash-OK \| weak internal evidence 0.0.0 (not authoritative) |
-| zoolander-git | zoolander-0d40dec80fd6ec9f20332097d0d5746cf0073cf2.tar.gz | 0.1.84+git20261224191309.0d40dec | 0.1.84-101pika1 | **SOURCE-OK** | tar changelog=0.1.84-101pika1 (zoolander/debian/changelog) \| hash hash-OK \| weak internal evidence 0.1.84-101pika1 (not authoritative) |
-| zoolander-git | zooland-d84fc86b0db1e81b4bcf070d8802884014d62450.tar.gz | 0.1.84+git20261224191309.0d40dec |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
-| zoolander-git | otter-utils-474a371f85b006b75d90286e381a018f852ceaf9.tar.gz | 0.1.84+git20261224191309.0d40dec |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
+| zoolander-git | zoolander-87ce21d4eff67f42e6dee15ea5f0f349dd92e4f4.tar.gz | 0.1.85+git20261224224053.87ce21d | 0.1.85-101pika1 | **SOURCE-OK** | tar changelog=0.1.85-101pika1 (zoolander/debian/changelog) \| hash hash-OK \| weak internal evidence 0.1.85-101pika1 (not authoritative) |
+| zoolander-git | zooland-b47fe38caac36bb75e5a245bdcbcd3fbab434f81.tar.gz | 0.1.85+git20261224224053.87ce21d |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
+| zoolander-git | otter-utils-474a371f85b006b75d90286e381a018f852ceaf9.tar.gz | 0.1.85+git20261224224053.87ce21d |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
 | zoolander-settings-git | zoolander-settings-v0.13.160.tar.gz | 0.13.160 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
 | zoolander-settings-git | otter-geo-v0.13.129.tar.gz | 0.13.160 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
 | zoolander-settings-git | otter-utils-v0.13.158.tar.gz | 0.13.160 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash hash-OK \| source tarball (version = PV by construction) |
@@ -159,7 +159,7 @@ rustypipe-botguard-api 1 \| pinned 0.1.2 \| internal 0.1.2 |
 | concord | upstream github.com/chojs23/concord | 2.8.1 | v2.8.1 | **OK** | at upstream latest v2.8.1 [releases/latest] |
 | extension-manager | upstream github.com/mjakeman/extension-manager | 0.7.0 | v0.7.0 | **OK** | at upstream latest v0.7.0 [releases/latest] |
 | freebuff | upstream github.com/CodebuffAI/codebuff-community | 0.2.39 | freebuff-v0.2.39 | **OK** | at upstream latest freebuff-v0.2.39 [releases/latest] |
-| freebuff-desktop | upstream github.com/CodebuffAI/codebuff-community | 0.0.212 | freebuff-v0.2.39 | **OK** | at upstream latest freebuff-v0.2.39 [releases/latest] |
+| freebuff-desktop | upstream github.com/CodebuffAI/codebuff-community | 0.0.213 | freebuff-v0.2.39 | **OK** | at upstream latest freebuff-v0.2.39 [releases/latest] |
 | ghostty | upstream github.com/mkasberg/ghostty-ubuntu | 1.4.0 | 1.4.0-0-ppa2 | **OK** | at upstream latest 1.4.0-0-ppa2 [releases/latest] |
 | hatter-icon-theme | upstream github.com/Mibea/Hatter | 4.3 | V4.3 | **OK** | at upstream latest V4.3 [releases/latest] |
 | helium-browser | upstream github.com/imputnet/helium-linux | 0.23.4.1 | 0.23.4.1 | **OK** | at upstream latest 0.23.4.1 [releases/latest] |
@@ -193,9 +193,10 @@ rustypipe-botguard-api 1 \| pinned 0.1.2 \| internal 0.1.2 |
 | wlroots | upstream gitlab.freedesktop.org/wlroots/wlroots | 0.20.3 | 0.20.3 | **OK** | at upstream latest 0.20.3 [forge-tags] |
 | xcur2png | upstream github.com/eworm-de/xcur2png | 0.7.1 | 0.7.1 | **OK** | at upstream latest 0.7.1 [releases/latest] |
 | zen-browser | upstream github.com/zen-browser/desktop | 1.28b | 1.28b | **OK** | at upstream latest 1.28b [releases/latest] |
-| zoolander-git | upstream git.pika-os.com/otter-shell/zoolander | 0.1.84+git20261224191309.0d40dec | v0.1.85 | **OK** | at upstream latest v0.1.85 [forge-tags] |
+| zoolander-git | upstream git.pika-os.com/otter-shell/zoolander | 0.1.85+git20261224224053.87ce21d | v0.1.85 | **OK** | at upstream latest v0.1.85 [forge-tags] |
 | zoolander-settings-git | upstream git.pika-os.com/otter-shell/zoolander-settings | 0.13.160 | v0.13.160 | **OK** | at upstream latest v0.13.160 [forge-tags] |
 | cline-desktop | aur | 0.0.52 | 0.0.43 | **OK** | pinned 0.0.52 >= repology 0.0.43 (aur); tracker behind |
+| freebuff-desktop | vaur | 0.0.213 | 0.0.212 | **OK** | pinned 0.0.213 >= repology 0.0.212 (vaur); tracker behind |
 | python3-materialyoucolor | pypi:materialyoucolor | 3.1.0 | 3.1.0 | **OK** | upstream 3.1.0 == pinned 3.1.0 [freshness via pypi:materialyoucolor; repology has no entry] |
 | opencode-desktop | redirect:opencode.ai | 2.6.7 | 2.6.7 | **OK** | upstream 2.6.7 == pinned 2.6.7 [freshness via redirect:opencode.ai; repology has no entry] |
 | python-yt-dlp-ejs | pypi:yt-dlp-ejs | 0.9.0 | 0.9.0 | **OK** | upstream 0.9.0 == pinned 0.9.0 [freshness via pypi:yt-dlp-ejs; repology has no entry] |
