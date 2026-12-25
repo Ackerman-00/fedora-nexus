@@ -1,4 +1,4 @@
-%global zsver    0.13.160
+%global zsver    0.13.170
 %global geo      0.13.129
 %global utils    0.13.158
 %global conf     0.13.129
@@ -14,7 +14,7 @@
 
 Name:           zoolander-settings-git
 Version:        %{zsver}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        Graphical settings app for the Zoolander compositor
 
 License:        MIT
@@ -22,7 +22,7 @@ URL:            https://docs.otter-shell.org/zoolander/configuring/settings-app.
 Provides:       zoolander-settings = %{version}-%{release}
 Conflicts:      zoolander-settings
 Source0:        https://git.pika-os.com/api/v1/repos/otter-shell/zoolander-settings/archive/v%{zsver}.tar.gz#/zoolander-settings-v%{zsver}.tar.gz
-# sha256: 679b5044316a0e9a970d4d9dcb8e14011de6935a71dbbbb196230b81254834ae
+# sha256: f310b5d7454a6210f305386284cef105b64b19d83fd04e1f403404f2854e4f6b
 Source1:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-geo/archive/v%{geo}.tar.gz#/otter-geo-v%{geo}.tar.gz
 # sha256: e5855a508a3e5af97a0a09f93760ec45c8f4da13d188672f0e402ffed0335c14
 Source2:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-utils/archive/v%{utils}.tar.gz#/otter-utils-v%{utils}.tar.gz
@@ -119,8 +119,8 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
-* Fri Dec 25 2026 Ackerman-00 <no-reply> - 0.13.160-2
-- Update the Otter sources to their newest tags (settings 0.13.160,
+* Fri Dec 25 2026 Ackerman-00 <no-reply> - 0.13.170-1
+- Update the Otter sources to their newest tags (settings 0.13.170,
   geo 0.13.129, utils 0.13.158, conf 0.13.129, render 0.13.138,
   wayland 0.13.165, theme 0.13.138, ui 0.13.164, desktop 0.13.166;
   sha256 of every archive verified)
