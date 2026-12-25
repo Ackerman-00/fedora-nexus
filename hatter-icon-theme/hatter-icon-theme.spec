@@ -2,7 +2,7 @@
 
 Name:           hatter-icon-theme
 Version:        4.4
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Icon theme from Mibea/Hatter
 License:        GPL-3.0-or-later
 URL:            https://github.com/Mibea/Hatter
@@ -11,7 +11,7 @@ Source0:        https://github.com/Mibea/Hatter/archive/refs/tags/V4.4.tar.gz
 
 BuildRequires:  bash
 BuildRequires:  rsync
-BuildRequires:  gtk3
+BuildRequires:  python3-pillow
 BuildRequires:  findutils
 BuildRequires:  coreutils
 BuildRequires:  sed
@@ -60,5 +60,7 @@ for t in %{_datadir}/icons/Hatter*/; do
 done
 
 %changelog
+* Fri Dec 25 2026 Ackerman-00 <no-reply> - 4.4-2
+- Add python3-pillow BuildRequires and drop unused gtk3
 * Fri Dec 25 2026 Ackerman-00 <no-reply> - 4.4-1
 - Update to V4.4
