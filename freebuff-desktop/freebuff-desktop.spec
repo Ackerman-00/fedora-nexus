@@ -3,14 +3,14 @@
 %global __provides_exclude_from ^/opt/Freebuff/.*$
 %global __brp_mangle_shebangs_exclude_from ^/opt/Freebuff/.*$
 Name:           freebuff-desktop
-Version:        0.0.212
+Version:        0.0.213
 Release:        1%{?dist}
 Summary:        Freebuff Desktop (Electron)
 License:        SUSE-Freeware
 Group:          Development/Tools/IDE
 URL:            https://freebuff.com
-Source0:        https://github.com/CodebuffAI/codebuff-community/releases/download/freebuff-desktop-v0.0.212/Freebuff-0.0.212-linux-amd64.deb
-# sha256: 5fb9917956cf5d3aae9066c914435695b4c282c844b75743e7032b06a822ce57
+Source0:        https://github.com/CodebuffAI/codebuff-community/releases/download/freebuff-desktop-v0.0.213/Freebuff-0.0.213-linux-amd64.deb
+# sha256: 03399ee8ed3ad0016f1f27867db383db19dfd22e489bc7e071ce5b6d1d92bd4c
 Source1:        freebuff-desktop-rpmlintrc
 BuildRequires:  binutils
 BuildRequires:  tar
@@ -114,5 +114,5 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/freebuff.desktop
 %{_datadir}/icons/hicolor/*/apps/freebuff.png
 
 %changelog
-* Thu Dec 17 2026 Ackerman-00 <no-reply> - 0.0.212-1
-- Update to upstream release 0.0.212
+* Fri Dec 25 2026 Ackerman-00 <no-reply> - 0.0.213-1
+- Update to upstream release 0.0.213
