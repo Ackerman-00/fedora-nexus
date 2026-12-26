@@ -2,11 +2,12 @@
 
 %global __provides_exclude_from ^(/opt/OpenCode/|/usr/share/opencode/).*$
 %global __requires_exclude_from ^(/opt/OpenCode/|/usr/share/opencode/).*$
+%global __brp_strip_exclude_from ^(/usr/bin/opencode-desktop\.bin|/usr/share/opencode/).*$
 
 Name:           opencode-desktop
 Version:        2.6.7
-Release:        1%{?dist}
-Summary:        AI coding agent desktop app
+Release:        2%{?dist}
+Summary:        AI coding agent desktop app (native Rust client)
 
 License:        MIT
 URL:            https://opencode.ai
@@ -21,25 +22,26 @@ BuildRequires:  xz
 BuildRequires:  zstd
 BuildRequires:  desktop-file-utils
 
-Requires:       gtk3
-Requires:       nss
-Requires:       libXScrnSaver
-Requires:       libnotify
-Requires:       at-spi2-core
-Requires:       xdg-utils
-Requires:       libXtst
-Requires:       libuuid
-Requires:       libsecret
 Requires:       alsa-lib
-Requires:       cups-libs
-Requires:       mesa-libgbm
-Requires:       libdrm
+Requires:       at-spi2-core
+Requires:       fontconfig
 Requires:       hicolor-icon-theme
+Requires:       libX11
+Requires:       libxcb
+Requires:       libxkbcommon
+Requires:       ripgrep
+Requires:       wayland
+Recommends:     pulseaudio-libs
+Recommends:     vulkan-loader
+Recommends:     xdg-utils
 
 %description
 OpenCode desktop app: chat sessions, background commands and subagents, file
 editing, terminal, browser panel and session management driven by local or
-remote models. (For the CLI, use the upstream installer instead.)
+remote models. Since 2.6.0 the desktop is a native Rust client (Rune), not
+Electron. It bundles the opencode CLI sidecar it drives. For interactive CLI
+use, install the upstream CLI separately; this package deliberately does not
+ship a /usr/bin/opencode binary.
 
 %prep
 %setup -T -c
@@ -52,34 +54,32 @@ for data_archive in data.tar.zst data.tar.xz data.tar.gz; do
 done
 
 %install
-# upstream 2.6.x layout: single-file app at usr/bin/opencode, CLI sidecar
-# at usr/share/opencode/, /opt entry is a symlink into usr/bin
 install -dm755 %{buildroot}%{_bindir} %{buildroot}%{_datadir}/opencode %{buildroot}/opt/OpenCode
-install -Dm0755 usr/bin/opencode %{buildroot}%{_bindir}/opencode
-install -Dm0755 usr/share/opencode/opencode-cli %{buildroot}%{_datadir}/opencode/opencode-cli
-install -Dm0644 usr/share/opencode/opencode-cli.version %{buildroot}%{_datadir}/opencode/opencode-cli.version
-ln -s ../../usr/bin/opencode %{buildroot}/opt/OpenCode/ai.opencode
-usr/share/opencode/opencode-cli --version 2>/dev/null | grep -q '^opencode v' || { echo "ERROR: bundled opencode-cli does not answer" >&2; exit 1; }
+install -Dm0755 usr/bin/opencode %{buildroot}%{_bindir}/opencode-desktop.bin
+cp -a usr/share/opencode/. %{buildroot}%{_datadir}/opencode/
+ln -s ../../usr/bin/opencode-desktop %{buildroot}/opt/OpenCode/ai.opencode
 
-cat > %{buildroot}%{_bindir}/opencode-desktop <<WRAPPER_EOF
+cat > %{buildroot}%{_bindir}/opencode-desktop <<'WRAPPER_EOF'
 #!/bin/sh
 export OPENCODE_DISABLE_AUTOUPDATE=1
-exec %{_bindir}/opencode "\$@"
+exec /usr/bin/opencode-desktop.bin "$@"
 WRAPPER_EOF
 chmod 755 %{buildroot}%{_bindir}/opencode-desktop
 
+install -Dm0644 usr/share/doc/opencode/LICENSE %{buildroot}%{_licensedir}/%{name}/LICENSE
+install -Dm0644 usr/share/doc/opencode/THIRD_PARTY_NOTICES.md %{buildroot}%{_licensedir}/%{name}/THIRD_PARTY_NOTICES.md
 
 icons=0
-for sz in 32x32 64x64 128x128; do
-    src=$(ls usr/share/icons/hicolor/"$sz"/apps/*.png 2>/dev/null | head -1)
-    [ -n "$src" ] || continue
+for src in usr/share/icons/hicolor/*/apps/opencode.png; do
+    [ -f "$src" ] || continue
+    sz=$(printf %s "$src" | cut -d/ -f5)
     install -Dm0644 "$src" %{buildroot}%{_datadir}/icons/hicolor/"$sz"/apps/opencode-desktop.png
     icons=$((icons + 1))
 done
 [ "$icons" -gt 0 ] || { echo "ERROR: upstream deb ships no hicolor app icon" >&2; exit 1; }
 
 install -dm755 %{buildroot}%{_datadir}/applications/
-cat > %{buildroot}%{_datadir}/applications/opencode-desktop.desktop <<DESKTOP_EOF
+cat > %{buildroot}%{_datadir}/applications/opencode-desktop.desktop <<'DESKTOP_EOF'
 [Desktop Entry]
 Type=Application
 Name=OpenCode
@@ -92,19 +92,32 @@ MimeType=x-scheme-handler/opencode;
 Categories=Development;IDE;
 DESKTOP_EOF
 
-desktop-file-validate %{buildroot}%{_datadir}/applications/opencode-desktop.desktop || true
-
 find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/package-type' \) -delete 2>/dev/null || true
 
+%check
+desktop-file-validate %{buildroot}%{_datadir}/applications/opencode-desktop.desktop
+test -x %{buildroot}%{_bindir}/opencode-desktop.bin
+test ! -e %{buildroot}%{_bindir}/opencode
+test -x %{buildroot}%{_datadir}/opencode/opencode-cli
+grep -qx '%{version}' %{buildroot}%{_datadir}/opencode/opencode-cli.version
+%{buildroot}%{_datadir}/opencode/opencode-cli --version 2>/dev/null | grep -q '^opencode v'
+
 %files
-%license usr/share/doc/opencode/LICENSE
+%license %{_licensedir}/%{name}/LICENSE
+%license %{_licensedir}/%{name}/THIRD_PARTY_NOTICES.md
 %{_bindir}/opencode-desktop
-%{_bindir}/opencode
+%{_bindir}/opencode-desktop.bin
 %{_datadir}/opencode/
 %{_datadir}/applications/opencode-desktop.desktop
 /opt/OpenCode/
 %{_datadir}/icons/hicolor/*/apps/opencode-desktop.png
 
 %changelog
+* Sat Dec 26 2026 Ackerman-00 <no-reply> - 2.6.7-2
+- Ship the Rust payload as opencode-desktop.bin behind the opencode-desktop wrapper (autoupdate off) instead of /usr/bin/opencode, which shadows the CLI
+- Install the full bundled CLI tree including i18n data, ship THIRD_PARTY_NOTICES, and never strip either payload binary
+- Replace Electron-era Requires with the libraries the native binary actually dlopens; pulseaudio, Vulkan loader and xdg-utils are recommendations
+- Validate the desktop entry and bundled CLI version in %check
+
 * Tue Dec 22 2026 Ackerman-00 <no-reply> - 2.6.7-1
 - Auto-update to upstream release 2.6.7

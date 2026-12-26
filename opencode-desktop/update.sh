@@ -8,21 +8,28 @@ fi
 
 SPEC_FILE="opencode-desktop.spec"
 PACKAGER="Ackerman-00 <no-reply>"
+UPDATE_API="https://opencode.ai/update/api/latest/desktop/opencode"
 STABLE_URL="https://opencode.ai/download/stable/linux-x64-deb"
 
 echo "Checking for upstream updates..."
 
-EFFECTIVE_URL=""
-for attempt in 1 2 3; do
-    EFFECTIVE_URL=$(curl -s -L -r 0-0 -o /dev/null -w '%{url_effective}' --max-time 30 "$STABLE_URL")
-    LATEST_VERSION=$(echo "$EFFECTIVE_URL" | grep -oP 'files/bin/\K[0-9]+\.[0-9]+\.[0-9]+' | head -1)
-    [ -n "$LATEST_VERSION" ] && break
-    echo "  -> version lookup attempt $attempt failed (got: $EFFECTIVE_URL), retrying..."
-    sleep 5
-done
+LATEST_VERSION=$(curl -fsSL --max-time 30 "$UPDATE_API" 2>/dev/null | python3 -c "import sys,json; print(json.load(sys.stdin).get('version',''))" 2>/dev/null || true)
+if ! printf %s "$LATEST_VERSION" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+    LATEST_VERSION=""
+fi
+if [ -z "$LATEST_VERSION" ]; then
+    EFFECTIVE_URL=""
+    for attempt in 1 2 3; do
+        EFFECTIVE_URL=$(curl -s -L -r 0-0 -o /dev/null -w '%{url_effective}' --max-time 30 "$STABLE_URL")
+        LATEST_VERSION=$(echo "$EFFECTIVE_URL" | grep -oP 'files/bin/\K[0-9]+\.[0-9]+\.[0-9]+' | head -1)
+        [ -n "$LATEST_VERSION" ] && break
+        echo "  -> version lookup attempt $attempt failed (got: $EFFECTIVE_URL), retrying..."
+        sleep 5
+    done
+fi
 
 if [ -z "$LATEST_VERSION" ]; then
-    echo "Error: Could not resolve version from $STABLE_URL (got: $EFFECTIVE_URL)."
+    echo "Error: Could not resolve version from $UPDATE_API or $STABLE_URL."
     exit 1
 fi
 
