@@ -2130,11 +2130,17 @@ def _updater_tag_pattern(pkg):
     except OSError:
         return None
     joined = re.sub(r"\\\n", " ", txt)
-    line = re.search(r"(?m)^\s*LATEST_TAG=.*$", joined)
-    if not line or "ls-remote --tags" not in joined:
+    lines = re.findall(r"(?m)^\s*LATEST_TAG=.*$", joined)
+    if not lines or "ls-remote --tags" not in joined:
         return None
-    m = re.search(r"grep -E ['\"]([^'\"]+)['\"]", line.group(0))
-    return m.group(1) if m else None
+    for line in lines:
+        m = re.search(r"grep -E ['\"]([^'\"]+)['\"]", line)
+        if m:
+            excl = re.search(r"grep -vE ['\"]([^'\"]+)['\"]", line)
+            if excl:
+                return "(?!(?:%s))%s" % (excl.group(1), m.group(1))
+            return m.group(1)
+    return None
 
 
 def _tag_order(t):

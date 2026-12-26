@@ -288,15 +288,20 @@ def updater_tag_pattern(pkgdir):
     except OSError:
         return None
     joined = re.sub(r"\\\n", " ", txt)
-    line = re.search(r"(?m)^\s*LATEST_TAG=.*$", joined)
-    if not line or "ls-remote --tags" not in joined:
+    lines = re.findall(r"(?m)^\s*LATEST_TAG=.*$", joined)
+    if not lines or "ls-remote --tags" not in joined:
         return None
-    grep = re.search(r"grep -E ['\"]([^'\"]+)['\"]", line.group(0))
-    if grep:
-        return ("re", grep.group(1))
-    glob = re.search(r"refs/tags/([A-Za-z0-9._*-]+)", line.group(0))
-    if glob:
-        return ("glob", glob.group(1))
+    for line in lines:
+        grep = re.search(r"grep -E ['\"]([^'\"]+)['\"]", line)
+        if grep:
+            excl = re.search(r"grep -vE ['\"]([^'\"]+)['\"]", line)
+            pat = grep.group(1)
+            if excl:
+                pat = "(?!(?:%s))%s" % (excl.group(1), pat)
+            return ("re", pat)
+        glob = re.search(r"refs/tags/([A-Za-z0-9._*-]+)", line)
+        if glob:
+            return ("glob", glob.group(1))
     return None
 
 

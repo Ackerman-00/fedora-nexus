@@ -348,6 +348,31 @@ def test_updater_tag_policy():
     ok = got == r"^v0\.[0-9]+\.[0-9]+$"
     failures += 0 if ok else 1
     print(f"{'PASS' if ok else 'FAIL'}: updater tag pattern {got!r}")
+    sh2 = ("LATEST_TAG=$(gh api repos/o/r/releases/latest --jq .tag_name || true)\n"
+           "LATEST_TAG=$(git ls-remote --tags https://github.com/o/r.git | "
+           "grep -E '^v[0-9]+\\.[0-9]+\\.[0-9]+$' | sort -V | tail -1)\n")
+    with tempfile.TemporaryDirectory() as d:
+        (pathlib.Path(d) / "update.sh").write_text(sh2)
+        got = ts._updater_tag_pattern(d)
+    ok = got == r"^v[0-9]+\.[0-9]+\.[0-9]+$"
+    failures += 0 if ok else 1
+    print(f"{'PASS' if ok else 'FAIL'}: updater tag fallback assignment {got!r}")
+    with tempfile.TemporaryDirectory() as d:
+        (pathlib.Path(d) / "update.sh").write_text(
+            "LATEST_TAG=$(gh api repos/o/r/releases/latest --jq .tag_name || true)\n")
+        got = ts._updater_tag_pattern(d)
+    ok = got is None
+    failures += 0 if ok else 1
+    print(f"{'PASS' if ok else 'FAIL'}: updater API-only is not a tag pattern {got!r}")
+    sh3 = ("LATEST_TAG=$(git ls-remote --tags https://github.com/o/r.git | "
+           "grep -E '^v[0-9]+\\.[0-9]+\\.[0-9]+$' | "
+           "grep -vE '^v20[0-9]{2}\\.' | sort -V | tail -1)\n")
+    with tempfile.TemporaryDirectory() as d:
+        (pathlib.Path(d) / "update.sh").write_text(sh3)
+        got = ts._updater_tag_pattern(d)
+    ok = got == r"(?!(?:^v20[0-9]{2}\.))^v[0-9]+\.[0-9]+\.[0-9]+$"
+    failures += 0 if ok else 1
+    print(f"{'PASS' if ok else 'FAIL'}: updater tag exclusion folded {got!r}")
     shas = {"v0.23.5": "a" * 40, "v0.23.6": "b" * 40,
             "v0.24.0-rc1": "c" * 40, "nightly": "d" * 40}
     got = ts._pick_tag(shas, r"^v0\.[0-9]+\.[0-9]+$")

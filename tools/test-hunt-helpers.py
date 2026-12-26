@@ -366,6 +366,33 @@ with open(os.path.join(TAG_TRACK, "update.sh"), "w", encoding="utf-8") as fh:
     fh.write("LATEST_TAG=$(git ls-remote --tags https://github.com/o/r.git 2>/dev/null | awk '{print $2}' | grep -E '^v0\\.[0-9]+\\.[0-9]+$' | sort -V | tail -1)\n")
 check("updater_tag_pattern finds the stable-tag regex",
       hunt.updater_tag_pattern(TAG_TRACK), ("re", "^v0\\.[0-9]+\\.[0-9]+$"))
+TAG_API_FALLBACK = os.path.join(tempfile.mkdtemp(), "pkg")
+os.makedirs(TAG_API_FALLBACK)
+with open(os.path.join(TAG_API_FALLBACK, "update.sh"), "w", encoding="utf-8") as fh:
+    fh.write("LATEST_TAG=$(gh api reps/o/r/releases/latest --jq .tag_name || true)\n"
+             "LATEST_TAG=$(git ls-remote --tags https://github.com/o/r.git | "
+             "grep -E '^v[0-9]+\\.[0-9]+\\.[0-9]+$' | sort -V | tail -1)\n")
+check("updater_tag_pattern reads the fallback tag assignment",
+      hunt.updater_tag_pattern(TAG_API_FALLBACK), ("re", "^v[0-9]+\\.[0-9]+\\.[0-9]+$"))
+TAG_API_ONLY = os.path.join(tempfile.mkdtemp(), "pkg")
+os.makedirs(TAG_API_ONLY)
+with open(os.path.join(TAG_API_ONLY, "update.sh"), "w", encoding="utf-8") as fh:
+    fh.write("LATEST_TAG=$(gh api reps/o/r/releases/latest --jq .tag_name || true)\n")
+check("updater_tag_pattern rejects an API-only updater without tag listing",
+      hunt.updater_tag_pattern(TAG_API_ONLY), None)
+TAG_EXCL = os.path.join(tempfile.mkdtemp(), "pkg")
+os.makedirs(TAG_EXCL)
+with open(os.path.join(TAG_EXCL, "update.sh"), "w", encoding="utf-8") as fh:
+    fh.write("LATEST_TAG=$(git ls-remote --tags https://github.com/o/r.git | "
+             "grep -E '^v[0-9]+\\.[0-9]+\\.[0-9]+$' | "
+             "grep -vE '^v20[0-9]{2}\\.' | sort -V | tail -1)\\n")
+check("updater_tag_pattern folds grep -vE into the stable-tag pattern",
+      hunt.updater_tag_pattern(TAG_EXCL),
+      ("re", "(?!(?:^v20[0-9]{2}\\.))^v[0-9]+\\.[0-9]+\\.[0-9]+$"))
+check("folded exclusion rejects date tags",
+      hunt.tag_matches(hunt.updater_tag_pattern(TAG_EXCL), "v2026.9.24"), False)
+check("folded exclusion accepts semver tags",
+      hunt.tag_matches(hunt.updater_tag_pattern(TAG_EXCL), "v1.1.1"), True)
 check("tag_matches accepts the stable tag",
       hunt.tag_matches(("re", "^v0\\.[0-9]+\\.[0-9]+$"), "v0.23.6"), True)
 check("tag_matches rejects a prerelease",
