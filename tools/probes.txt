@@ -71,7 +71,7 @@ zig0.17|zig0.17|zig0.17 version
 hatter-icon-theme|hatter-icon-theme|files-only
 ladybird-unstable|ladybird-unstable|test -x /usr/bin/ladybird && test -x /opt/ladybird/libexec/ladybird-net && QT_QPA_PLATFORM=offscreen timeout 60 /usr/bin/ladybird --version 2>/dev/null | grep -q '^Version' && { timeout 30 /opt/ladybird/libexec/ladybird-net >/dev/null 2>&1; test $? -lt 128; }
 whitesur-icon-theme|whitesur-icon-theme|files-only
-hermes-agent-desktop|hermes-agent-desktop|test -x /usr/bin/hermes-agent-desktop && test -d /opt/HermesDesktop && test -x /opt/HermesDesktop/Hermes
+hermes-agent-desktop|hermes-agent-desktop|test -x /usr/bin/hermes-agent-desktop && test -x /opt/HermesDesktop/Hermes && grep -q '"updateMechanism": "external"' /opt/HermesDesktop/resources/install-stamp.json && test ! -e /opt/HermesDesktop/resources/app-update.yml && ELECTRON_RUN_AS_NODE=1 NODE_PTY_ROOT=/opt/HermesDesktop/resources/app.asar.unpacked/dist/node_modules/node-pty /opt/HermesDesktop/Hermes -e 'process.exit(typeof require(process.env.NODE_PTY_ROOT).spawn==="function"?0:1)'
 otr|otr|test -x /usr/bin/otr && otr version|45
 zoolander-git|zoolander-git|test -x /usr/bin/zoolander && test -x /usr/bin/zoolanderctl && test -f /usr/share/wayland-sessions/zoolander.desktop|45
 zoolander-settings-git|zoolander-settings-git|test -x /usr/bin/zoolander-settings|45

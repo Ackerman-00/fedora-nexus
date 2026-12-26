@@ -12,10 +12,16 @@ PACKAGER="Ackerman-00 <no-reply>"
 
 echo "Checking for upstream updates on $GITHUB_REPO..."
 
-LATEST_TAG=$(git ls-remote --tags https://github.com/$GITHUB_REPO.git 2>/dev/null | awk '{print $2}' | sed 's|refs/tags/||;s/\^{}//' | grep -E '^v0\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+LATEST_TAG=$(gh api "repos/$GITHUB_REPO/releases/latest" --cache 3600s --jq .tag_name 2>/dev/null || true)
+if ! printf %s "$LATEST_TAG" | grep -qE '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+    LATEST_TAG=""
+fi
+if [ -z "$LATEST_TAG" ]; then
+    LATEST_TAG=$(git ls-remote --tags https://github.com/$GITHUB_REPO.git 2>/dev/null | awk '{print $2}' | sed 's|refs/tags/||;s/\^{}//' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | grep -vE '^v20[0-9]{2}\.' | sort -V | tail -1)
+fi
 
 if [ -z "$LATEST_TAG" ]; then
-    echo "Error: no stable v0.x.y tag found upstream."
+    echo "Error: no stable vX.Y.Z release tag found upstream."
     exit 1
 fi
 
@@ -87,6 +93,7 @@ fi
 
 sed -i -E "s/^%global commit.*/%global commit          $LATEST_COMMIT/" "$SPEC_FILE"
 sed -i -E "s/^%global gitdate.*/%global gitdate         $GIT_DATE/" "$SPEC_FILE"
+sed -i -E "s/^%global tag.*/%global tag             $LATEST_TAG/" "$SPEC_FILE"
 python3 - "$SPEC_FILE" "$NEW_SHA256" <<'PYEOF'
 import sys
 path, newpin = sys.argv[1], sys.argv[2]
