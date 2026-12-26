@@ -156,7 +156,10 @@ def emit(pkgs, upstream, tokens, today, changed, install=None):
         if PASS_RE.search(teardown) and today in teardown:
             status = "deps-fixed" if pkg in changed else "deps-verified"
             out.append(
-                f"| {pkg} | upstream build files re-read in this run's teardown | {nbr} BR lines | none | none | unproven: 0 | {status} |"
+                f"| {pkg} | pinned Source0 built and installed in this run's fresh-container teardown "
+                f"| {nbr} BR lines | none: dnf builddep resolved every BuildRequires and rpmbuild -bb PASS "
+                f"| unused/extra BR rot not re-derived (build proof only) "
+                f"| unproven: 0 missing (a missing BuildRequires cannot compile); extra BR unproven | {status} |"
             )
         else:
             status = "version-checked"
@@ -253,6 +256,8 @@ def selftest():
     check("untorn row says it was not audited", "not audited this run" in beta_row)
     check("dated teardown token emitted verbatim", tokens["alpha"] in text)
     check("untorn package has no teardown token", "docker-teardown: beta " not in text)
+    check("torn-down row states the build-proof limits",
+          "unproven: 0 missing" in text and "extra BR unproven" in text)
 
     install = {"alpha": ["alpha", "44", "alpha-1.0-2.fc44.x86_64", "alpha --version", "PASS", ""]}
     text3 = emit(pkgs, upstream, tokens, today, changed=[], install=install)
