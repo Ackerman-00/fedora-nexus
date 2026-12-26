@@ -4,11 +4,11 @@
 %global __requires_exclude_from ^/opt/ladybird/.*$
 %global __provides_exclude_from ^/opt/ladybird/.*$
 %global __brp_mangle_shebangs_exclude_from ^/opt/ladybird/.*$
-%global commit         8217890823f2d6207e13473bde097850f622ea9f
+%global commit         aa59511041497df9ab08a4c2b45cb6865455e191
 
 Name:           ladybird-unstable
 Version:        0.0.0
-Release:        86.20261225git8217890%{?dist}
+Release:        87.20261226gitaa59511%{?dist}
 Summary:        Truly independent web browser (git master; unstable)
 License:        BSD-2-Clause
 URL:            https://ladybird.org
@@ -187,6 +187,9 @@ gtk-update-icon-cache -q %{_datadir}/icons/hicolor 2>/dev/null || :
 gtk-update-icon-cache -q %{_datadir}/icons/hicolor 2>/dev/null || :
 
 %changelog
+* Sat Dec 26 2026 Ackerman-00 <no-reply> - 0.0.0-87.20261226gitaa59511
+- Refresh snapshot 8217890 -> aa59511 (upstream commit dated 2026-12-26T04:16:41Z)
+
 * Fri Dec 25 2026 Ackerman-00 <no-reply> - 0.0.0-86.20261225git8217890
 - Disable CargoReplay (-DLADYBIRD_CARGO_REPLAY=OFF): upstream 89a3c77 enabled replay by default at 8217890 and cargo 1.100.1 writes rustc output under build/<crate>/<hash>/out, so the recording had no uplifts and build 11592727 failed with "nothing in the recording makes .../liballocator_ffi.a"; build with cargo as before
 
