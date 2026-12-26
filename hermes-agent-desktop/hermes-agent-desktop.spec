@@ -12,7 +12,7 @@ Name:           hermes-agent-desktop
 # epoch 1: stable-tag re-pin
 Epoch:          1
 Version:        1.1.1^%{gitdate}git%{shortcommit}
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Native desktop shell for Hermes Agent
 License:        MIT
 URL:            https://github.com/NousResearch/hermes-agent
@@ -97,8 +97,8 @@ export PATH="$PWD/.tools/node/bin:$PWD/.tools/pnpm/package:$PATH"
 export HOME="$PWD/.tools/home" XDG_CACHE_HOME="$PWD/.tools/cache"
 export pnpm_config_store_dir="$PWD/.tools/pnpm-store" pnpm_config_state_dir="$PWD/.tools/pnpm-state"
 export pnpm_config_update_notifier=false
-export GITHUB_SHA="%{commit}" GITHUB_REF_NAME="%{tag}" HERMES_PAYLOAD_TAG="%{tag}"
-unset NODE_OPTIONS ELECTRON_OVERRIDE_DIST_PATH ELECTRON_MIRROR HERMES_DESKTOP_VARIANT HERMES_BUILD_COMMIT || true
+export GITHUB_SHA="%{commit}" GITHUB_REF_NAME="%{tag}"
+unset NODE_OPTIONS ELECTRON_OVERRIDE_DIST_PATH ELECTRON_MIRROR HERMES_DESKTOP_VARIANT HERMES_BUILD_COMMIT HERMES_PAYLOAD_TAG || true
 ELECTRON_SKIP_BINARY_DOWNLOAD=1 pnpm install --frozen-lockfile --trust-lockfile --prod=false --ignore-scripts
 pnpm_config_trust_lockfile=true npm_config_nodedir="$PWD/.tools/node" pnpm --filter '{./apps/desktop}...' rebuild node-pty
 pnpm --filter hermes run build
@@ -193,6 +193,9 @@ esac
 %{_datadir}/icons/hicolor/512x512/apps/hermes-agent-desktop.png
 
 %changelog
+* Sat Dec 26 2026 Ackerman-00 <no-reply> - 1:1.1.1^20261224193034git4f198968-3
+- Do not set HERMES_PAYLOAD_TAG: it makes electron-builder run git for-each-ref for the release manifest, which fails in a tarball tree (COPR 11597492); the desktop version comes from package.json instead
+
 * Sat Dec 26 2026 Ackerman-00 <no-reply> - 1:1.1.1^20261224193034git4f198968-2
 - Apply the hud-modifier patch at strip level 1; autosetup default missed the a/ prefix
 
