@@ -1,6 +1,7 @@
 # free-model cascade ranking - strongest first, in tiers
 # authority: opencode curated list > live catalog > published independent scores > vendor claims
 # order is set by the per-run web check in tools/sweep-prompt.md, not by hand
+# leader re-read 2026-12-26 (run 51963923805): https://opencode.ai/inference/v1/models serves 145 ids, 9 selectable free chat ids (big-pickle, deepseek-v4.1-flash-free, muse-ember-1.1-free, mimo-v2.6-flash-free, hy4-flash-free, flint-v1.1-free, iceman-free, nemotron-3.5-super-vl-free, nemotron-3.5-lightning-free; jev-1.13-free no longer free); benchlm.ai/coding 2026-12-25 ranks DeepSeek V4.1 Flash 1214 86 (#8) vs Muse Ember 1.1 68.6, Bito 2026-12-11 credits Muse on cheap session work but DeepSeek leads fresh coding reads, so deepseek-v4.1-flash-free keeps tier 1 and the order stands.
 # 2026-12-23 re-check (run 51372591405): live catalog 146 ids, 11 zero-price ids, same selectable roster; benchleader.com coding read 2026-12-23 DeepSeek V4.1 Flash 1214 72.1 vs Muse Ember 1.1 70.1 (compare updated 2026-12-21); opencode.ai/data 7-day usage DeepSeek leads; no new free id, order stands.
 
 # 2026-12-23 re-check (run 51440215747): opencode.ai/data 7-day usage DeepSeek V4.1 Flash 261T tokens leads; aicodingdaily.com leaderboard Dec 23 and benchleader.com coding keep DeepSeek V4.1 Flash first among free-selectable ids; no new free id, order stands.
