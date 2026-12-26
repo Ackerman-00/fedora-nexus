@@ -12,7 +12,7 @@ Name:           hermes-agent-desktop
 # epoch 1: stable-tag re-pin
 Epoch:          1
 Version:        1.1.1^%{gitdate}git%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Native desktop shell for Hermes Agent
 License:        MIT
 URL:            https://github.com/NousResearch/hermes-agent
@@ -69,7 +69,7 @@ This package is built from the latest upstream stable tag. On first launch the
 app bootstraps its agent runtime into the user profile, as upstream does.
 
 %prep
-%autosetup -n hermes-agent-%{commit}
+%autosetup -n hermes-agent-%{commit} -p1
 # Nexus-owned updates
 grep -q "updateMechanism: commitBuild ? 'external' : updateMechanism" apps/desktop/scripts/write-build-stamp.mjs
 sed -i "s|updateMechanism: commitBuild ? 'external' : updateMechanism,|updateMechanism: 'external',|" apps/desktop/scripts/write-build-stamp.mjs
@@ -193,6 +193,9 @@ esac
 %{_datadir}/icons/hicolor/512x512/apps/hermes-agent-desktop.png
 
 %changelog
+* Sat Dec 26 2026 Ackerman-00 <no-reply> - 1:1.1.1^20261224193034git4f198968-2
+- Apply the hud-modifier patch at strip level 1; autosetup default missed the a/ prefix
+
 * Sat Dec 26 2026 Ackerman-00 <no-reply> - 1:1.1.1^20261224193034git4f198968-1
 - Update to upstream stable tag v1.1.1 (was pinned to v0.23.6 by a v0-only tag filter in update.sh)
 - Stamp the release commit (GITHUB_SHA) and desktop version 1.1.1 instead of the fallback zero commit and 0.0.0
