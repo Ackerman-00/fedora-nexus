@@ -6,7 +6,7 @@
 
 Name:           umbriel-git
 Version:        1.1.0^%{gitdate}git%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Wayland compositor with scrolling and dwindle layouts
 
 License:        MIT
@@ -116,6 +116,7 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %doc README.md
 %{_bindir}/umbriel
 %{_bindir}/start-umbriel
+%{_bindir}/start-umbriel-desktop
 %dir %{_datadir}/umbriel
 %config(noreplace) %{_datadir}/umbriel/config.toml
 %{_datadir}/umbriel/effects/
@@ -127,5 +128,7 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_prefix}/lib/dinit.d/user/umbriel-session
 
 %changelog
+* Sat Dec 26 2026 Ackerman-00 <no-reply> - 1.1.0^20261226035631git4809c22-2
+- Package the upstream start-umbriel-desktop launcher symlink
 * Sat Dec 26 2026 Ackerman-00 <no-reply> - 1.1.0^20261226035631git4809c22-1
 - Nightly sync with upstream main branch (Commit: 4809c22)
