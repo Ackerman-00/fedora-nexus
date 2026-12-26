@@ -1,16 +1,16 @@
-%global commit          35e91145e3b5fe349024d955d279f7dfa859550c
+%global commit          6121839c7b177bc5366c0bb346c23a3cd26eaa29
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261220152214
+%global gitdate         20261226160643
 
 Name:           noctalia-greeter
 Version:        1.7.3^%{gitdate}git%{shortcommit}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        Login greeter for greetd with the Noctalia Shell look and feel
 
 License:        MIT AND Apache-2.0
 URL:            https://github.com/noctalia-dev/noctalia-greeter
 Source0:        %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
-# sha256: 0d1cf9f91e97afea9e2cfca4b46fa2ac720b4c7dd8e482a92d9b93ae29503ab9
+# sha256: 3650c09c0d2080b16da616b38262685cf569d32591aff81b19193a68f55b97a5
 Source1:        https://raw.githubusercontent.com/google/wuffs/a14745aa458fd2b2785034efa04eab3c7b5b91e0/LICENSE-APACHE
 # sha256: 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
 Source2:        https://raw.githubusercontent.com/google/wuffs/a14745aa458fd2b2785034efa04eab3c7b5b91e0/LICENSE-MIT
@@ -157,8 +157,5 @@ if [ "$1" -eq 0 ] && [ -L /etc/systemd/system/display-manager.service ]; then
 fi
 
 %changelog
-* Mon Dec 21 2026 Ackerman-00 <no-reply> - 1.7.3^20261220152214git35e9114-2
-- Declare Requires(post) systemd for systemctl calls in %post
-
-* Sun Dec 20 2026 Ackerman-00 <no-reply> - 1.7.3^20261220152214git35e9114-1
-- Nightly sync with upstream main branch (Commit: 35e9114)
+* Sat Dec 26 2026 Ackerman-00 <no-reply> - 1.7.3^20261226160643git6121839-1
+- Nightly sync with upstream main branch (Commit: 6121839)

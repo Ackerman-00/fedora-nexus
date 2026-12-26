@@ -6,7 +6,7 @@
 
 Name:           opencode-desktop
 Version:        2.6.7
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        AI coding agent desktop app (native Rust client)
 
 License:        MIT
@@ -29,8 +29,9 @@ Requires:       hicolor-icon-theme
 Requires:       libX11
 Requires:       libxcb
 Requires:       libxkbcommon
+Requires:       libxkbcommon-x11
+Requires:       libwayland-client
 Requires:       ripgrep
-Requires:       wayland
 Recommends:     pulseaudio-libs
 Recommends:     vulkan-loader
 Recommends:     xdg-utils
@@ -112,6 +113,9 @@ grep -qx '%{version}' %{buildroot}%{_datadir}/opencode/opencode-cli.version
 %{_datadir}/icons/hicolor/*/apps/opencode-desktop.png
 
 %changelog
+* Sat Dec 26 2026 Ackerman-00 <no-reply> - 2.6.7-4
+- Require the real Fedora packages for the native client: libwayland-client (no "wayland" binary package exists) and libxkbcommon-x11 for X11 input
+
 * Sat Dec 26 2026 Ackerman-00 <no-reply> - 2.6.7-3
 - Keep %check to file assertions; executing the bundled CLI in the mock chroot is environment-sensitive (COPR 11597491), the post-install probe runs it instead
 

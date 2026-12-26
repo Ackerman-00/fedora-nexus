@@ -12,7 +12,7 @@ Name:           hermes-agent-desktop
 # epoch 1: stable-tag re-pin
 Epoch:          1
 Version:        1.1.1^%{gitdate}git%{shortcommit}
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Native desktop shell for Hermes Agent
 License:        MIT
 URL:            https://github.com/NousResearch/hermes-agent
@@ -193,13 +193,16 @@ esac
 %{_datadir}/icons/hicolor/512x512/apps/hermes-agent-desktop.png
 
 %changelog
-* Sat Dec 26 2026 Ackerman-00 <no-reply> - 1:1.1.1^20261224193034git4f198968-3
+* Sat Dec 26 2026 Ackerman-00 <no-reply> - 1:1.1.1^20261224193034git4f19896-4
+- Normalize changelog shortcommit to the 7-character %{shortcommit} expansion
+
+* Sat Dec 26 2026 Ackerman-00 <no-reply> - 1:1.1.1^20261224193034git4f19896-3
 - Do not set HERMES_PAYLOAD_TAG: it makes electron-builder run git for-each-ref for the release manifest, which fails in a tarball tree (COPR 11597492); the desktop version comes from package.json instead
 
-* Sat Dec 26 2026 Ackerman-00 <no-reply> - 1:1.1.1^20261224193034git4f198968-2
+* Sat Dec 26 2026 Ackerman-00 <no-reply> - 1:1.1.1^20261224193034git4f19896-2
 - Apply the hud-modifier patch at strip level 1; autosetup default missed the a/ prefix
 
-* Sat Dec 26 2026 Ackerman-00 <no-reply> - 1:1.1.1^20261224193034git4f198968-1
+* Sat Dec 26 2026 Ackerman-00 <no-reply> - 1:1.1.1^20261224193034git4f19896-1
 - Update to upstream stable tag v1.1.1 (was pinned to v0.23.6 by a v0-only tag filter in update.sh)
 - Stamp the release commit (GITHUB_SHA) and desktop version 1.1.1 instead of the fallback zero commit and 0.0.0
 - Build with a clean environment and pinned Node 26.15.1/pnpm 12.15.0, install scripts off, node-pty rebuilt explicitly
