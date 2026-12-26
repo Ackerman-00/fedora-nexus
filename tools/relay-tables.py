@@ -193,6 +193,12 @@ def emit(pkgs, upstream, tokens, today, changed, install=None):
         if pkg in upstream:
             out.append(upstream[pkg])
     out.append("```")
+
+    out.append("\n#### Docker teardown evidence\n")
+    out.append("```")
+    for pkg in sorted(tokens):
+        out.append(tokens[pkg])
+    out.append("```")
     return "\n".join(out)
 
 
@@ -245,6 +251,8 @@ def selftest():
     beta_row = re.search(r"^\| beta \|.*$", deps_section, re.M).group(0)
     check("untorn row does not claim a re-derivation", "re-derived this run" not in beta_row)
     check("untorn row says it was not audited", "not audited this run" in beta_row)
+    check("dated teardown token emitted verbatim", tokens["alpha"] in text)
+    check("untorn package has no teardown token", "docker-teardown: beta " not in text)
 
     install = {"alpha": ["alpha", "44", "alpha-1.0-2.fc44.x86_64", "alpha --version", "PASS", ""]}
     text3 = emit(pkgs, upstream, tokens, today, changed=[], install=install)
