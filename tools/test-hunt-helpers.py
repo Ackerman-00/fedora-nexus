@@ -323,6 +323,17 @@ hunt.time = real_time
 hunt._HOST_NEXT.clear()
 
 
+def test_probe_payload_paths():
+    smoke = ("test -x /opt/App/App && test ! -e /opt/App/resources/app-update.yml "
+             "&& grep -q x /opt/App/resources/install-stamp.json")
+    check("probe_payload_paths skips negated paths",
+          hunt.probe_payload_paths(smoke),
+          ["/opt/App/App", "/opt/App/resources/install-stamp.json"])
+    check("probe_payload_paths keeps plain paths",
+          hunt.probe_payload_paths("test -e /opt/A/x; test -f /opt/A/y"),
+          ["/opt/A/x", "/opt/A/y"])
+
+
 def http_error(headers=None):
     return hunt.urllib.error.HTTPError("u", 429, "slow", headers or {}, None)
 
@@ -476,6 +487,8 @@ check("a vendored local Source is not flagged",
       len(hunt.repo_artifact_findings(["pkg/vendor-local.tar.gz"], {"pkg": SHADOW})), 0)
 check("a non-artifact file is never flagged",
       len(hunt.repo_artifact_findings(["pkg/abc.tar.gz.sha256"], {"pkg": SHADOW})), 0)
+
+test_probe_payload_paths()
 
 if FAILS:
     for f in FAILS:

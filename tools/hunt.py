@@ -1873,6 +1873,17 @@ def repo_filelists(chroot, wanted):
     return {name: files for name, (_nvr, files) in best.items()}
 
 
+def probe_payload_paths(smoke):
+    """Payload paths a probe requires to exist, skipping negative assertions."""
+    paths = []
+    for m in re.finditer(r"/opt/[^\s;'\"]+", smoke):
+        before = smoke[:m.start()]
+        if re.search(r"!\s+-[efd]\s+$", before):
+            continue
+        paths.append(m.group(0))
+    return paths
+
+
 def hunt_probe_paths():
     """A probe that names a path its RPM does not ship cannot ever pass."""
     path = os.path.join(HERE, "probes.txt")
@@ -1895,7 +1906,7 @@ def hunt_probe_paths():
         if not files:
             missing_list.append(pkg)
             continue
-        for probe_path in set(re.findall(r"/opt/[^\s;'\"]+", smoke)):
+        for probe_path in set(probe_payload_paths(smoke)):
             checked += 1
             if probe_path.rstrip("/") not in files:
                 findings.append((pkg, "probe names %s which %s does not ship"
