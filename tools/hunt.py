@@ -418,16 +418,23 @@ def newest_ledger_build(text):
     The build id is the only value that says which binary an install test
     covered, and build ids only grow, so the maximum is that binary. The two
     table generators disagree on column order (build id second or third), so
-    every numeric cell that cannot be a Fedora release is a candidate.
+    every numeric cell that cannot be a Fedora release is a candidate. Only
+    rows under an install-table header count; version and dependency tables
+    carry numeric commit hashes that are not build ids.
     """
     out = {}
+    in_install = False
     for line in text.splitlines():
         if not line.startswith("|"):
+            in_install = False
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) < 4 or not re.match(r"^[a-z0-9][a-z0-9._+-]*$", cells[0]):
+        if cells and cells[0].lower() == "package":
+            in_install = any(c == "COPR build" for c in cells)
             continue
-        if cells[0].lower() == "package":
+        if not in_install:
+            continue
+        if len(cells) < 4 or not re.match(r"^[a-z0-9][a-z0-9._+-]*$", cells[0]):
             continue
         ids = [int(c) for c in cells[1:] if re.match(r"^\d{4,}$", c)]
         if ids:
