@@ -25,6 +25,7 @@ mkdir -p "$OUT"
 
 one() {
   local pkg smoke rpmn _rpmn pch row rest
+  case "$1" in ''|\#*) return 0 ;; esac
   pch=$CH
   if [ "$FORMAT" = probes ]; then
     # split on the first two pipes only: a smoke command carries shell pipes
@@ -76,7 +77,7 @@ export -f one
 export R CH OUT DATE FORMAT TD_SMP
 
 # preflight: refuse a list whose columns are not readable in the chosen format
-first=$(grep -m1 -v '^[[:space:]]*$' "$LIST" || true)
+first=$(grep -m1 -vE '^[[:space:]]*(#|$)' "$LIST" || true)
 IFS='|' read -r _f1 _f2 _f3 <<< "$first"
 if [ "$FORMAT" = probes ]; then
   if [ -z "${_f2:-}" ] || [ -z "${_f3:-}" ]; then
@@ -88,5 +89,5 @@ elif [[ "${_f3:-}" == *" "* || "${_f3:-}" == /* || "${_f3:-}" == *=* ]]; then
   exit 2
 fi
 
-tr '\n' '\0' < "$LIST" | xargs -0 -P "$JOBS" -I{} bash -c 'one "$@"' _ {}
+grep -vE '^[[:space:]]*(#|$)' "$LIST" | tr '\n' '\0' | xargs -0 -P "$JOBS" -I{} bash -c 'one "$@"' _ {}
 echo "logs: $OUT"
