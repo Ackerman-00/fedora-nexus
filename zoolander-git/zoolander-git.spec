@@ -1,8 +1,8 @@
 %global zooland_commit   c382775e075439dbd099208010d20a11dd7fc6af
 %global otter_utils_commit 474a371f85b006b75d90286e381a018f852ceaf9
-%global shortcommit     6eb1d53
-%global gitdate         20261226230842
-%global base_version    0.1.93
+%global shortcommit     06288b7
+%global gitdate         20261227113356
+%global base_version    0.1.95
 
 Name:           zoolander-git
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
@@ -11,8 +11,8 @@ Summary:        Zoolander Wayland compositor, built from the git snapshot
 
 License:        MIT
 URL:            https://git.pika-os.com/otter-shell/zoolander
-Source0:        https://git.pika-os.com/api/v1/repos/otter-shell/zoolander/archive/6eb1d534852c1c02cb7294407bdfe6b0a05159fb.tar.gz#/zoolander-6eb1d534852c1c02cb7294407bdfe6b0a05159fb.tar.gz
-# sha256: 4819d4a5fb38ec0e46add2a6e607cbef349702a1196316ae2188b708177aaed5
+Source0:        https://git.pika-os.com/api/v1/repos/otter-shell/zoolander/archive/06288b7e8121c4a04971bb9e3c0f377253e2a156.tar.gz#/zoolander-06288b7e8121c4a04971bb9e3c0f377253e2a156.tar.gz
+# sha256: ff40ef0fda4cc2ba2f271ad84eac7637b966c3fc381c41b24786ef6976c4fde6
 Source1:        https://git.pika-os.com/api/v1/repos/otter-shell/zooland/archive/c382775e075439dbd099208010d20a11dd7fc6af.tar.gz#/zooland-c382775e075439dbd099208010d20a11dd7fc6af.tar.gz
 # sha256: c17e6ec97b8b5de73ac803541df0f67caa804b0a15acca6049603376efbe36cd
 Source2:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-utils/archive/474a371f85b006b75d90286e381a018f852ceaf9.tar.gz#/otter-utils-474a371f85b006b75d90286e381a018f852ceaf9.tar.gz
@@ -151,5 +151,5 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
-* Sun Dec 27 2026 Ackerman-00 <no-reply> - 0.1.93+git20261226230842.6eb1d53-1
-- Nightly sync with upstream main branch (Commit: 6eb1d53)
+* Sun Dec 27 2026 Ackerman-00 <no-reply> - 0.1.95+git20261227113356.06288b7-1
+- Nightly sync with upstream main branch (Commit: 06288b7)

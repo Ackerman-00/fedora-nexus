@@ -4,14 +4,14 @@
 %global __requires_exclude_from ^/opt/concat/.*$
 
 Name:           concat
-Version:        0.2.14
+Version:        0.2.15
 Release:        1%{?dist}
 Summary:        Free and open source video editor (CapCut alternative)
 
 License:        AGPL-3.0-or-later
 URL:            https://github.com/jub0t/Concat
-Source0:        %{url}/releases/download/v0.2.14/Concat-0.2.14-linux-x86_64.rpm
-# sha256: 7dba7559f8c2cec31f9456702973dc7ff9e94042e791b1c81aa63330f3dda797
+Source0:        %{url}/releases/download/v0.2.15/Concat-0.2.15-linux-x86_64.rpm
+# sha256: f9764dd00a69160d0cfde0a5fff81fe9a6380a3dac5e8034d59d51783dbf82bf
 
 ExclusiveArch:  x86_64
 
@@ -63,5 +63,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_datadir}/icons/hicolor/256x256/apps/concat.png
 
 %changelog
-* Wed Dec 09 2026 Ackerman-00 <no-reply> - 0.2.14-1
-- Auto-update to upstream release v0.2.14
+* Sun Dec 27 2026 Ackerman-00 <no-reply> - 0.2.15-1
+- Auto-update to upstream release v0.2.15
