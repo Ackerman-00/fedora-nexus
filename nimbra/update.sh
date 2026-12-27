@@ -75,6 +75,18 @@ if [ -z "$ASSET_URL" ]; then
         echo "Release $LATEST_TAG has no published assets yet; next run will pick it up."
         exit 0
     fi
+    RELEASE_AGE=$(printf '%s' "$LATEST" | python3 -c "
+import datetime, json, sys
+d = json.load(sys.stdin)
+stamp = d.get('published_at') or d.get('created_at')
+if stamp:
+    t = datetime.datetime.fromisoformat(stamp.replace('Z', '+00:00'))
+    print(int((datetime.datetime.now(datetime.timezone.utc) - t).total_seconds()))
+" 2>/dev/null || true)
+    if [ -n "$RELEASE_AGE" ] && [ "$RELEASE_AGE" -lt 14400 ]; then
+        echo "Release $LATEST_TAG is still receiving assets (found $ASSET_COUNT, no .deb yet); next run will pick it up."
+        exit 0
+    fi
     echo "Error: no nimbra_*_amd64 .deb in release assets (found $ASSET_COUNT assets)."; exit 1
 fi
 
