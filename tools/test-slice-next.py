@@ -67,6 +67,29 @@ class LedgerTest(unittest.TestCase):
         pkgs = ["a", "b", "c", "d"]
         self.assertEqual(S.rotation_start(pkgs, ["b", "c"], "gone"), "d")
 
+    def test_over_budget_start_advances_in_rotation_order(self):
+        pkgs = ["a", "b", "c", "d"]
+        pool = ["a", "c", "d"]
+        self.assertEqual(S.rotation_start_in_pool(pkgs, "b", pool), "c")
+
+    def test_over_budget_start_wraps_past_the_end(self):
+        pkgs = ["a", "b", "c", "d"]
+        pool = ["b", "c", "d"]
+        self.assertEqual(S.rotation_start_in_pool(pkgs, "a", pool), "b")
+
+    def test_in_pool_start_is_unchanged(self):
+        pkgs = ["a", "b", "c", "d"]
+        pool = ["a", "b", "d"]
+        self.assertEqual(S.rotation_start_in_pool(pkgs, "b", pool), "b")
+
+    def test_unknown_start_with_pool_uses_first_pool_entry(self):
+        pkgs = ["a", "b", "c"]
+        pool = ["b", "c"]
+        self.assertEqual(S.rotation_start_in_pool(pkgs, "gone", pool), "b")
+
+    def test_empty_pool_has_no_start(self):
+        self.assertIsNone(S.rotation_start_in_pool(["a"], "a", []))
+
 
 class SliceTest(unittest.TestCase):
     def test_starts_at_next_start_and_wraps(self):

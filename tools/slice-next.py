@@ -101,6 +101,21 @@ def min_slice(total):
     return (total + RUNS_PER_FLEET - 1) // RUNS_PER_FLEET
 
 
+def rotation_start_in_pool(pkgs, start, pool):
+    """Keep the ledger order when the recorded start is over-budget."""
+    if not pool:
+        return None
+    if start in pool:
+        return start
+    if start in pkgs:
+        index = pkgs.index(start)
+        for step in range(1, len(pkgs) + 1):
+            cand = pkgs[(index + step) % len(pkgs)]
+            if cand in pool:
+                return cand
+    return pool[0]
+
+
 def next_slice(pkgs, start, size):
     if not pkgs:
         return []
@@ -153,7 +168,7 @@ def main(argv=None):
     minutes = build_minutes()
     over = over_budget(pkgs, minutes)
     pool = [p for p in pkgs if p not in over]
-    start = start if start in pool else (pool[0] if pool else None)
+    start = rotation_start_in_pool(pkgs, start, pool)
     slice_pkgs = next_slice(pool, start, size)
     tail = " | over-budget: %s" % " ".join(
         "%s(%dm)" % (p, minutes[p]) for p in over) if over else ""
