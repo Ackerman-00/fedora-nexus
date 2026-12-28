@@ -14,11 +14,21 @@ PACKAGER="Ackerman-00 <no-reply>"
 echo "Checking Codeberg releases for $CODEBERG_REPO..."
 
 LATEST_TAG=$(python3 -c "
-import json,urllib.request
-rels = json.load(urllib.request.urlopen('https://codeberg.org/api/v1/repos/$CODEBERG_REPO/releases?limit=5',timeout=20))
-stable = [r['tag_name'] for r in rels if not r.get('draft') and not r.get('prerelease')]
-print(stable[0] if stable else '')
-" 2>/dev/null)
+import json,sys,time,urllib.request
+url = 'https://codeberg.org/api/v1/repos/$CODEBERG_REPO/releases?limit=5'
+for attempt in range(3):
+    try:
+        req = urllib.request.Request(url, headers={'User-Agent': 'nexus-update'})
+        rels = json.load(urllib.request.urlopen(req, timeout=30))
+        stable = [r['tag_name'] for r in rels if not r.get('draft') and not r.get('prerelease')]
+        print(stable[0] if stable else '')
+        break
+    except Exception as exc:
+        if attempt == 2:
+            print(f'Codeberg API failed: {exc}', file=sys.stderr)
+            sys.exit(1)
+        time.sleep(5)
+")
 LATEST_VERSION=${LATEST_TAG#v}
 
 if [ -z "$LATEST_VERSION" ]; then
