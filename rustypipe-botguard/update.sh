@@ -32,8 +32,8 @@ for attempt in range(3):
 LATEST_VERSION=${LATEST_TAG#v}
 
 if [ -z "$LATEST_VERSION" ]; then
-    echo "  -> [ERROR] Failed to fetch latest release."
-    exit 1
+    echo "  -> [SKIP] Release feed unreachable. Keeping $(grep -E '^Version:' "$SPEC_FILE" | awk '{print $2}')."
+    exit 0
 fi
 
 CURRENT_VERSION=$(grep -E "^Version:" "$SPEC_FILE" | awk '{print $2}')
