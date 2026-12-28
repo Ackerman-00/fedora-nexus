@@ -1,10 +1,10 @@
 %global debug_package %{nil}
 # Codeberg asset server stalls over HTTP/2
-%global __urlhelper_localopts --http1.1 --connect-timeout 15 --retry 8 --retry-delay 3 --retry-connrefused --proto -all,+https,+ftps
+%global __urlhelper_localopts --http1.1 --connect-timeout 15 --retry 30 --retry-delay 10 --retry-max-time 900 --retry-connrefused --retry-all-errors --proto -all,+https,+ftps
 
 Name:           rustypipe-botguard
 Version:        0.1.2
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        YouTube Botguard challenge solver for PO token generation
 
 License:        MIT
@@ -40,6 +40,9 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_bindir}/rustypipe-botguard
 
 %changelog
+* Mon Dec 28 2026 Ackerman-00 <no-reply> - 0.1.2-9
+- Extend the Codeberg Source0 retry window to outlast multi-minute outages; Release 8 COPR SRPM build 11604461 failed on HTTP 504
+
 * Mon Dec 28 2026 Ackerman-00 <no-reply> - 0.1.2-8
 - Fetch the Codeberg source over HTTP/1.1 with connect timeout and retries
 
