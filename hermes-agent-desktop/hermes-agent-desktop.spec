@@ -3,21 +3,21 @@
 %global __requires_exclude_from ^/opt/HermesDesktop/.*$
 %global __provides_exclude_from ^/opt/HermesDesktop/.*$
 %global __brp_mangle_shebangs_exclude_from ^/opt/HermesDesktop/.*$
-%global commit          4f19896848cf7d09d934ec99c12f1c2e6c7de6ec
+%global commit          d8778557d325ba4ad5c7da02ec9717c7e7b72e66
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261224193034
-%global tag             v1.1.1
+%global gitdate         20261228012724
+%global tag             v1.1.2
 
 Name:           hermes-agent-desktop
 # epoch 1: stable-tag re-pin
 Epoch:          1
-Version:        1.1.1^%{gitdate}git%{shortcommit}
-Release:        4%{?dist}
+Version:        1.1.2^%{gitdate}git%{shortcommit}
+Release:        1%{?dist}
 Summary:        Native desktop shell for Hermes Agent
 License:        MIT
 URL:            https://github.com/NousResearch/hermes-agent
 Source0:        https://github.com/NousResearch/hermes-agent/archive/%{commit}.tar.gz
-# sha256:  a9048560355b4ab52b4929cda78390a6798ad1b75307d037516359d313ddd40e
+# sha256:  edc01b99b4df89efab73c3e91d63f94e868a0cd0489844ebe51d9565f420a8c2
 Source1:        https://nodejs.org/download/release/v26.15.1/node-v26.15.1-linux-x64.tar.xz
 # sha256:  382e7f8a496c242fcfa2063d23d7904cb5b0629a6cb059e26548f047511e41ae
 Source2:        https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.15.0.tgz
@@ -193,18 +193,5 @@ esac
 %{_datadir}/icons/hicolor/512x512/apps/hermes-agent-desktop.png
 
 %changelog
-* Sat Dec 26 2026 Ackerman-00 <no-reply> - 1:1.1.1^20261224193034git4f19896-4
-- Normalize changelog shortcommit to the 7-character %{shortcommit} expansion
-
-* Sat Dec 26 2026 Ackerman-00 <no-reply> - 1:1.1.1^20261224193034git4f19896-3
-- Do not set HERMES_PAYLOAD_TAG: it makes electron-builder run git for-each-ref for the release manifest, which fails in a tarball tree (COPR 11597492); the desktop version comes from package.json instead
-
-* Sat Dec 26 2026 Ackerman-00 <no-reply> - 1:1.1.1^20261224193034git4f19896-2
-- Apply the hud-modifier patch at strip level 1; autosetup default missed the a/ prefix
-
-* Sat Dec 26 2026 Ackerman-00 <no-reply> - 1:1.1.1^20261224193034git4f19896-1
-- Update to upstream stable tag v1.1.1 (was pinned to v0.23.6 by a v0-only tag filter in update.sh)
-- Stamp the release commit (GITHUB_SHA) and desktop version 1.1.1 instead of the fallback zero commit and 0.0.0
-- Build with a clean environment and pinned Node 26.15.1/pnpm 12.15.0, install scripts off, node-pty rebuilt explicitly
-- Pass distro CFLAGS/LDFLAGS to the hud-modifier helper, allowlist electron-builder resources, add %check for desktop file, stamp, updater manifest and renderer CSS
-- Desktop entry uses the upstream product name Hermes with StartupWMClass and hermes:// handler; tray indicator is a recommendation
+* Mon Dec 28 2026 Ackerman-00 <no-reply> - 1:1.1.2^20261228012724gitd877855-1
+- Sync with upstream stable tag v1.1.2 (Commit: d877855)
