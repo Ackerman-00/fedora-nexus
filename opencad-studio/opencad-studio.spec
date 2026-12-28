@@ -5,15 +5,15 @@
 %global __requires_exclude_from ^/opt/opencad-studio/.*$
 
 Name:           opencad-studio
-Version:        2026.52
+Version:        2026.53
 Release:        1%{?dist}
 Summary:        Open-source 2D/3D CAD with native DWG/DXF support
 
 License:        GPL-3.0-only
 URL:            https://www.opencadstudio.com
 ExclusiveArch:  x86_64
-Source0:        https://github.com/HakanSeven12/OpenCADStudio/releases/download/v2026.52/OpenCADStudio-v2026.52-linux-x86_64.AppImage
-# sha256: 54dceabcd952c91dbebb3bd24a0df56ae23c7594422af32238f12c8d8f1db275
+Source0:        https://github.com/HakanSeven12/OpenCADStudio/releases/download/v2026.53/OpenCADStudio-v2026.53-linux-x86_64.AppImage
+# sha256: f46e061359345ea916d5f45f76e6c53cfd4c183c5129f47853d1e0ebb782703d
 Source1:        https://raw.githubusercontent.com/HakanSeven12/OpenCADStudio/v%{version}/LICENSE
 
 BuildRequires:  binutils
@@ -99,5 +99,5 @@ gtk-update-icon-cache -f -t %{_datadir}/icons/hicolor || :
 gtk-update-icon-cache -f -t %{_datadir}/icons/hicolor || :
 
 %changelog
-* Mon Dec 21 2026 Ackerman-00 <no-reply> - 2026.52-1
-- Auto-update to upstream release v2026.52
+* Mon Dec 28 2026 Ackerman-00 <no-reply> - 2026.53-1
+- Auto-update to upstream release v2026.53
