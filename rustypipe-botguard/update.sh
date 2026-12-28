@@ -47,7 +47,7 @@ echo "  -> [UPDATE] $CURRENT_VERSION -> $LATEST_VERSION"
 
 ASSET_URL="https://codeberg.org/$CODEBERG_REPO/releases/download/${LATEST_TAG}/rustypipe-botguard-${LATEST_VERSION}-x86_64-unknown-linux-gnu.tar.xz"
 echo "  -> [CHECK] Verifying $ASSET_URL"
-if ! NEW_SHA=$(bash "$_update_sh_dir/../tools/fetch-sha256.sh" "$ASSET_URL"); then
+if ! NEW_SHA=$(bash "$_update_sh_dir/../tools/fetch-sha256.sh" "$ASSET_URL" --http1.1); then
     NEW_SHA=""
 fi
 if [ -z "$NEW_SHA" ]; then

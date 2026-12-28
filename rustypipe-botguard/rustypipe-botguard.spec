@@ -1,8 +1,10 @@
 %global debug_package %{nil}
+# Codeberg asset server stalls over HTTP/2
+%global __urlhelper_localopts --http1.1
 
 Name:           rustypipe-botguard
 Version:        0.1.2
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        YouTube Botguard challenge solver for PO token generation
 
 License:        MIT
@@ -38,6 +40,9 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_bindir}/rustypipe-botguard
 
 %changelog
+* Mon Dec 28 2026 Ackerman-00 <no-reply> - 0.1.2-7
+- Fetch the Codeberg source over HTTP/1.1 (HTTP/2 asset downloads stall/fail)
+
 * Wed Nov 18 2026 Ackerman-00 <no-reply> - 0.1.2-6
 - Fetch Source0 from the live Codeberg release; stop vendoring the tarball in git.
 
