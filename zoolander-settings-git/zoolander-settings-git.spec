@@ -1,9 +1,9 @@
-%global zsver    0.13.197
+%global zsver    0.13.198
 %global geo      0.13.129
 %global utils    0.13.197
 %global conf     0.13.194
 %global render   0.13.182
-%global wayland  0.13.197
+%global wayland  0.13.198
 %global theme    0.13.138
 %global ui       0.13.197
 %global desktop  0.13.197
@@ -22,7 +22,7 @@ URL:            https://docs.otter-shell.org/zoolander/configuring/settings-app.
 Provides:       zoolander-settings = %{version}-%{release}
 Conflicts:      zoolander-settings
 Source0:        https://git.pika-os.com/api/v1/repos/otter-shell/zoolander-settings/archive/v%{zsver}.tar.gz#/zoolander-settings-v%{zsver}.tar.gz
-# sha256: f71a664ca81863e4b6e8d39cc16ba7cd0ebfb25a8620bead80e5df8e71d596a6
+# sha256: 44f2554bde80b9cf1d3b23a5e4369552f5fe8b30b9a726a8f971ca6d3d2b39d2
 Source1:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-geo/archive/v%{geo}.tar.gz#/otter-geo-v%{geo}.tar.gz
 # sha256: e5855a508a3e5af97a0a09f93760ec45c8f4da13d188672f0e402ffed0335c14
 Source2:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-utils/archive/v%{utils}.tar.gz#/otter-utils-v%{utils}.tar.gz
@@ -32,7 +32,7 @@ Source3:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-conf/arch
 Source4:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-render/archive/v%{render}.tar.gz#/otter-render-v%{render}.tar.gz
 # sha256: ee608139edbf2b408dbb90fc110023f7da74c11c473d01edd007064308ac4e35
 Source5:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-wayland/archive/v%{wayland}.tar.gz#/otter-wayland-v%{wayland}.tar.gz
-# sha256: 6fffbfa3d5ae6d14dcb56827ab0e10d1ebfce6e4793a68c8b3ad04373284ea15
+# sha256: bfeac5306f428986bd7cec6745fd4d1acb9c9a084f25b7bdbc3ae2d487d5a6d1
 Source6:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-theme/archive/v%{theme}.tar.gz#/otter-theme-v%{theme}.tar.gz
 # sha256: 8d6cbd88575956478a65ae8508c7f68bb4a3643303bac005d79406c8a335d50b
 Source7:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-ui/archive/v%{ui}.tar.gz#/otter-ui-v%{ui}.tar.gz
@@ -119,8 +119,8 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
-* Mon Dec 28 2026 Ackerman-00 <no-reply> - 0.13.197-1
-- Update the Otter sources to their newest tags (settings 0.13.197,
+* Mon Dec 28 2026 Ackerman-00 <no-reply> - 0.13.198-1
+- Update the Otter sources to their newest tags (settings 0.13.198,
   geo 0.13.129, utils 0.13.197, conf 0.13.194, render 0.13.182,
-  wayland 0.13.197, theme 0.13.138, ui 0.13.197, desktop 0.13.197;
+  wayland 0.13.198, theme 0.13.138, ui 0.13.197, desktop 0.13.197;
   sha256 of every archive verified)
