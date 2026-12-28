@@ -44,6 +44,14 @@ spec_of() {
   ls "$dir"/*.spec 2>/dev/null | head -1
 }
 
+summary_check() {
+  local rows=$1 total bad
+  total=$(grep -c . "$rows" 2>/dev/null || true)
+  bad=$(awk -F'|' '$5 != "PASS" {n++} END {print n+0}' "$rows" 2>/dev/null)
+  echo "summary: ${total:-0} rows, ${bad:-0} non-PASS"
+  [ "${bad:-0}" -eq 0 ]
+}
+
 selftest() {
   local rc=0 got tmp
   parse_row 'a|a-smoke|test -x /usr/bin/a';             got="$pkg|$dnf|$smoke|$tchr"
@@ -90,7 +98,13 @@ Release: 1%{?dist}
 EOS
   [ "$(spec_of "$tmp/materialyoucolor")" = "$tmp/materialyoucolor/python3-materialyoucolor.spec" ] || { echo "SELFTEST_FAIL spec_of glob: $(spec_of "$tmp/materialyoucolor")"; rc=1; }
   rm -rf "$tmp"
-  [ $rc -eq 0 ] && echo "SELFTEST_OK parse_row spec_nvr spec_of"
+  tmp=$(mktemp)
+  printf 'a|44|nvr|files-only|PASS|\n' > "$tmp"
+  summary_check "$tmp" >/dev/null || { echo "SELFTEST_FAIL summary pass row"; rc=1; }
+  printf 'b|44|nvr|files-only|FAIL|bad\n' >> "$tmp"
+  if summary_check "$tmp" >/dev/null; then echo "SELFTEST_FAIL summary fail row"; rc=1; fi
+  rm -f "$tmp"
+  [ $rc -eq 0 ] && echo "SELFTEST_OK parse_row spec_nvr spec_of summary_check"
   return $rc
 }
 
@@ -248,3 +262,4 @@ tr '\n' '\0' < "$LIST" | xargs -0 -P "$JOBS" -I{} bash -c 'one "$@"' _ {}
 echo "date: $DATE"
 echo "rows: $OUT/rows.txt"
 sort "$OUT/rows.txt"
+summary_check "$OUT/rows.txt" || exit 1
