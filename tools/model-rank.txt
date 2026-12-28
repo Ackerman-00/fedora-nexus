@@ -1,3 +1,4 @@
+# leader re-read 2026-12-28 (run 52237372514): https://opencode.ai/inference/v1/models serves 145 ids with the same free roster, https://freellmarena.com/free-llm lists DeepSeek-V4.1-Flash-20261214 (Max) at #1 among free models (#20 of 177), no new free id appeared, so deepseek-v4.1-flash-free keeps tier 1 and the order stands.
 # free-model cascade ranking - strongest first, in tiers
 # authority: opencode curated list > live catalog > published independent scores > vendor claims
 # order is set by the per-run web check in tools/sweep-prompt.md, not by hand
