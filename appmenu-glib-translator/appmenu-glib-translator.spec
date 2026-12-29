@@ -18,7 +18,6 @@ BuildRequires:  meson >= 1.3.0
 BuildRequires:  gcc
 BuildRequires:  /usr/bin/vapigen
 
-BuildRequires:  pkgconfig(gdk-pixbuf-2.0)
 BuildRequires:  pkgconfig(gio-unix-2.0) >= 2.56.0
 BuildRequires:  pkgconfig(gobject-introspection-1.0)
 
@@ -67,3 +66,4 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %changelog
 * Tue Dec 29 2026 Ackerman-00 <no-reply> - 26.12.1^20261229084828git771e9c1-1
 - Nightly sync with upstream main branch (Commit: 771e9c1)
+- Drop unused gdk-pixbuf BuildRequires (upstream meson needs gio-unix and gobject-introspection only)
