@@ -5,14 +5,14 @@
 %global __brp_strip_exclude_from ^(/usr/bin/opencode-desktop\.bin|/usr/share/opencode/).*$
 
 Name:           opencode-desktop
-Version:        2.6.7
-Release:        4%{?dist}
+Version:        2.7.0
+Release:        1%{?dist}
 Summary:        AI coding agent desktop app (native Rust client)
 
 License:        MIT
 URL:            https://opencode.ai
 Source0:        https://opencode.ai/files/bin/%{version}/opencode-desktop-linux-amd64.deb
-# sha256: f328f3c9c6653a03705f5e2eb962e98198183f3320816abe133cd9c8b94b0d0e
+# sha256: 91dabb70d54d4887b5c7f693d7dcdf5ecae32eb41dcb1ee5bc9e5fbbcd4bfc77
 
 ExclusiveArch:  x86_64
 
@@ -113,17 +113,5 @@ grep -qx '%{version}' %{buildroot}%{_datadir}/opencode/opencode-cli.version
 %{_datadir}/icons/hicolor/*/apps/opencode-desktop.png
 
 %changelog
-* Sat Dec 26 2026 Ackerman-00 <no-reply> - 2.6.7-4
-- Require the real Fedora packages for the native client: libwayland-client (no "wayland" binary package exists) and libxkbcommon-x11 for X11 input
-
-* Sat Dec 26 2026 Ackerman-00 <no-reply> - 2.6.7-3
-- Keep %check to file assertions; executing the bundled CLI in the mock chroot is environment-sensitive (COPR 11597491), the post-install probe runs it instead
-
-* Sat Dec 26 2026 Ackerman-00 <no-reply> - 2.6.7-2
-- Ship the Rust payload as opencode-desktop.bin behind the opencode-desktop wrapper (autoupdate off) instead of /usr/bin/opencode, which shadows the CLI
-- Install the full bundled CLI tree including i18n data, ship THIRD_PARTY_NOTICES, and never strip either payload binary
-- Replace Electron-era Requires with the libraries the native binary actually dlopens; pulseaudio, Vulkan loader and xdg-utils are recommendations
-- Validate the desktop entry and bundled CLI version in %check
-
-* Tue Dec 22 2026 Ackerman-00 <no-reply> - 2.6.7-1
-- Auto-update to upstream release 2.6.7
+* Tue Dec 29 2026 Ackerman-00 <no-reply> - 2.7.0-1
+- Auto-update to upstream release 2.7.0

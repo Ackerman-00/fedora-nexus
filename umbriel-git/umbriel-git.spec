@@ -1,6 +1,6 @@
-%global commit          ad6a09d403695306d3c50f23c6d13594e56ca3a5
+%global commit          3c2c5f42f8b1c6c0fefdda401cb460e16e3c29e6
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261229032056
+%global gitdate         20261229161011
 
 %global _lto_cflags %{nil}
 
@@ -128,5 +128,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_prefix}/lib/dinit.d/user/umbriel-session
 
 %changelog
-* Tue Dec 29 2026 Ackerman-00 <no-reply> - 1.1.0^20261229032056gitad6a09d-1
-- Nightly sync with upstream main branch (Commit: ad6a09d)
+* Tue Dec 29 2026 Ackerman-00 <no-reply> - 1.1.0^20261229161011git3c2c5f4-1
+- Nightly sync with upstream main branch (Commit: 3c2c5f4)
