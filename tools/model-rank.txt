@@ -1,3 +1,4 @@
+# leader re-read 2026-12-29 (run 52564108544): opencode.ai/inference/v1/models serves 145 ids, 10 zero-price chat ids (same roster incl. vetoed jev-1.13-free); web search 2026-12-29 (benchlm.ai/coding DeepSeek V4.1 Flash 1214 85.9 top open weight, llmbenchmark.ai DeepSeek 1214 leads free roster, benchleader compare DeepSeek 63.2 vs Muse Ember 62.1 quality neck-and-neck but DeepSeek stronger coding) - deepseek-v4.1-flash-free keeps tier 1, order stands.
 # leader re-read 2026-12-28 (run 52237372514): https://opencode.ai/inference/v1/models serves 145 ids with the same free roster, https://freellmarena.com/free-llm lists DeepSeek-V4.1-Flash-20261214 (Max) at #1 among free models (#20 of 177), no new free id appeared, so deepseek-v4.1-flash-free keeps tier 1 and the order stands.
 # free-model cascade ranking - strongest first, in tiers
 # authority: opencode curated list > live catalog > published independent scores > vendor claims
