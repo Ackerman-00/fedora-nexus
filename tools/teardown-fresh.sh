@@ -1,5 +1,21 @@
 #!/bin/bash
 set -u
+
+emit() {
+  echo "TEARDOWN_$1=$2"
+  echo "docker-teardown: $1 $2 | $(date -u +%F)"
+}
+
+if [ "${1:-}" = "--selftest" ]; then
+  out=$(emit selftest "chroot:44 rpmbuild-bb PASS install PASS smoke PASS")
+  grep -qx "TEARDOWN_selftest=chroot:44 rpmbuild-bb PASS install PASS smoke PASS" <<< "$out" || { echo "SELFTEST_FAIL teardown line"; exit 1; }
+  grep -qE "^docker-teardown: selftest chroot:44 rpmbuild-bb PASS install PASS smoke PASS \| [0-9]{4}-[0-9]{2}-[0-9]{2}$" <<< "$out" || { echo "SELFTEST_FAIL dated line"; exit 1; }
+  out=$(emit bad "FAIL no-spec")
+  grep -qx "docker-teardown: bad FAIL no-spec | $(date -u +%F)" <<< "$out" || { echo "SELFTEST_FAIL fail line"; exit 1; }
+  echo "SELFTEST_OK emit"
+  exit 0
+fi
+
 PKG=$1
 CH=${2:-44}
 SMOKE=${3:-}
@@ -20,11 +36,11 @@ mkdir -p "$OUTDIR"
 mkdir -p /tmp/teardown/.locks
 exec 9>"/tmp/teardown/.locks/$PKG.lock"
 if ! flock -n 9; then
-  echo "TEARDOWN_$PKG=FAIL harness-concurrent (another teardown of $PKG holds the lock)"
+  emit "$PKG" "FAIL harness-concurrent (another teardown of $PKG holds the lock)"
   exit 6
 fi
 rm -f "$OUTDIR"/*.rpm "$OUTDIR"/build.log "$OUTDIR"/install.log
-[ -z "$SPEC" ] && { echo "TEARDOWN_$PKG=FAIL no-spec"; exit 2; }
+[ -z "$SPEC" ] && { emit "$PKG" "FAIL no-spec"; exit 2; }
 
 echo "BUILDING $PKG on fedora:$CH ($(date -u +%H:%M:%SZ)) nproc=${TD_SMP:-auto}"
 # GUI tests time out on loaded runners; only the timeout grows
@@ -58,9 +74,9 @@ printf '%s\n' "$build"
 
 if ! grep -q 'RPMBUILD_EXIT=0' <<< "$build" || ! ls "$OUTDIR"/*.rpm >/dev/null 2>&1; then
   if grep -q 'BUILDEP_EXIT=0' <<< "$build"; then
-    echo "TEARDOWN_$PKG=FAIL rpmbuild"
+    emit "$PKG" "FAIL rpmbuild"
   else
-    echo "TEARDOWN_$PKG=FAIL builddep (dependencies unreachable, treat as repo/mirror)"
+    emit "$PKG" "FAIL builddep (dependencies unreachable, treat as repo/mirror)"
   fi
   exit 3
 fi
@@ -68,13 +84,13 @@ fi
 SECOPT=""
 # a spec the host replaced mid-build must not report a PASS
 if [ "$SPEC_SHA_START" != "$(sha256sum "$R/$PKG/$SPEC" 2>/dev/null | awk '{print $1}')" ]; then
-  echo "TEARDOWN_$PKG=FAIL stale-spec (host spec changed during the build; rerun)"
+  emit "$PKG" "FAIL stale-spec (host spec changed during the build; rerun)"
   exit 7
 fi
 EXTRAPKG="util-linux ${TD_EXTRAPKG:-}"
 if ! compgen -G "$OUTDIR/*.rpm" >/dev/null; then
   echo "HARNESS_ERROR no rpm in $OUTDIR after a passing build: $(ls -A "$OUTDIR" | tr '\n' ' ')"
-  echo "TEARDOWN_$PKG=chroot:$CH rpmbuild-bb PASS install FAIL smoke FAIL"
+  emit "$PKG" "chroot:$CH rpmbuild-bb PASS install FAIL smoke FAIL"
   exit 5
 fi
 printf '%s\n' "$SMOKE" > "$OUTDIR/smoke.sh"
@@ -118,6 +134,6 @@ elif grep -qE 'SMOKE_EXIT=(0|124)$' <<< "$inst"; then
   sok=PASS
 fi
 printf '%s\n' "$inst" > "$OUTDIR/install.log"
-echo "TEARDOWN_$PKG=chroot:$CH rpmbuild-bb $(grep -q 'RPMBUILD_EXIT=0' <<< "$build" && echo PASS || echo FAIL) install $iok smoke $sok"
+emit "$PKG" "chroot:$CH rpmbuild-bb $(grep -q 'RPMBUILD_EXIT=0' <<< "$build" && echo PASS || echo FAIL) install $iok smoke $sok"
 [ "$iok" = PASS ] && [ "$sok" != FAIL ] && exit 0
 exit 4
