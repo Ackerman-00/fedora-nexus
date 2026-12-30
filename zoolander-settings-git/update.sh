@@ -107,7 +107,10 @@ spec = open(spec_path).read()
 start = spec.index("# otr c-deps cache")
 tail = spec[start:]
 nl = tail.index("\n", tail.index("# sha256:", tail.rindex("# sha256:"))) + 1
-open(spec_path, "w").write(spec[:start] + "\n".join(lines) + "\n" + tail[nl:])
+spec = spec[:start] + "\n".join(lines) + "\n" + tail[nl:]
+copy = "cp " + " ".join(f"%{{SOURCE{i}}}" for i in range(10, 10 + len(entries))) + " cdeps-cache/"
+spec = re.sub(r"cp (?:%\{SOURCE\d+\} )+cdeps-cache/", lambda _m: copy, spec)
+open(spec_path, "w").write(spec)
 PYEOF
 
 # release reset only on base version change

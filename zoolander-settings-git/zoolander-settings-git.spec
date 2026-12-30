@@ -14,7 +14,7 @@
 
 Name:           zoolander-settings-git
 Version:        %{zsver}
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Graphical settings app for the Zoolander compositor
 
 License:        MIT
@@ -87,7 +87,7 @@ tar -xzf %{SOURCE6}
 tar -xzf %{SOURCE7}
 tar -xzf %{SOURCE8}
 mkdir -p cdeps-cache
-cp %{SOURCE10} %{SOURCE11} %{SOURCE12} %{SOURCE13} %{SOURCE14} %{SOURCE15} %{SOURCE16} cdeps-cache/
+cp %{SOURCE10} %{SOURCE11} %{SOURCE12} %{SOURCE13} %{SOURCE14} cdeps-cache/
 
 %build
 cd zoolander-settings
@@ -115,6 +115,9 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
+* Wed Dec 30 2026 Ackerman-00 <no-reply> - 0.13.198-6
+- Copy only the five c-deps archives that fetch.sh pins (drop the stale
+  SOURCE15/SOURCE16 copies that broke %prep)
 * Wed Dec 30 2026 Ackerman-00 <no-reply> - 0.13.198-5
 - Update the Otter sources to their newest tags (settings 0.13.198,
   geo 0.13.129, utils 0.13.214, conf 0.13.194, render 0.13.217,
