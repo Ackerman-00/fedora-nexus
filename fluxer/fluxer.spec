@@ -5,14 +5,14 @@
 %global __urlhelper_localopts --http1.1 --retry 5 --retry-all-errors --retry-delay 5
 
 Name:           fluxer
-Version:        2026.1228.220037
+Version:        2026.1229.191201
 Release:        1%{?dist}
 Summary:        Free and open source instant messaging and VoIP platform
 
 License:        AGPL-3.0-or-later AND BSD-2-Clause AND BSD-3-Clause AND 0BSD AND LGPL-2.1-or-later AND Apache-2.0 AND IJG AND MIT AND GPL-2.0-or-later AND ISC AND OpenSSL AND (MPL-1.1 OR GPL-2.0-only OR LGPL-2.0-only)
 URL:            https://fluxer.app
 Source0:        https://pkgs.fluxer.com/desktop/stable/linux/x64/%{version}/rpm
-# sha256: f90634bf80735c6471ae2dd2df9dddf21a9ec6f4a70c9418aff645f2dab5f107
+# sha256: 8bd7e8585b2e0ba76a138c1bad7fddc1b8a9a81c0dd37ded907add4c37e71386
 
 Requires:           hicolor-icon-theme
 Requires:       at-spi2-core
@@ -103,5 +103,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %attr(4755, root, root) %{_libdir}/%{name}/chrome-sandbox
 
 %changelog
-* Tue Dec 29 2026 Ackerman-00 <no-reply> - 2026.1228.220037-1
-- Update to version 2026.1228.220037
+* Wed Dec 30 2026 Ackerman-00 <no-reply> - 2026.1229.191201-1
+- Update to version 2026.1229.191201

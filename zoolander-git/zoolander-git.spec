@@ -1,8 +1,8 @@
-%global zooland_commit   f265960c28af82ce4648aab0569812eaf9b0bba0
-%global otter_utils_commit 3b26841c135018d411cca7ad401661bd36fba643
-%global shortcommit     057e25c
-%global gitdate         20261229143644
-%global base_version    0.1.107
+%global zooland_commit   ebf59531f7afb15dfc5135700c7f5360406c0fcc
+%global otter_utils_commit 62a9edfa39137cf6c554d0f2abcd2c06cb01055b
+%global shortcommit     de82b06
+%global gitdate         20261229205102
+%global base_version    0.1.109
 
 Name:           zoolander-git
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
@@ -11,12 +11,12 @@ Summary:        Zoolander Wayland compositor, built from the git snapshot
 
 License:        MIT
 URL:            https://git.pika-os.com/otter-shell/zoolander
-Source0:        https://git.pika-os.com/api/v1/repos/otter-shell/zoolander/archive/057e25c99e6f25866720cf3845356b7fd2a2beac.tar.gz#/zoolander-057e25c99e6f25866720cf3845356b7fd2a2beac.tar.gz
-# sha256: 46e6816eab6078e04f81efdbb458febe4ec50ba9e16d194696bec7ec05f89d7a
-Source1:        https://git.pika-os.com/api/v1/repos/otter-shell/zooland/archive/f265960c28af82ce4648aab0569812eaf9b0bba0.tar.gz#/zooland-f265960c28af82ce4648aab0569812eaf9b0bba0.tar.gz
-# sha256: daa9d4fe4c71bba2ab3b4dc7f14e2f975732b36e14d50882334d03cae73e0bf5
-Source2:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-utils/archive/3b26841c135018d411cca7ad401661bd36fba643.tar.gz#/otter-utils-3b26841c135018d411cca7ad401661bd36fba643.tar.gz
-# sha256: 8b42452ca90fc8f30e45e2f5d80b2d349c76becfff1b4dc8a31ab450f2788943
+Source0:        https://git.pika-os.com/api/v1/repos/otter-shell/zoolander/archive/de82b068bb04d98d15f7061ba32a2ee58ff2a1fa.tar.gz#/zoolander-de82b068bb04d98d15f7061ba32a2ee58ff2a1fa.tar.gz
+# sha256: 6e33d90176a79bfe9aa31530213b81a4369b908412a59786b365b34d759f4d00
+Source1:        https://git.pika-os.com/api/v1/repos/otter-shell/zooland/archive/ebf59531f7afb15dfc5135700c7f5360406c0fcc.tar.gz#/zooland-ebf59531f7afb15dfc5135700c7f5360406c0fcc.tar.gz
+# sha256: 1899640403ca4c43d4a431746168fb3bbc5d01e3bf24f664a90f435b6ac11b78
+Source2:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-utils/archive/62a9edfa39137cf6c554d0f2abcd2c06cb01055b.tar.gz#/otter-utils-62a9edfa39137cf6c554d0f2abcd2c06cb01055b.tar.gz
+# sha256: d4a20250c96de754fea7bb2294092403e03b518f54021d92be9fc11bc225f000
 
 # built by the otr toolchain over mold: no build-id note to link
 %global debug_package %{nil}
@@ -151,5 +151,5 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
-* Tue Dec 29 2026 Ackerman-00 <no-reply> - 0.1.107+git20261229143644.057e25c-1
-- Nightly sync with upstream main branch (Commit: 057e25c)
+* Wed Dec 30 2026 Ackerman-00 <no-reply> - 0.1.109+git20261229205102.de82b06-1
+- Nightly sync with upstream main branch (Commit: de82b06)
