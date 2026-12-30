@@ -1,12 +1,12 @@
 %global zsver    0.13.198
 %global geo      0.13.129
-%global utils    0.13.205
+%global utils    0.13.214
 %global conf     0.13.194
-%global render   0.13.199
+%global render   0.13.217
 %global wayland  0.13.198
 %global theme    0.13.138
-%global ui       0.13.210
-%global desktop  0.13.210
+%global ui       0.13.213
+%global desktop  0.13.215
 
 %global debug_package %{nil}
 %global _missing_build_ids_terminate_build 0
@@ -14,7 +14,7 @@
 
 Name:           zoolander-settings-git
 Version:        %{zsver}
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Graphical settings app for the Zoolander compositor
 
 License:        MIT
@@ -26,19 +26,19 @@ Source0:        https://git.pika-os.com/api/v1/repos/otter-shell/zoolander-setti
 Source1:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-geo/archive/v%{geo}.tar.gz#/otter-geo-v%{geo}.tar.gz
 # sha256: e5855a508a3e5af97a0a09f93760ec45c8f4da13d188672f0e402ffed0335c14
 Source2:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-utils/archive/v%{utils}.tar.gz#/otter-utils-v%{utils}.tar.gz
-# sha256: d4a20250c96de754fea7bb2294092403e03b518f54021d92be9fc11bc225f000
+# sha256: 5c3cab2975fefa4a758dd19f344b34f7491851f03f3b0c1c34947cfc58d3c632
 Source3:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-conf/archive/v%{conf}.tar.gz#/otter-conf-v%{conf}.tar.gz
 # sha256: 36a1529e32063188e2f1fc74b8c4a0e0e02178786f6099269e65b9a5d94ff7d7
 Source4:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-render/archive/v%{render}.tar.gz#/otter-render-v%{render}.tar.gz
-# sha256: fdaeb64be6cbe211e1aecccdbff530e3e4cfb83ebdbf1f65afbafcc077cf1a11
+# sha256: 4ff58f0680fb87b1ea1c59a251a750582b370fe59963dace6403cee9a8cc67c1
 Source5:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-wayland/archive/v%{wayland}.tar.gz#/otter-wayland-v%{wayland}.tar.gz
 # sha256: bfeac5306f428986bd7cec6745fd4d1acb9c9a084f25b7bdbc3ae2d487d5a6d1
 Source6:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-theme/archive/v%{theme}.tar.gz#/otter-theme-v%{theme}.tar.gz
 # sha256: 8d6cbd88575956478a65ae8508c7f68bb4a3643303bac005d79406c8a335d50b
 Source7:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-ui/archive/v%{ui}.tar.gz#/otter-ui-v%{ui}.tar.gz
-# sha256: 16aaa062f7626d082d10f90a30a83fcf5dabadb869d44ce7712510d6de19d80b
+# sha256: dbc30f7c8fba88c62629476379b81daf48050b4f460e90d2659f016f105b80e7
 Source8:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-desktop/archive/v%{desktop}.tar.gz#/otter-desktop-v%{desktop}.tar.gz
-# sha256: 2181990c063e9ef331544bd72e004f59c5a32daf26b9efbca2fe24012630febf
+# sha256: 39c27b9f410f5a9b411eacb84b217c1a3b5c0e328bdefe87ba230df6a499b829
 Source9:        LICENSE
 # sha256: f115a091c7a4554849e153c0afa5c4ecf74de59ae017645263b76c1fe74df1c7
 # otr c-deps cache
@@ -52,10 +52,6 @@ Source13:       https://github.com/madler/zlib/archive/refs/tags/v1.3.2.tar.gz#/
 # sha256: b99a0b86c0ba9360ec7e78c4f1e43b1cbdf1e6936c8fa0f6835c0cd694a495a1
 Source14:       https://github.com/zlib-ng/zlib-ng/archive/refs/tags/2.2.4.tar.gz#/zlib-ng-2.2.4.tar.gz
 # sha256: a73343c3093e5cdc50d9377997c3815b878fd110bf6511c2c7759f2afb90f5a3
-Source15:       https://www.unicode.org/Public/16.0.0/ucd/BidiTest.txt#/BidiTest.txt
-# sha256: 93e5eb9d88ca89dcf895f5576486a3363762ad2aa8f2db2fa56fe60cb82b9520
-Source16:       https://www.unicode.org/Public/16.0.0/ucd/BidiCharacterTest.txt#/BidiCharacterTest.txt
-# sha256: d04a51a90052dcd71c4e91ee5b3a9d973ee35c12406b5a99875ac8163c8f2804
 
 ExclusiveArch:  x86_64 aarch64
 
@@ -119,8 +115,8 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
-* Wed Dec 30 2026 Ackerman-00 <no-reply> - 0.13.198-4
+* Wed Dec 30 2026 Ackerman-00 <no-reply> - 0.13.198-5
 - Update the Otter sources to their newest tags (settings 0.13.198,
-  geo 0.13.129, utils 0.13.205, conf 0.13.194, render 0.13.199,
-  wayland 0.13.198, theme 0.13.138, ui 0.13.210, desktop 0.13.210;
+  geo 0.13.129, utils 0.13.214, conf 0.13.194, render 0.13.217,
+  wayland 0.13.198, theme 0.13.138, ui 0.13.213, desktop 0.13.215;
   sha256 of every archive verified)

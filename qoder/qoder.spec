@@ -3,15 +3,15 @@
 %global __provides_exclude_from ^/opt/Qoder/.*$
 %global __brp_mangle_shebangs_exclude_from ^/opt/Qoder/.*$
 Name:           qoder
-Version:        0.6.12
-# sha256: b76701ee605cf56cc6cbfcd712c8ee3864eb1f44bdda2f399a1751af0f0d22a6
+Version:        0.6.13
+# sha256: 105052f7093e223cde1c77e349f760e2c7ca461418d742e3e380009db5724379
 Release:        1%{?dist}
 Epoch:          1
 Summary:        Agent workbench for human and AI software teams
 License:        SUSE-Freeware
 Group:          Development/Tools/IDE
 URL:            https://qoder.com
-Source0:        https://download.qoder.com.cn/qoder-app/releases/0.6.12/Qoder-linux-amd64.deb
+Source0:        https://download.qoder.com.cn/qoder-app/releases/0.6.13/Qoder-linux-amd64.deb
 Source1:        qoder-rpmlintrc
 BuildRequires:  binutils
 BuildRequires:  desktop-file-utils
@@ -151,5 +151,5 @@ fi
 %attr(4755, root, root) /opt/Qoder/chrome-sandbox
 
 %changelog
-* Thu Dec 24 2026 Ackerman-00 <no-reply> - 0.6.12-1
-- Update to upstream release 0.6.12
+* Wed Dec 30 2026 Ackerman-00 <no-reply> - 0.6.13-1
+- Update to upstream release 0.6.13

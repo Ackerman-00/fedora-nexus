@@ -1,6 +1,6 @@
-%global commit          771e9c1d306335bad110e7289aaec37f079c88c6
+%global commit          b2fd1285a141e2456247fd6ad8f3fd69016e6db3
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261229084828
+%global gitdate         20261230075243
 
 %global _vpath_srcdir subprojects/appmenu-glib-translator
 
@@ -12,7 +12,7 @@ Summary:        appmenu-glib-translator
 License:        LGPL-3.0-or-later
 URL:            https://github.com/rilian-la-te/vala-panel-appmenu/blob/master/subprojects/appmenu-glib-translator
 Source:         https://github.com/rilian-la-te/vala-panel-appmenu/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
-# sha256: 044c1079c6fa97b7b78e3ea0f1fb1e22182b6f9c8fef07823a7a33c10b093317
+# sha256: a5c4b3433d8b2261ff7c628636c7741cdf1bffca817d421e55d6b364ad6c5d9d
 
 BuildRequires:  meson >= 1.3.0
 BuildRequires:  gcc
@@ -64,6 +64,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{_libdir}/pkgconfig/appmenu-glib-translator.pc
 
 %changelog
-* Tue Dec 29 2026 Ackerman-00 <no-reply> - 26.12.1^20261229084828git771e9c1-1
-- Nightly sync with upstream main branch (Commit: 771e9c1)
-- Drop unused gdk-pixbuf BuildRequires (upstream meson needs gio-unix and gobject-introspection only)
+* Wed Dec 30 2026 Ackerman-00 <no-reply> - 26.12.1^20261230075243gitb2fd128-1
+- Nightly sync with upstream main branch (Commit: b2fd128)

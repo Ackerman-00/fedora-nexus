@@ -1,8 +1,8 @@
 %global zooland_commit   ebf59531f7afb15dfc5135700c7f5360406c0fcc
-%global otter_utils_commit 62a9edfa39137cf6c554d0f2abcd2c06cb01055b
-%global shortcommit     de82b06
-%global gitdate         20261229205102
-%global base_version    0.1.109
+%global otter_utils_commit 298bcb6c96137348d80924746f7da0de57140d93
+%global shortcommit     80d956f
+%global gitdate         20261230145057
+%global base_version    0.1.110
 
 Name:           zoolander-git
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
@@ -11,12 +11,12 @@ Summary:        Zoolander Wayland compositor, built from the git snapshot
 
 License:        MIT
 URL:            https://git.pika-os.com/otter-shell/zoolander
-Source0:        https://git.pika-os.com/api/v1/repos/otter-shell/zoolander/archive/de82b068bb04d98d15f7061ba32a2ee58ff2a1fa.tar.gz#/zoolander-de82b068bb04d98d15f7061ba32a2ee58ff2a1fa.tar.gz
-# sha256: 6e33d90176a79bfe9aa31530213b81a4369b908412a59786b365b34d759f4d00
+Source0:        https://git.pika-os.com/api/v1/repos/otter-shell/zoolander/archive/80d956fb1d454033ec206aab70995e8c1f5a0b59.tar.gz#/zoolander-80d956fb1d454033ec206aab70995e8c1f5a0b59.tar.gz
+# sha256: f3f9c5efd0eeae9130b2063ffba52e72c1116ede1cb53902cbd42f3a3dcd5bd8
 Source1:        https://git.pika-os.com/api/v1/repos/otter-shell/zooland/archive/ebf59531f7afb15dfc5135700c7f5360406c0fcc.tar.gz#/zooland-ebf59531f7afb15dfc5135700c7f5360406c0fcc.tar.gz
 # sha256: 1899640403ca4c43d4a431746168fb3bbc5d01e3bf24f664a90f435b6ac11b78
-Source2:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-utils/archive/62a9edfa39137cf6c554d0f2abcd2c06cb01055b.tar.gz#/otter-utils-62a9edfa39137cf6c554d0f2abcd2c06cb01055b.tar.gz
-# sha256: d4a20250c96de754fea7bb2294092403e03b518f54021d92be9fc11bc225f000
+Source2:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-utils/archive/298bcb6c96137348d80924746f7da0de57140d93.tar.gz#/otter-utils-298bcb6c96137348d80924746f7da0de57140d93.tar.gz
+# sha256: 5c3cab2975fefa4a758dd19f344b34f7491851f03f3b0c1c34947cfc58d3c632
 
 # built by the otr toolchain over mold: no build-id note to link
 %global debug_package %{nil}
@@ -151,5 +151,5 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
-* Wed Dec 30 2026 Ackerman-00 <no-reply> - 0.1.109+git20261229205102.de82b06-1
-- Nightly sync with upstream main branch (Commit: de82b06)
+* Wed Dec 30 2026 Ackerman-00 <no-reply> - 0.1.110+git20261230145057.80d956f-1
+- Nightly sync with upstream main branch (Commit: 80d956f)
