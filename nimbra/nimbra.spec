@@ -6,13 +6,13 @@
 %global __requires_exclude_from ^%{_prefix}/lib/nimbra/.*$
 %global __requires_exclude ^libWPEWebKit-2[.]0[.]so[.]1
 Name:           nimbra
-Version:        0.1.91
+Version:        0.1.93
 Release:        1%{?dist}
 Summary:        A calm, fast email client (native Rust/GPUI)
 License:        MIT
 URL:            https://nimbra.me
 Source0:        https://github.com/nimbra-mail/desktop/releases/download/v%{version}/nimbra_%{version}_amd64.deb
-# sha256:  a33236bc48a69ec05f7dd69f31c287c0f4630b748486f76affaee08a39202b20
+# sha256:  e547f7ebab0be9527c16c4398a91861a7868379614141c49949bafe6d2500114
 Source1:        https://raw.githubusercontent.com/nimbra-mail/desktop/v%{version}/LICENSE
 BuildRequires:  binutils
 BuildRequires:  desktop-file-utils
@@ -129,5 +129,5 @@ ldd %{buildroot}%{_prefix}/lib/nimbra/wpe-webkit-2.0/WPEWebProcess | grep -q 'li
 %{_datadir}/icons/hicolor/*/apps/com.riangle.nimbra.png
 
 %changelog
-* Wed Dec 30 2026 Ackerman-00 <no-reply> - 0.1.91-1
-- Update to upstream release 0.1.91
+* Thu Dec 31 2026 Ackerman-00 <no-reply> - 0.1.93-1
+- Update to upstream release 0.1.93
