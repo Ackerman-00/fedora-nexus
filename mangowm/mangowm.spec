@@ -1,12 +1,12 @@
 Name:           mangowm
-Version:        0.19.23
+Version:        0.19.24
 Release:        1%{?dist}
 Summary:        A modern, lightweight, high-performance Wayland compositor built on dwl
 License:        GPL-3.0-or-later AND MIT AND X11 AND CC0-1.0
 Packager:       Ackerman-00 <no-reply>
 URL:            https://github.com/mangowm/mango
 Source0:        %{url}/archive/%{version}.tar.gz
-# sha256: 9de70daf5bf9417eed67ec283571b3f0ace67e44f77ba9ae494bd4b9ed925a1a
+# sha256: 9c6551186aaf90f6b3bec1f9ed504cb8c7f7ee71480a99c6ed68caa25b32c0d4
 
 BuildRequires:  meson
 BuildRequires:  findutils
@@ -96,5 +96,5 @@ esac
 %{_userunitdir}/mango-session.target
 
 %changelog
-* Tue Dec 29 2026 Ackerman-00 <no-reply> - 0.19.23-1
-- Auto-update to version 0.19.23
+* Thu Dec 31 2026 Ackerman-00 <no-reply> - 0.19.24-1
+- Auto-update to version 0.19.24
