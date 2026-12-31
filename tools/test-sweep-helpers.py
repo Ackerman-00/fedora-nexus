@@ -185,6 +185,13 @@ def test_strings_version():
          b"OpenCADStudio/2026.47supporters", None),
         ("OpenCADStudio-v2026.47-linux-x86_64.AppImage",
          b"OpenCADStudio/2026.47supporters\0OpenCADStudio/2026.47\0", "2026.47"),
+        # short-word glue: 2026.53 followed by "no surface" read as 2026.53no
+        ("OpenCADStudio-v2026.53-linux-x86_64.AppImage",
+         b"OpenCADStudio/2026.53no surface", None),
+        ("OpenCADStudio-v2026.53-linux-x86_64.AppImage",
+         b"OpenCADStudio/2026.53no\0OpenCADStudio/2026.53\0", "2026.53"),
+        ("OpenCADStudio-v2026.53-linux-x86_64.AppImage",
+         b"OpenCADStudio/2026.53rc1\0", "2026.53rc1"),
     ]
     for distname, body, want in cases:
         with tempfile.TemporaryDirectory(prefix="sv-") as td:

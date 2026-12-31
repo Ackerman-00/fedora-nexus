@@ -1730,7 +1730,8 @@ def strings_version(sub, distname, max_files=12, max_total=400_000_000):
     if len(name) < 4:
         return None, None
     pat = (re.escape(name.encode()) +
-           rb"[/ _-]v?(\d+(?:\.\d+)+[a-zA-Z0-9]{0,3})(?![a-zA-Z0-9])")
+           rb"[/ _-]v?(\d+(?:\.\d+)+" +
+           rb"(?:[-_.]?(?:alpha|beta|rc|pre|dev)\d*)?)(?![a-zA-Z0-9])")
     scanned = 0
     total = 0
     for f in sorted(sub.rglob("*")):
