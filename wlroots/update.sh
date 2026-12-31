@@ -12,13 +12,37 @@ PACKAGER="Ackerman-00 <no-reply>"
 
 echo "Checking for upstream updates on wlroots..."
 
-LATEST_TAG=$(git ls-remote --tags "$GIT_URL" 2>/dev/null \
+fetch_tags() {
+    local i out
+    for i in 1 2 3; do
+        if out=$(GIT_TERMINAL_PROMPT=0 git ls-remote --tags "$GIT_URL" 2>&1) && [ -n "$out" ]; then
+            printf '%s\n' "$out"
+            return 0
+        fi
+        echo "  -> tag fetch attempt $i failed, retrying" >&2
+        sleep 5
+    done
+    return 1
+}
+
+LATEST_TAG=$(fetch_tags \
   | awk '{print $2}' \
   | sed 's|refs/tags/||; s/\^{}//' \
   | grep -E '^[0-9]' \
   | grep -vE 'rc|beta|alpha|~' \
   | sort -uV \
   | tail -1)
+
+if [ -z "$LATEST_TAG" ]; then
+    echo "  -> git ls-remote unavailable, querying GitLab releases API" >&2
+    LATEST_TAG=$(curl -fsS --max-time 30 "https://gitlab.freedesktop.org/api/v4/projects/wlroots%2Fwlroots/releases?per_page=100" 2>/dev/null \
+      | grep -oE '"tag_name"[[:space:]]*:[[:space:]]*"[^"]+"' \
+      | sed -E 's/.*"tag_name"[[:space:]]*:[[:space:]]*"([^"]+)"/\1/' \
+      | grep -E '^[0-9]' \
+      | grep -vE 'rc|beta|alpha|~' \
+      | sort -uV \
+      | tail -1)
+fi
 
 if [ -z "$LATEST_TAG" ]; then
     echo "Error: Failed to fetch the latest version. Check API limits or connection."
