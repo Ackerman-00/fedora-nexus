@@ -2,14 +2,14 @@
 %global __strip /bin/true
 
 Name:           freebuff
-Version:        0.2.39
+Version:        0.2.40
 Release:        1%{?dist}
 Summary:        The free coding agent for your terminal
 
 License:        MIT
 URL:            https://freebuff.com
 Source0:        https://github.com/CodebuffAI/codebuff-community/releases/download/freebuff-v%{version}/freebuff-linux-x64.tar.gz
-# sha256: 838488035fc9af0fc3f032088db4334b5a1493e3476339e6c0a445d4880fa16d
+# sha256: 6e46f001a8634ca234662e92cab4079b545a538290596900da1c6567dbab4ce7
 Source1:        https://raw.githubusercontent.com/CodebuffAI/codebuff-community/freebuff-v%{version}/LICENSE
 
 ExclusiveArch:  x86_64
@@ -58,6 +58,8 @@ printf '%s\n' "$smoke" | grep -q '^tree-sitter smoke ok'
 %{_libexecdir}/%{name}/tree-sitter.wasm
 
 %changelog
+* Thu Dec 31 2026 Ackerman-00 <no-reply> - 0.2.40-1
+- Auto-updated to 0.2.40 via update.sh
 * Sat Dec 12 2026 Ackerman-00 <no-reply> - 0.2.39-1
 - Auto-updated to 0.2.39 via update.sh
 * Wed Nov 25 2026 Ackerman-00 <no-reply> - 0.2.38-1
