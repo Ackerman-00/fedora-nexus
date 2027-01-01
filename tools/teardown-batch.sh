@@ -9,6 +9,31 @@ for a in "$@"; do
   esac
 done
 set -- ${_args[@]+"${_args[@]}"}
+summarize() {
+  local f=$1 n
+  n=$(wc -l < "$f" 2>/dev/null || echo 0)
+  n=${n//[^0-9]/}
+  [ -n "$n" ] || n=0
+  if [ "$n" -gt 0 ]; then
+    echo "TEARDOWN_FAILED=$n $(awk '{printf "%s ", $1}' "$f" | sed 's/ $//')"
+    return 1
+  fi
+  echo "TEARDOWN_FAILED=0"
+  return 0
+}
+
+if [ "${1:-}" = "--selftest" ]; then
+  t=$(mktemp)
+  : > "$t"
+  summarize "$t" >/dev/null || { echo "FAIL selftest: empty failure list reported failure"; rm -f "$t"; exit 1; }
+  printf 'nosuchpkg rc=2\n' > "$t"
+  out=$(summarize "$t") && { echo "FAIL selftest: non-empty failure list did not fail"; rm -f "$t"; exit 1; }
+  grep -qx 'TEARDOWN_FAILED=1 nosuchpkg' <<< "$out" || { echo "FAIL selftest: summary '$out'"; rm -f "$t"; exit 1; }
+  rm -f "$t"
+  echo "SELFTEST_OK summarize"
+  exit 0
+fi
+
 LIST=${1:?usage: teardown-batch.sh <list-file> [jobs] [chroot] [--probes]}
 JOBS=${2:-4}
 CH=${3:-44}
@@ -22,6 +47,7 @@ export TD_SMP
 R=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 mkdir -p "$OUT"
 : > "$OUT/tokens.txt"
+: > "$OUT/failed.txt"
 
 one() {
   local pkg smoke rpmn _rpmn pch row rest
@@ -72,6 +98,9 @@ one() {
   echo "TEARDOWN_${pkg}_EXIT=$rc"
   echo "docker-teardown: $pkg $fields | $DATE"
   echo "$pkg rc=$rc $line" >> "$OUT/tokens.txt"
+  if [ "$rc" -ne 0 ] || [[ "$fields" == *FAIL* ]]; then
+    echo "$pkg rc=$rc" >> "$OUT/failed.txt"
+  fi
 }
 export -f one
 export R CH OUT DATE FORMAT TD_SMP
@@ -91,3 +120,4 @@ fi
 
 grep -vE '^[[:space:]]*(#|$)' "$LIST" | tr '\n' '\0' | xargs -0 -P "$JOBS" -I{} bash -c 'one "$@"' _ {}
 echo "logs: $OUT"
+summarize "$OUT/failed.txt" || exit 1

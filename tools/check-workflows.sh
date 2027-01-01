@@ -157,6 +157,9 @@ except Exception as exc:
 sys.exit(bad)
 PY
 
+echo "== teardown-batch self-test =="
+bash tools/teardown-batch.sh --selftest || FAIL=1
+
 echo "== evidence contract self-test =="
 bash tools/test-verifier.sh || FAIL=1
 
