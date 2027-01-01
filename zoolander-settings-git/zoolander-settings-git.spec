@@ -2,7 +2,7 @@
 %global geo      0.13.129
 %global utils    0.13.214
 %global conf     0.13.194
-%global render   0.13.217
+%global render   0.13.226
 %global wayland  0.13.198
 %global theme    0.13.138
 %global ui       0.13.218
@@ -14,7 +14,7 @@
 
 Name:           zoolander-settings-git
 Version:        %{zsver}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Graphical settings app for the Zoolander compositor
 
 License:        MIT
@@ -30,7 +30,7 @@ Source2:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-utils/arc
 Source3:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-conf/archive/v%{conf}.tar.gz#/otter-conf-v%{conf}.tar.gz
 # sha256: 36a1529e32063188e2f1fc74b8c4a0e0e02178786f6099269e65b9a5d94ff7d7
 Source4:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-render/archive/v%{render}.tar.gz#/otter-render-v%{render}.tar.gz
-# sha256: 4ff58f0680fb87b1ea1c59a251a750582b370fe59963dace6403cee9a8cc67c1
+# sha256: f42b62e22b20a053188ebdf6cb2dffd895daf6590eb4d817b9c0243fbd864449
 Source5:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-wayland/archive/v%{wayland}.tar.gz#/otter-wayland-v%{wayland}.tar.gz
 # sha256: bfeac5306f428986bd7cec6745fd4d1acb9c9a084f25b7bdbc3ae2d487d5a6d1
 Source6:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-theme/archive/v%{theme}.tar.gz#/otter-theme-v%{theme}.tar.gz
@@ -115,8 +115,8 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
-* Thu Dec 31 2026 Ackerman-00 <no-reply> - 0.13.220-1
+* Fri Jan 01 2027 Ackerman-00 <no-reply> - 0.13.220-2
 - Update the Otter sources to their newest tags (settings 0.13.220,
-  geo 0.13.129, utils 0.13.214, conf 0.13.194, render 0.13.217,
+  geo 0.13.129, utils 0.13.214, conf 0.13.194, render 0.13.226,
   wayland 0.13.198, theme 0.13.138, ui 0.13.218, desktop 0.13.215;
   sha256 of every archive verified)
