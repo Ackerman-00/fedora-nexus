@@ -4,13 +4,13 @@
 %global __provides_exclude_from ^%{_prefix}/lib/OpenClaw/desktop-runtime/bin/bun$
 
 Name:           openclaw-desktop
-Version:        2026.12.25
+Version:        2026.12.26
 Release:        1%{?dist}
 Summary:        OpenClaw companion app for the desktop
 License:        MIT
 URL:            https://github.com/openclaw/openclaw
 Source0:        https://github.com/openclaw/openclaw/releases/download/v%{version}/OpenClaw-%{version}-amd64.deb
-# sha256:  28f1944e70868eeddfa375548b05cf0c633032b407b279cfc9eb43c53b561409
+# sha256:  d3a7bd0abe770a1881d15cd391a54a5087076f455b78e442f0e4b7b6e2d28542
 Source1:        openclaw-desktop-rpmlintrc
 Source2:        https://raw.githubusercontent.com/openclaw/openclaw/v%{version}/LICENSE
 ExclusiveArch:  x86_64
@@ -109,5 +109,5 @@ touch -- %{_datadir}/icons/hicolor &> /dev/null || :
 %{_datadir}/icons/hicolor/*/apps/openclaw-desktop.png
 
 %changelog
-* Thu Dec 31 2026 Ackerman-00 <no-reply> - 2026.12.25-1
-- Update to upstream release 2026.12.25
+* Fri Jan 01 2027 Ackerman-00 <no-reply> - 2026.12.26-1
+- Update to upstream release 2026.12.26

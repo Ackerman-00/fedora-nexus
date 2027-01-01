@@ -1,12 +1,12 @@
-%global commit          c1d07137bddac97ddbbfd05a3f7aadd61436c5bc
+%global commit          3f6cb326d16fb69c3aaf39897722b659f311f9bd
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261128122733
+%global gitdate         20270101131715
 
 %global _lto_cflags %{nil}
 
 Name:           astal-libs
 Version:        0^%{gitdate}git%{shortcommit}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        Astal libraries
 
 License:        LGPL-2.1-only
@@ -212,8 +212,5 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 %{_libdir}/pkgconfig/quarrel-0.1.pc
 
 %changelog
-* Mon Dec 21 2026 Ackerman-00 <no-reply> - 0^20261128122733gitc1d0713-2
-- Declare Requires(post)/Requires(postun) glib2 for glib-compile-schemas scriptlets
-
-* Sat Nov 28 2026 Ackerman-00 <no-reply> - 0^20261128122733gitc1d0713-1
-- Nightly sync with upstream main branch (Commit: c1d0713)
+* Fri Jan 01 2027 Ackerman-00 <no-reply> - 0^20270101131715git3f6cb32-1
+- Nightly sync with upstream main branch (Commit: 3f6cb32)
