@@ -1188,6 +1188,22 @@ def hunt_repo_artifacts():
             % (len(bins), len(findings)), "", findings)
 
 
+def readme_version_findings(readme_text, versions):
+    """An uppercase V<version> in a package row must match that package's Version."""
+    findings = []
+    for m in re.finditer(r"^\| `([a-z0-9.+-]+)` \|(.*)$", readme_text, re.M):
+        pkg, desc = m.group(1), m.group(2)
+        spec_ver = versions.get(pkg, "")
+        if not spec_ver or "%" in spec_ver:
+            continue
+        for tok in re.findall(r"\bV(\d+(?:\.\d+)+)\b", desc):
+            if spec_ver != tok and not re.match(r"%s(?:\.|\^)" % re.escape(tok), spec_ver):
+                findings.append(("README.md",
+                                 "row %s names V%s but spec Version is %s"
+                                 % (pkg, tok, spec_ver)))
+    return findings
+
+
 def hunt_readme():
     """Every package directory needs a row in the README's package table."""
     try:
@@ -1196,15 +1212,22 @@ def hunt_readme():
         return ("readme", "README.md missing", "", [])
     rows = set(re.findall(r"^\| `([a-z0-9.+-]+)` \|", readme, re.M))
     dirs = set()
+    versions = {}
     for d in os.listdir(ROOT):
         pdir = os.path.join(ROOT, d)
         if os.path.isdir(pdir) and any(f.endswith(".spec") for f in os.listdir(pdir)):
             dirs.add(d)
+            specs = [f for f in os.listdir(pdir) if f.endswith(".spec")]
+            if len(specs) == 1:
+                versions[d] = spec_field(os.path.join(pdir, specs[0]), "Version")
     missing = sorted(dirs - rows)
     extra = sorted(rows - dirs)
     findings = [("README.md", "no row for package %s" % m) for m in missing]
     findings += [("README.md", "row for %s has no package dir" % e) for e in extra]
-    return ("readme", "%d packages, %d without a README row" % (len(dirs), len(missing)),
+    findings += readme_version_findings(readme, versions)
+    return ("readme", "%d packages, %d without a README row, %d stale version mentions"
+            % (len(dirs), len(missing),
+               len([f for f in findings if "names V" in f[1]])),
             "", findings)
 
 

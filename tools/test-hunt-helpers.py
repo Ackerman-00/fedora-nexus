@@ -500,6 +500,16 @@ check("a vendored local Source is not flagged",
 check("a non-artifact file is never flagged",
       len(hunt.repo_artifact_findings(["pkg/abc.tar.gz.sha256"], {"pkg": SHADOW})), 0)
 
+README_ROW = "| `hatter-icon-theme` | Hatter icon theme (multi-color variants, V4.3) | Stable |\n"
+check("README row version lags spec",
+      hunt.readme_version_findings(README_ROW, {"hatter-icon-theme": "4.4"}),
+      [("README.md", "row hatter-icon-theme names V4.3 but spec Version is 4.4")])
+check("README row version matches spec",
+      hunt.readme_version_findings(README_ROW.replace("V4.3", "V4.4"),
+                                   {"hatter-icon-theme": "4.4"}), [])
+check("README row with a macro version is skipped",
+      hunt.readme_version_findings(README_ROW, {"hatter-icon-theme": "%{ver}"}), [])
+
 test_probe_payload_paths()
 
 if FAILS:
