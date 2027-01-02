@@ -7,6 +7,8 @@
 %global theme    0.13.228
 %global ui       0.13.229
 %global desktop  0.13.229
+%global layouts  0.13.230
+%global config_types 0.13.228
 
 %global debug_package %{nil}
 %global _missing_build_ids_terminate_build 0
@@ -14,7 +16,7 @@
 
 Name:           zoolander-settings-git
 Version:        %{zsver}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Graphical settings app for the Zoolander compositor
 
 License:        MIT
@@ -41,16 +43,20 @@ Source8:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-desktop/a
 # sha256: 3cf4d99d59a73993a4cd924175f8fd53a21a07741bad6d7c4ebddbbe9555de51
 Source9:        LICENSE
 # sha256: f115a091c7a4554849e153c0afa5c4ecf74de59ae017645263b76c1fe74df1c7
+Source10:       https://git.pika-os.com/api/v1/repos/otter-shell/otter-layouts/archive/v%{layouts}.tar.gz#/otter-layouts-v%{layouts}.tar.gz
+# sha256: e5b7e699a2e17dcc2b199a31ecaf9773727d974465c66f26cbd1f8abeae9978b
+Source11:       https://git.pika-os.com/api/v1/repos/otter-shell/otter-config-types/archive/v%{config_types}.tar.gz#/otter-config-types-v%{config_types}.tar.gz
+# sha256: 3e9d9c1da31310c306c7bae37c993b866dc8ce9dcf529a2117b4199729299ae8
 # otr c-deps cache
-Source10:       https://download.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.xz#/freetype-2.14.3.tar.xz
+Source12:       https://download.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.xz#/freetype-2.14.3.tar.xz
 # sha256: 36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f
-Source11:       https://github.com/harfbuzz/harfbuzz/archive/refs/tags/14.1.0.tar.gz#/harfbuzz-14.1.0.tar.gz
+Source13:       https://github.com/harfbuzz/harfbuzz/archive/refs/tags/14.1.0.tar.gz#/harfbuzz-14.1.0.tar.gz
 # sha256: 9deffe9dded3c367c7d08265fd0a64193fad505a362a4889d898568c1cd46812
-Source12:       https://github.com/glennrp/libpng/archive/refs/tags/v1.6.57.tar.gz#/libpng-1.6.57.tar.gz
+Source14:       https://github.com/glennrp/libpng/archive/refs/tags/v1.6.57.tar.gz#/libpng-1.6.57.tar.gz
 # sha256: 4cbb7b0746edc1683c9581b373365e955133b7f1243f171b7d1535b4415dfedb
-Source13:       https://github.com/madler/zlib/archive/refs/tags/v1.3.2.tar.gz#/zlib-1.3.2.tar.gz
+Source15:       https://github.com/madler/zlib/archive/refs/tags/v1.3.2.tar.gz#/zlib-1.3.2.tar.gz
 # sha256: b99a0b86c0ba9360ec7e78c4f1e43b1cbdf1e6936c8fa0f6835c0cd694a495a1
-Source14:       https://github.com/zlib-ng/zlib-ng/archive/refs/tags/2.2.4.tar.gz#/zlib-ng-2.2.4.tar.gz
+Source16:       https://github.com/zlib-ng/zlib-ng/archive/refs/tags/2.2.4.tar.gz#/zlib-ng-2.2.4.tar.gz
 # sha256: a73343c3093e5cdc50d9377997c3815b878fd110bf6511c2c7759f2afb90f5a3
 
 ExclusiveArch:  x86_64 aarch64
@@ -86,8 +92,10 @@ tar -xzf %{SOURCE5}
 tar -xzf %{SOURCE6}
 tar -xzf %{SOURCE7}
 tar -xzf %{SOURCE8}
+tar -xzf %{SOURCE10}
+tar -xzf %{SOURCE11}
 mkdir -p cdeps-cache
-cp %{SOURCE10} %{SOURCE11} %{SOURCE12} %{SOURCE13} %{SOURCE14} cdeps-cache/
+cp %{SOURCE12} %{SOURCE13} %{SOURCE14} %{SOURCE15} %{SOURCE16} cdeps-cache/
 
 %build
 cd zoolander-settings
@@ -115,6 +123,10 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
+* Sat Jan 02 2027 Ackerman-00 <no-reply> - 0.13.229-2
+- Add the otter-layouts session API and otter-config-types sources the
+  settings app imports (fixes the missing otter_session_api build dep)
+
 * Sat Jan 02 2027 Ackerman-00 <no-reply> - 0.13.229-1
 - Update the Otter sources to their newest tags (settings 0.13.229,
   geo 0.13.228, utils 0.13.228, conf 0.13.228, render 0.13.228,

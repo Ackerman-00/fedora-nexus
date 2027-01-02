@@ -9,8 +9,8 @@ fi
 SPEC_FILE="zoolander-settings-git.spec"
 API="https://git.pika-os.com/api/v1/repos/otter-shell"
 PACKAGER="Ackerman-00 <no-reply>"
-MACROS=(zsver geo utils conf render wayland theme ui desktop)
-REPOS=(zoolander-settings otter-geo otter-utils otter-conf otter-render otter-wayland otter-theme otter-ui otter-desktop)
+MACROS=(zsver geo utils conf render wayland theme ui desktop layouts config_types)
+REPOS=(zoolander-settings otter-geo otter-utils otter-conf otter-render otter-wayland otter-theme otter-ui otter-desktop otter-layouts otter-config-types)
 TMP=$(mktemp -d) || exit 1
 trap 'rm -rf "$TMP"' EXIT
 
@@ -100,7 +100,7 @@ entries.sort()
 if not entries:
     sys.exit("FATAL: no c-deps entries parsed from fetch.sh")
 lines = ["# otr c-deps cache"]
-for i, (_pos, name, url, sha) in enumerate(entries, start=10):
+for i, (_pos, name, url, sha) in enumerate(entries, start=12):
     lines.append(f"Source{i}:{' ' * (8 - len(str(i)))} {url}#/{name}")
     lines.append(f"# sha256: {sha}")
 spec = open(spec_path).read()
@@ -108,7 +108,7 @@ start = spec.index("# otr c-deps cache")
 tail = spec[start:]
 nl = tail.index("\n", tail.index("# sha256:", tail.rindex("# sha256:"))) + 1
 spec = spec[:start] + "\n".join(lines) + "\n" + tail[nl:]
-copy = "cp " + " ".join(f"%{{SOURCE{i}}}" for i in range(10, 10 + len(entries))) + " cdeps-cache/"
+copy = "cp " + " ".join(f"%{{SOURCE{i}}}" for i in range(12, 12 + len(entries))) + " cdeps-cache/"
 spec = re.sub(r"cp (?:%\{SOURCE\d+\} )+cdeps-cache/", lambda _m: copy, spec)
 open(spec_path, "w").write(spec)
 PYEOF
@@ -128,8 +128,8 @@ sed -i '/^%changelog/,$d' "$SPEC_FILE"
     echo "* $DATE $PACKAGER - ${new[0]}-${NEW_REL}"
     echo "- Update the Otter sources to their newest tags (settings ${new[0]},"
     echo "  geo ${new[1]}, utils ${new[2]}, conf ${new[3]}, render ${new[4]},"
-    echo "  wayland ${new[5]}, theme ${new[6]}, ui ${new[7]}, desktop ${new[8]};"
-    echo "  sha256 of every archive verified)"
+    echo "  wayland ${new[5]}, theme ${new[6]}, ui ${new[7]}, desktop ${new[8]},"
+    echo "  layouts ${new[9]}, config-types ${new[10]}; sha256 of every archive verified)"
 } >> "$SPEC_FILE"
 
 if ! grep -q "^Name:" "$SPEC_FILE"; then
