@@ -1,6 +1,6 @@
-%global commit          623b755610078a91aa2a42aeb190079164a393f0
+%global commit          5b7b7b25412405e69c6c29b83d18a128745c8cc7
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global gitdate         20261231162610
+%global gitdate         20270101215102
 
 Name:           xdg-desktop-portal-umbriel-git
 Version:        1.1.0^%{gitdate}git%{shortcommit}
@@ -10,7 +10,7 @@ Summary:        XDG Desktop Portal backend for Umbriel
 License:        MIT
 URL:            https://github.com/noctalia-dev/xdg-desktop-portal-umbriel
 Source0:        %{url}/archive/%{commit}/xdg-desktop-portal-umbriel-%{shortcommit}.tar.gz
-# sha256: d6d3b688d476c854edc4feb89ec37014a79a4da4fcc5c6ce2158d4788ceca496
+# sha256: f64af4d1d67c6877c47e48793d3d97cdd083b7c19d0cf2a8b98e6bc3acf309da
 
 ExclusiveArch:  x86_64 aarch64
 
@@ -87,5 +87,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %config(noreplace) %{_datadir}/xdg-desktop-portal/umbriel-portals.conf
 
 %changelog
-* Thu Dec 31 2026 Ackerman-00 <no-reply> - 1.1.0^20261231162610git623b755-1
-- Nightly sync with upstream main branch (Commit: 623b755)
+* Sat Jan 02 2027 Ackerman-00 <no-reply> - 1.1.0^20270101215102git5b7b7b2-1
+- Nightly sync with upstream main branch (Commit: 5b7b7b2)
