@@ -1,8 +1,8 @@
-%global zooland_commit   b604b1762323d4d0714d19dbc0baed7be1a1159f
+%global zooland_commit   c56a075c60ab2e63c1e78a1322954fe5589a9656
 %global otter_utils_commit 2113b5d4a80a8a39bcf1691c9d130fcc95fe915d
-%global shortcommit     83ed7dc
-%global gitdate         20270102012525
-%global base_version    0.1.123
+%global shortcommit     3a9282e
+%global gitdate         20270102125948
+%global base_version    0.1.125
 
 Name:           zoolander-git
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
@@ -11,10 +11,10 @@ Summary:        Zoolander Wayland compositor, built from the git snapshot
 
 License:        MIT
 URL:            https://git.pika-os.com/otter-shell/zoolander
-Source0:        https://git.pika-os.com/api/v1/repos/otter-shell/zoolander/archive/83ed7dcd890073e82cdecc9b1508d5006b3cb93a.tar.gz#/zoolander-83ed7dcd890073e82cdecc9b1508d5006b3cb93a.tar.gz
-# sha256: d69f4708a3dfa474abc50b981cf4b7ff97fb1d56d893a2e5bd99f1e689bd2a51
-Source1:        https://git.pika-os.com/api/v1/repos/otter-shell/zooland/archive/b604b1762323d4d0714d19dbc0baed7be1a1159f.tar.gz#/zooland-b604b1762323d4d0714d19dbc0baed7be1a1159f.tar.gz
-# sha256: 08b711ad8f0db0c7e487045f4a274c3ed55c0ecc8d5929b4ad5848d7972b5024
+Source0:        https://git.pika-os.com/api/v1/repos/otter-shell/zoolander/archive/3a9282e238cf05385d40a65b3b0e6e7682f3a009.tar.gz#/zoolander-3a9282e238cf05385d40a65b3b0e6e7682f3a009.tar.gz
+# sha256: be028229e39f288ecdda5f2078e0ae2b322632309b490503842153999ca8ffae
+Source1:        https://git.pika-os.com/api/v1/repos/otter-shell/zooland/archive/c56a075c60ab2e63c1e78a1322954fe5589a9656.tar.gz#/zooland-c56a075c60ab2e63c1e78a1322954fe5589a9656.tar.gz
+# sha256: 500590e8ce5f6d4d410b4a724c29b2342cea51ce60ef3e4b1989527a1d0c92ca
 Source2:        https://git.pika-os.com/api/v1/repos/otter-shell/otter-utils/archive/2113b5d4a80a8a39bcf1691c9d130fcc95fe915d.tar.gz#/otter-utils-2113b5d4a80a8a39bcf1691c9d130fcc95fe915d.tar.gz
 # sha256: 8a86c036a29367628493e2a4a11f92513b644402ae3b0e311e14d6f7880b36b3
 
@@ -151,5 +151,5 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
-* Sat Jan 02 2027 Ackerman-00 <no-reply> - 0.1.123+git20270102012525.83ed7dc-1
-- Nightly sync with upstream main branch (Commit: 83ed7dc)
+* Sat Jan 02 2027 Ackerman-00 <no-reply> - 0.1.125+git20270102125948.3a9282e-1
+- Nightly sync with upstream main branch (Commit: 3a9282e)

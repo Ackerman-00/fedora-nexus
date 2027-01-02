@@ -1,11 +1,11 @@
 Name:           starship
-Version:        1.28.1
+Version:        1.28.2
 Release:        1%{?dist}
 Summary:        Minimal, blazing-fast, and customizable prompt for any shell (Nexus Optimized)
 
 License:        ISC
 URL:            https://github.com/starship/starship
-# sha256:  5594f98715739cd399f5ffccedafe1ae3b159985d8bcd6cbc73ccf7e1b2c2c34
+# sha256:  80cdadb9e462d1abe7b588fd9112cce54f5f0b0977251fabfcae71e9adf87e30
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 
 ExclusiveArch:  x86_64
@@ -48,5 +48,5 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %{fish_completions_dir}/starship.fish
 
 %changelog
-* Sat Dec 19 2026 Ackerman-00 <no-reply> - 1.28.1-1
-- Update to version 1.28.1
+* Sat Jan 02 2027 Ackerman-00 <no-reply> - 1.28.2-1
+- Update to version 1.28.2
