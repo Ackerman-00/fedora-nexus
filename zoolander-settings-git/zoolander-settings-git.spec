@@ -8,7 +8,7 @@
 %global ui       0.13.229
 %global desktop  0.13.233
 %global layouts  0.13.230
-%global config_types0.13.228
+%global config_types 0.13.228
 
 %global debug_package %{nil}
 %global _missing_build_ids_terminate_build 0
@@ -16,7 +16,7 @@
 
 Name:           zoolander-settings-git
 Version:        %{zsver}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Graphical settings app for the Zoolander compositor
 
 License:        MIT
@@ -123,6 +123,9 @@ if [ "$1" -eq 1 ]; then
 fi
 
 %changelog
+* Sat Jan 02 2027 Ackerman-00 <no-reply> - 0.13.235-2
+- Fix config_types macro definition missing whitespace; update.sh regenerates
+  the macro with a space separator for names longer than nine characters
 * Sat Jan 02 2027 Ackerman-00 <no-reply> - 0.13.235-1
 - Update the Otter sources to their newest tags (settings 0.13.235,
   geo 0.13.228, utils 0.13.228, conf 0.13.228, render 0.13.228,

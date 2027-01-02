@@ -77,7 +77,7 @@ for i in "${!REPOS[@]}"; do
 done
 
 for i in "${!MACROS[@]}"; do
-    sed -i -E "s/^%global ${MACROS[$i]} +.*/$(printf '%%global %-9s' "${MACROS[$i]}")${new[$i]}/" "$SPEC_FILE"
+    sed -i -E "s/^%global ${MACROS[$i]} +.*/$(printf '%%global %-12s %s' "${MACROS[$i]}" "${new[$i]}")/" "$SPEC_FILE"
 done
 
 for i in "${!REPOS[@]}"; do
